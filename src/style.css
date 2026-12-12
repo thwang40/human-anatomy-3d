@@ -68,3 +68,9 @@ body.drawer-open #sidebar{transform:none}
   .views{bottom:12px;justify-content:flex-start}
 }
 @media (min-width:861px){#menu-btn{display:grid}}
+.sex{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.sex-btn{display:flex;align-items:center;gap:5px;background:none;border:0;border-radius:7px;padding:6px 11px;font-size:13px;cursor:pointer;color:#cdd8ea}
+.sex-btn .sym{font-size:14px;line-height:1}
+.sex-btn[data-sex=male].active{background:linear-gradient(180deg,#2a74c9,#1d5aa6);color:#fff}
+.sex-btn[data-sex=female].active{background:linear-gradient(180deg,#c0569a,#93407a);color:#fff}
+@media (max-width:860px){.sex-btn{padding:6px 8px}.sex-btn span:not(.sym){display:none}.sex-btn .sym{font-size:16px}}

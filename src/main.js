@@ -5,7 +5,8 @@ import { buildAnatomy } from "./anatomy.js";
 import { LANGS, UI, SYSTEMS, ORGANS, SYSTEM_ORGANS } from "./i18n.js";
 import "./style.css";
 
-const LS_KEY = "ha3d.lang";
+const LS_KEY = "ha3d.lang", SEX_KEY = "ha3d.sex";
+let sex = localStorage.getItem(SEX_KEY) === "female" ? "female" : "male";
 const $ = (s) => document.querySelector(s);
 let lang = localStorage.getItem(LS_KEY);
 if (!LANGS.some((l) => l.code === lang)) lang = "en";
@@ -60,14 +61,33 @@ const rim2 = new THREE.DirectionalLight(0xff9a8a, 0.7); rim2.position.set(2.0, 0
   ring.rotation.x = -Math.PI / 2; scene.add(ring);
 }
 
-const A = buildAnatomy();
-scene.add(A.root);
+// ---------- Load real body meshes (MakeHuman CC0) ----------
+const BASE = import.meta.env.BASE_URL;
+const [meta, indexBuf, maleBuf, femaleBuf] = await Promise.all([
+  fetch(BASE + "models/body-meta.json").then((r) => r.json()),
+  fetch(BASE + "models/body-index.bin").then((r) => r.arrayBuffer()),
+  fetch(BASE + "models/body-male.bin").then((r) => r.arrayBuffer()),
+  fetch(BASE + "models/body-female.bin").then((r) => r.arrayBuffer()),
+]);
+const BODIES = {
+  male: { pos: new Float32Array(maleBuf), index: new Uint32Array(indexBuf), J: meta.male.joints, sex: "male", height: meta.male.height },
+  female: { pos: new Float32Array(femaleBuf), index: new Uint32Array(indexBuf), J: meta.female.joints, sex: "female", height: meta.female.height },
+};
+let A = null, allMeshes = [];
+function disposeTree(o) { o.traverse((m) => { if (m.isMesh) { m.geometry.dispose(); } }); }
+function buildBody() {
+  if (A) { scene.remove(A.root); disposeTree(A.root); }
+  A = buildAnatomy(BODIES[sex]);
+  A.shellMat.uniforms.uOpacity.value = state.shell;
+  scene.add(A.root);
+  allMeshes = Object.values(A.organMeshes).flat();
+}
 
 // ---------- State ----------
 const state = {
   sys: Object.fromEntries(Object.keys(SYSTEMS).map((s) => [s, true])),
   organ: Object.fromEntries(Object.keys(ORGANS).map((o) => [o, true])),
-  isolated: null, selected: null, heartbeat: true, autoRotate: false, shell: 0.18,
+  isolated: null, selected: null, heartbeat: true, autoRotate: false, shell: 0.3,
   expanded: {},
 };
 function applyVisibility() {
@@ -78,14 +98,18 @@ function applyVisibility() {
 function isShown(obj) { for (let o = obj; o; o = o.parent) if (!o.visible) return false; return true; }
 
 // ---------- Camera presets ----------
-const VIEWS = {
-  full: { target: [0, 0.92, 0], pos: [0.9, 1.25, 2.9] },
-  front: { target: [0, 1.05, 0], pos: [0, 1.1, 2.0] },
-  back: { target: [0, 1.05, 0], pos: [0, 1.15, -2.0] },
-  head: { target: [0, 1.625, 0.0], pos: [0.2, 1.68, 0.72] },
-  chest: { target: [0.01, 1.24, 0.02], pos: [0.22, 1.32, 0.95] },
-  abdomen: { target: [0, 0.98, 0.02], pos: [0.18, 1.04, 0.9] },
-};
+function views() {
+  const b = BODIES[sex], J = b.J, h = b.height, sh = J["l-shoulder"][1], hp = J["l-upper-leg"][1], ey = J["l-eye"][1], ez = J["l-eye"][2];
+  const chest = hp + (sh - hp) * 0.72, abd = hp + (sh - hp) * 0.2, zc = 0.03;
+  return {
+    full: { target: [0, h * 0.52, zc], pos: [0.9, h * 0.72, 3.0] },
+    front: { target: [0, h * 0.6, zc], pos: [0, h * 0.63, 2.1] },
+    back: { target: [0, h * 0.6, zc], pos: [0, h * 0.66, -2.1] },
+    head: { target: [0, ey - 0.01, ez - 0.07], pos: [0.22, ey + 0.05, ez + 0.65] },
+    chest: { target: [0.01, chest, zc], pos: [0.22, chest + 0.08, 0.98] },
+    abdomen: { target: [0, abd, zc], pos: [0.18, abd + 0.06, 0.92] },
+  };
+}
 let tween = null;
 function flyTo(pos, target, dur = 900) {
   const aspectK = camera.aspect < 0.75 ? Math.min(1.45, 0.62 / Math.max(camera.aspect, 0.4)) : 1;
@@ -93,7 +117,8 @@ function flyTo(pos, target, dur = 900) {
   const p = new THREE.Vector3(...pos).sub(tgt).multiplyScalar(aspectK).add(tgt);
   tween = { t0: performance.now(), dur, fromP: camera.position.clone(), fromT: controls.target.clone(), toP: p, toT: tgt };
 }
-function setView(name, dur) { const v = VIEWS[name]; flyTo(v.pos, v.target, dur); document.querySelectorAll(".view-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === name)); }
+let currentView = "full";
+function setView(name, dur) { currentView = name; const v = views()[name]; flyTo(v.pos, v.target, dur); document.querySelectorAll(".view-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === name)); }
 function frameObjects(objs) {
   const box = new THREE.Box3();
   objs.forEach((o) => box.expandByObject(o));
@@ -123,7 +148,6 @@ function select(organ) {
 
 // ---------- Raycasting ----------
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-const allMeshes = Object.values(A.organMeshes).flat();
 function pick(clientX, clientY) {
   const r = canvas.getBoundingClientRect();
   ndc.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
@@ -161,6 +185,18 @@ function buildLangSelect() {
   sel.value = lang;
   sel.onchange = () => setLang(sel.value);
 }
+function buildSexToggle() {
+  document.querySelectorAll(".sex-btn").forEach((b) => { b.classList.toggle("active", b.dataset.sex === sex); b.setAttribute("aria-pressed", b.dataset.sex === sex); b.onclick = () => setSex(b.dataset.sex); });
+}
+function setSex(v) {
+  if (v !== "male" && v !== "female") return;
+  sex = v; localStorage.setItem(SEX_KEY, v);
+  if (state.selected && ORGANS[state.selected].sex && ORGANS[state.selected].sex !== sex) state.selected = null;
+  const sel = state.selected; state.selected = null;
+  buildBody(); applyVisibility(); buildSexToggle(); buildSidebar(); syncSidebar();
+  if (sel) select(sel); else renderInfo();
+  setView(currentView, 700);
+}
 function setLang(code) {
   if (!LANGS.some((l) => l.code === code)) return;
   lang = code; localStorage.setItem(LS_KEY, code);
@@ -179,7 +215,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 function buildSidebar() {
   const list = $("#system-list");
   list.innerHTML = Object.entries(SYSTEMS).map(([s, d]) => {
-    const organs = SYSTEM_ORGANS[s];
+    const organs = SYSTEM_ORGANS[s].filter((o) => !ORGANS[o].sex || ORGANS[o].sex === sex);
     return '<li class="sys" data-sys="' + s + '">' +
       '<div class="sys-row">' +
       '<button class="caret" data-act="expand" aria-label="expand">' + (state.expanded[s] ? "▾" : "▸") + "</button>" +
@@ -227,7 +263,7 @@ function showAll(v = true) {
 $("#show-all").onclick = () => { showAll(true); setView("full"); };
 $("#hide-all").onclick = () => showAll(false);
 $("#exit-iso").onclick = () => { showAll(true); setView("full"); };
-$("#heartbeat").onchange = (e) => { state.heartbeat = e.target.checked; if (!state.heartbeat) A.heartGroup.scale.setScalar(1); };
+$("#heartbeat").onchange = (e) => { state.heartbeat = e.target.checked; if (!state.heartbeat) A.heartGroup.scale.copy(A.heartGroup.userData.baseScale); };
 $("#autorotate").onchange = (e) => { state.autoRotate = e.target.checked; controls.autoRotate = state.autoRotate; };
 $("#shell").oninput = (e) => { state.shell = +e.target.value; A.shellMat.uniforms.uOpacity.value = state.shell; };
 document.querySelectorAll(".view-btn").forEach((b) => (b.onclick = () => setView(b.dataset.view)));
@@ -249,6 +285,7 @@ function renderInfo() {
   $("#info-facts").innerHTML = s.facts.map((f) => "<li>" + esc(f[lang]) + "</li>").join("");
 }
 
+buildBody();
 // ---------- Resize / loop ----------
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
@@ -256,7 +293,7 @@ function resize() {
 }
 window.addEventListener("resize", resize);
 resize();
-const v0 = VIEWS.full; camera.position.set(...v0.pos); controls.target.set(...v0.target);
+const v0 = views().full; camera.position.set(...v0.pos); controls.target.set(...v0.target);
 setView("full", 1);
 if (window.innerWidth < 860) document.body.classList.remove("drawer-open"); else document.body.classList.add("drawer-open");
 
@@ -271,7 +308,7 @@ function frame() {
   if (state.heartbeat) {
     const ph = (et * 72 / 60) % 1;
     const pulse = Math.exp(-(((ph - 0.08) / 0.05) ** 2)) + 0.55 * Math.exp(-(((ph - 0.32) / 0.06) ** 2));
-    A.heartGroup.scale.setScalar(1 + 0.05 * pulse);
+    A.heartGroup.scale.copy(A.heartGroup.userData.baseScale).multiplyScalar(1 + 0.05 * pulse);
   }
   if (state.selected) {
     const mats = new Set(A.organMeshes[state.selected].map((m) => m.material));
@@ -282,10 +319,11 @@ function frame() {
   requestAnimationFrame(frame);
 }
 buildLangSelect();
+buildSexToggle();
 renderTexts();
 applyVisibility();
 $("#loading").remove();
 frame();
 
 // Hooks for automated checks
-window.__anatomy = { setLang, getLang: () => lang, state, isolate, showAll, setView, select, organs: Object.keys(ORGANS), meshCount: allMeshes.length, renderer };
+window.__anatomy = { setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };

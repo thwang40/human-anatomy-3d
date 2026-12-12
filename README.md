@@ -1,4 +1,4 @@
-# 3D Human Anatomy (v1)
+# 3D Human Anatomy (v2)
 
 Interactive 3D human anatomy atlas built with Three.js + Vite. Live: https://thwang40.github.io/human-anatomy-3d/
 
@@ -13,3 +13,9 @@ npm install
 npm run dev
 npm run build   # base path /human-anatomy-3d/
 ```
+
+## v2
+- Realistic sculpted male and female bodies from the **MakeHuman** base mesh (hm08) with the young-adult male/female macro targets (averaged African/Asian/Caucasian), released under **CC0 1.0** (see public/models/LICENSE-MakeHuman-CC0.md). Preprocessed into compact binary buffers in public/models/ (~0.65 MB total).
+- Organs are authored in a canonical frame and warped onto each body using its joints and back-surface profile; limbs, limb vessels, nerves and lymphatics follow the mesh joints.
+- Male / Female switch (saved in localStorage) changes body, skeleton fit (shoulders, pelvis) and the new Reproductive System.
+- Procedural bump textures (brain gyri, cerebellar folia, myocardium, tissue, bone), clearcoat/sheen wet-organ materials, Fresnel glass skin shader.
