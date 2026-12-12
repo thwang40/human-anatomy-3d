@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Interactive 3D human anatomy atlas: circulatory, lymphatic, skeletal, heart, eyes, digestive, nervous, respiratory and urinary systems in 5 languages." />
+<meta name="theme-color" content="#070b14" />
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<title>3D Human Anatomy</title>
+</head>
+<body class="drawer-open">
+<canvas id="scene" aria-label="3D anatomy viewer"></canvas>
+<div id="loading">Loading anatomy…</div>
+<header class="topbar">
+  <button id="menu-btn" class="icon-btn" data-i18n-title="menu">☰</button>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg><div><h1 data-i18n="title">3D Human Anatomy</h1><p data-i18n="subtitle">Interactive anatomy atlas</p></div></div>
+  <label class="lang"><span data-i18n="language">Language</span><select id="lang"></select></label>
+</header>
+<aside id="sidebar">
+  <div class="panel-head"><h2 data-i18n="systems">Systems &amp; Organs</h2>
+    <div class="row-btns"><button id="show-all" class="btn" data-i18n="showAll">Show All</button><button id="hide-all" class="btn ghost" data-i18n="hideAll">Hide All</button></div>
+  </div>
+  <div id="iso-banner" hidden><span data-i18n="isolating">Isolated view</span><button id="exit-iso" class="btn sm" data-i18n="exitIsolate">Show everything</button></div>
+  <ul id="system-list"></ul>
+  <div class="display">
+    <h3 data-i18n="display">Display</h3>
+    <label class="switch"><input type="checkbox" id="heartbeat" checked /><span class="slider"></span><span data-i18n="heartbeat">Heartbeat animation</span></label>
+    <label class="switch"><input type="checkbox" id="autorotate" /><span class="slider"></span><span data-i18n="autoRotate">Auto-rotate</span></label>
+    <label class="range"><span data-i18n="shellOpacity">Body shell opacity</span><input type="range" id="shell" min="0" max="0.8" step="0.01" value="0.18" /></label>
+  </div>
+  <p class="disclaimer" data-i18n="disclaimer"></p>
+</aside>
+<div id="scrim"></div>
+<nav class="views" aria-label="views">
+  <button class="view-btn" data-view="full" data-i18n="view_full">Full Body</button>
+  <button class="view-btn" data-view="front" data-i18n="view_front">Front</button>
+  <button class="view-btn" data-view="back" data-i18n="view_back">Back</button>
+  <button class="view-btn" data-view="head" data-i18n="view_head">Head &amp; Eyes</button>
+  <button class="view-btn" data-view="chest" data-i18n="view_chest">Chest &amp; Heart</button>
+  <button class="view-btn" data-view="abdomen" data-i18n="view_abdomen">Abdomen &amp; GI</button>
+</nav>
+<section id="info" hidden>
+  <div class="info-head"><h2 id="info-name"></h2><button id="info-close" class="icon-btn" data-i18n-title="close">✕</button></div>
+  <p id="info-sys" class="info-sys"></p>
+  <h4 data-i18n="fn"></h4>
+  <p id="info-fn"></p>
+  <p id="info-sysfn" class="muted"></p>
+  <h4 data-i18n="facts"></h4>
+  <ul id="info-facts"></ul>
+  <button id="info-focus" class="btn sm" data-i18n="focus">Focus</button>
+</section>
+<p class="hint" data-i18n="hint"></p>
+<div id="tooltip" hidden></div>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="logo" viewBox="0 0 64 64"><circle cx="32" cy="12" r="8" fill="none" stroke="#7cc4ff" stroke-width="3"/><path d="M32 22v24M18 28l14 4 14-4M24 60l8-14 8 14" fill="none" stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"/><path d="M33 31c3-4 9-2 8 3-1 4-8 8-8 8s-7-4-8-8c-1-5 5-7 8-3z" fill="#ff4d5e"/></symbol></defs></svg>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
