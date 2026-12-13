@@ -9,18 +9,41 @@ import { VOCAB, slug, UI4 } from "./vocab.js";
 import { vocabForTopic, vocabRegex } from "./vocabmatch.js";
 import { DigestSim } from "./digestsim.js";
 import { SIMT, STAGES, simStage, SIM_BTN } from "./digest_i18n.js";
-import { BM, BMT, bmSet, bmDel, bmClear, bmNewest, bmTime } from "./bookmarks.js";
+import { BM, BMT, bmSet, bmDel, bmClear, bmNewest, bmTime, bmOnChange, bmReplace } from "./bookmarks.js";
+import { initSync, syncNow, signIn, signOutSync, notifyLocalChange, syncState } from "./sync.js";
 import { NarrAnim, NT } from "./narranim.js";
 import { narrSlots } from "./narrseg.js";
 import CUES from "./narr_cues.json";
 import "./style.css";
 
+const L5 = (en, zh, id, ja, fr) => ({ en, "zh-TW": zh, id, ja, fr });
+const ST = {
+  syncSignIn: L5("Sign in to sync", "登入同步", "Masuk untuk sinkron", "ログインして同期", "Connexion pour synchro"),
+  synced: L5("Synced", "已同步", "Tersinkron", "同期済み", "Synchronisé"),
+  syncing: L5("Syncing…", "同步中…", "Menyinkronkan…", "同期中…", "Synchronisation…"),
+  syncErr: L5("Sync problem", "同步失敗", "Gagal sinkron", "同期エラー", "Problème de synchro"),
+  syncNow: L5("Sync now", "立即同步", "Sinkronkan sekarang", "今すぐ同期", "Synchroniser"),
+  syncOut: L5("Sign out", "登出", "Keluar", "ログアウト", "Se déconnecter"),
+  syncLast: L5("Last sync", "上次同步", "Sinkron terakhir", "最終同期", "Dernière synchro"),
+  syncNever: L5("Not synced yet", "尚未同步", "Belum disinkronkan", "まだ同期していません", "Pas encore synchronisé"),
+  tzLabel: L5("Taipei time", "台北時間", "waktu Taipei", "台北時間", "heure de Taipei"),
+  syncLocalOnly: L5("Not signed in · saved on this device only", "未登入・僅存本機", "Belum masuk · hanya di perangkat ini", "未ログイン・この端末のみ保存", "Non connecté · enregistré sur cet appareil"),
+  syncGoogle: L5("Sign in with Google to sync", "用 Google 登入同步", "Masuk dengan Google untuk sinkron", "Google でログインして同期", "Se connecter avec Google"),
+  syncedTo: L5("Synced to {e}", "已同步至 {e}", "Tersinkron ke {e}", "{e} に同期済み", "Synchronisé avec {e}"),
+  syncUnavail: L5("Cloud sync unavailable · saved on this device", "雲端同步暫時無法使用・已存本機", "Sinkron cloud tidak tersedia · tersimpan di perangkat", "クラウド同期は利用できません・端末に保存済み", "Synchro indisponible · enregistré sur l’appareil"),
+  syncTitle: L5("Cloud sync (Google account)", "雲端同步（Google 帳號）", "Sinkron cloud (akun Google)", "クラウド同期（Google アカウント）", "Synchro cloud (compte Google)"),
+  syncAccount: L5("Account", "帳號", "Akun", "アカウント", "Compte"),
+  syncWelcome: L5("Signed in · bookmarks syncing", "已登入，時間註記開始同步", "Sudah masuk · penanda disinkronkan", "ログインしました・記録を同期します", "Connecté · repères synchronisés"),
+  syncNotReady: L5("Sync is loading — tap again", "同步服務準備中，請再按一次", "Sinkron sedang dimuat — ketuk lagi", "同期を準備中です。もう一度押してください", "Synchro en chargement — réessayez"),
+  rwBack: L5("Back {n} s", "後退 {n} 秒", "Mundur {n} dtk", "{n} 秒戻る", "Reculer de {n} s"),
+  rwSet: L5("Rewind seconds", "後退秒數", "Detik mundur", "戻る秒数", "Secondes de recul"),
+};
 const LS_KEY = "ha3d.lang", SEX_KEY = "ha3d.sex";
 let sex = localStorage.getItem(SEX_KEY) === "female" ? "female" : "male";
 const $ = (s) => document.querySelector(s);
 let lang = localStorage.getItem(LS_KEY);
 if (!LANGS.some((l) => l.code === lang)) lang = "en";
-const t = (k) => UI[k]?.[lang] ?? UI3[k]?.[lang] ?? UI4[k]?.[lang] ?? SIMT[k]?.[lang] ?? BMT[k]?.[lang] ?? NT[k]?.[lang] ?? UI[k]?.en ?? k;
+const t = (k) => UI[k]?.[lang] ?? UI3[k]?.[lang] ?? UI4[k]?.[lang] ?? SIMT[k]?.[lang] ?? BMT[k]?.[lang] ?? NT[k]?.[lang] ?? ST[k]?.[lang] ?? UI[k]?.en ?? k;
 
 // ---------- WebGL check ----------
 const canvas = $("#scene");
@@ -233,6 +256,7 @@ function renderTexts() {
   document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); el.setAttribute("aria-label", t(el.dataset.i18nTitle)); });
   buildSidebar();
   renderInfo();
+  if (typeof renderRewind === "function") { try { renderRewind(); renderSync(); } catch (e) {} }
   renderSim();
   bmPaint();
 }
@@ -586,7 +610,7 @@ function renderBmModal() {
     : bmClearArm ? '<span class="bm-confirm">' + esc(t("bmConfirmClear")) + '</span><button class="btn sm danger" data-bma="clearyes">' + esc(t("bmYes")) + '</button><button class="btn sm ghost" data-bma="clearno">' + esc(t("bmCancel")) + "</button>"
     : '<button class="btn sm ghost" data-bma="clear">' + esc(t("bmClearAll")) + '</button><button class="btn sm" data-bma="close">' + esc(t("bmClose")) + "</button>";
 }
-function openBmModal() { closeBmAsk(); bmClearArm = false; $("#bm-modal").hidden = false; renderBmModal(); }
+function openBmModal() { closeBmAsk(); bmClearArm = false; $("#bm-modal").hidden = false; renderBmModal(); renderSync(); }
 function closeBmModal() { $("#bm-modal").hidden = true; bmClearArm = false; }
 function closeBmAsk() { document.getElementById("bm-ask")?.remove(); bmAskKey = null; }
 function openBmAsk(btn, key) {
@@ -708,6 +732,63 @@ function narrStop() {
   narr.stop(); applyVisibility();
   if (state.selected) setHighlight(state.selected, true);
 }
+
+// ---------- v9: rewind N seconds ----------
+const RW_OPTS = [1, 2, 3, 5, 10, 15];
+let rewindSec = +(localStorage.getItem("ha3d.rewindSec") || 3); if (!RW_OPTS.includes(rewindSec)) rewindSec = 3;
+$("#ap-rws").innerHTML = RW_OPTS.map((n) => '<option value="' + n + '">' + n + "s</option>").join("");
+function renderRewind() {
+  $("#ap-rws").value = String(rewindSec);
+  $("#ap-rw").textContent = "⟲ -" + rewindSec + "s";
+  const tip = t("rwBack").replace("{n}", rewindSec); $("#ap-rw").title = tip; $("#ap-rw").setAttribute("aria-label", tip);
+  $("#ap-rws").title = t("rwSet"); $("#ap-rws").setAttribute("aria-label", t("rwSet"));
+}
+$("#ap-rw").onclick = () => {
+  if (player.failed) return;
+  const go = () => { audio.currentTime = Math.max(0, (audio.currentTime || 0) - rewindSec); updatePlayer(); narrIdx = -2; narrTick(); };
+  if (audio.readyState >= 1) go(); else audio.addEventListener("loadedmetadata", go, { once: true });
+};
+$("#ap-rws").onchange = (e) => { rewindSec = +e.target.value || 3; localStorage.setItem("ha3d.rewindSec", String(rewindSec)); renderRewind(); };
+renderRewind();
+
+// ---------- v9: Google sign-in cloud sync of time bookmarks ----------
+let syncSt = syncState(), syncWasUser = null;
+const zTime = (ts) => (ts ? bmTime(ts) + " (" + t("tzLabel") + ")" : t("syncNever"));
+function renderSync() {
+  const b = $("#sync-btn"), u = syncSt.user;
+  let cls = "out", label = t("syncSignIn");
+  if (u) { cls = syncSt.syncing ? "busy" : syncSt.err ? "err" : "ok"; label = syncSt.syncing ? t("syncing") : syncSt.err ? t("syncErr") : t("synced"); }
+  else if (syncSt.failed) { cls = "off"; label = t("syncSignIn"); }
+  b.className = "icon-btn sync-btn " + cls;
+  b.innerHTML = '☁️<span class="sdot"></span><span class="slab">' + esc(label) + "</span>";
+  b.title = u ? t("syncedTo").replace("{e}", u.email) : syncSt.failed ? t("syncUnavail") : t("syncGoogle");
+  b.setAttribute("aria-label", b.title);
+  const pop = $("#sync-pop");
+  if (!u) pop.hidden = true;
+  else pop.innerHTML = '<div class="sp-h">☁️ ' + esc(t("syncTitle")) + '</div><div class="sp-row"><span>' + esc(t("syncAccount")) + '</span><b id="sync-email">' + esc(u.email) + '</b></div><div class="sp-row"><span>' + esc(t("syncLast")) + '</span><b>' + esc(syncSt.syncing ? t("syncing") : zTime(syncSt.lastSynced)) + "</b></div>" + (syncSt.err ? '<div class="sp-err">⚠ ' + esc(t("syncErr")) + " · " + esc(syncSt.err) + "</div>" : "") + '<div class="sp-acts"><button class="btn sm" data-sync="now">' + esc(t("syncNow")) + '</button><button class="btn sm ghost" data-sync="out">' + esc(t("syncOut")) + "</button></div>";
+  const bar = $("#bm-syncbar");
+  if (bar) bar.innerHTML = u ? '<span class="sb-ok">☁️ ' + esc(t("syncedTo").replace("{e}", u.email)) + (syncSt.lastSynced ? " · " + esc(bmTime(syncSt.lastSynced)) : "") + '</span><button class="btn sm ghost" data-sync="now">' + esc(syncSt.syncing ? t("syncing") : t("syncNow")) + "</button>"
+    : syncSt.failed ? '<span class="sb-off">' + esc(t("syncUnavail")) + '</span><button class="btn sm ghost" data-sync="in">' + esc(t("syncGoogle")) + "</button>"
+    : '<span class="sb-off">' + esc(t("syncLocalOnly")) + '</span><button class="btn sm" data-sync="in">' + esc(t("syncGoogle")) + "</button>";
+}
+document.addEventListener("click", (e) => {
+  const sb = e.target.closest("#sync-btn");
+  if (sb) { if (syncSt.user) { $("#sync-pop").hidden = !$("#sync-pop").hidden; } else if (!signIn()) toast(t("syncNotReady")); return; }
+  const a = e.target.closest("[data-sync]");
+  if (a) { const k = a.dataset.sync; if (k === "in") { if (!signIn()) toast(t("syncNotReady")); } else if (k === "now") syncNow("manual"); else if (k === "out") { signOutSync(); $("#sync-pop").hidden = true; } return; }
+  if (!e.target.closest("#sync-pop")) $("#sync-pop").hidden = true;
+});
+bmOnChange(() => notifyLocalChange());
+initSync({
+  getStore: () => ({ items: { ...BM.items }, tomb: { ...BM.tomb } }),
+  applyStore: (st) => { bmReplace(st); bmPaint(); if (!$("#bm-modal").hidden) renderBmModal(); },
+  onStatus: (st) => {
+    syncSt = st; renderSync();
+    const em = st.user ? st.user.email : "";
+    if (syncWasUser !== null && em && em !== syncWasUser) toast(t("syncWelcome") + " · " + em);
+    syncWasUser = em;
+  },
+});
 window.addEventListener("resize", resize);
 resize();
 const v0 = views().full; camera.position.set(...v0.pos); controls.target.set(...v0.target);
@@ -748,4 +829,4 @@ $("#loading").remove();
 frame();
 
 // Hooks for automated checks
-window.__anatomy = { narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
+window.__anatomy = { syncState, rewind: () => rewindSec, narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };

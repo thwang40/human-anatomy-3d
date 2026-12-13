@@ -7,7 +7,11 @@ function load() {
   catch (e) { return { items: {}, tomb: {} }; }
 }
 export const BM = load();
-function save() { try { localStorage.setItem(KEY, JSON.stringify(BM)); } catch (e) {} }
+let onChange = null;
+export function bmOnChange(fn) { onChange = fn; }
+function save(quiet) { try { localStorage.setItem(KEY, JSON.stringify(BM)); } catch (e) {} if (!quiet && onChange) onChange(); }
+/** replace the whole store with a merged copy from the cloud (no change event) */
+export function bmReplace(st) { BM.items = st.items || {}; BM.tomb = st.tomb || {}; save(true); }
 const nextTs = (old) => { let now = Date.now(); if (old && now <= (old.u || 0)) now = (old.u || 0) + 1; return now; };
 export function bmSet(key, data) { const old = BM.items[key], now = nextTs(old); BM.items[key] = { ...data, t: now, u: now }; delete BM.tomb[key]; save(); return !!old; }
 export function bmDel(key) { const now = nextTs(BM.items[key]); delete BM.items[key]; BM.tomb[key] = now; save(); }

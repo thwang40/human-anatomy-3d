@@ -10,11 +10,13 @@
 </head>
 <body class="drawer-open">
 <canvas id="scene" aria-label="3D anatomy viewer"></canvas>
+<div id="sync-pop" role="dialog" hidden></div>
 <div id="narr-pill" role="status" hidden></div>
 <div id="loading">Loading anatomy…</div>
 <header class="topbar">
   <button id="menu-btn" class="icon-btn" data-i18n-title="menu">☰</button>
   <div class="brand"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg><div><h1 data-i18n="title">3D Human Anatomy</h1><p data-i18n="subtitle">Interactive anatomy atlas</p></div></div>
+  <button id="sync-btn" class="icon-btn sync-btn out">☁️</button>
   <button id="bm-top" class="icon-btn bm-top" data-bma="all" data-i18n-title="bmAll">🏷<span id="bm-count"></span></button>
   <div class="sex" role="group" data-i18n-title="sex"><button class="sex-btn" data-sex="male"><span class="sym">♂</span><span data-i18n="male">Male</span></button><button class="sex-btn" data-sex="female"><span class="sym">♀</span><span data-i18n="female">Female</span></button></div>
   <label class="lang"><span data-i18n="language">Language</span><select id="lang"></select></label>
@@ -52,6 +54,7 @@
     <div class="ap-row">
       <button id="ap-play" class="ap-btn main" aria-label="Play">▶</button>
       <button id="ap-replay" class="ap-btn" aria-label="Replay">↺</button>
+      <span class="ap-rwwrap"><button id="ap-rw" class="ap-btn rw">⟲ -3s</button><span class="ap-rwsel"><select id="ap-rws"></select><i>▾</i></span></span>
       <div id="ap-bar" class="ap-bar"><div id="ap-fill" class="ap-fill"></div></div>
       <span id="ap-time" class="ap-time">0:00 / 0:00</span>
       <button id="ap-speed" class="ap-btn speed">1×</button>
@@ -78,7 +81,7 @@
     <div class="sim-dots" id="sim-dots"></div></div>
   <div class="sim-read"><div class="sim-rh"><b id="sim-stage"></b><span id="sim-time"></span></div><p id="sim-exp"></p></div>
 </div>
-<div id="bm-modal" hidden><div class="bm-dlg" role="dialog" aria-modal="true" aria-labelledby="bm-mtitle"><div class="bm-head"><h3 id="bm-mtitle"></h3><button class="icon-btn" data-bma="close" data-i18n-title="bmClose">✕</button></div><div id="bm-list"></div><div class="bm-foot" id="bm-foot"></div></div></div>
+<div id="bm-modal" hidden><div class="bm-dlg" role="dialog" aria-modal="true" aria-labelledby="bm-mtitle"><div class="bm-head"><h3 id="bm-mtitle"></h3><button class="icon-btn" data-bma="close" data-i18n-title="bmClose">✕</button></div><div id="bm-syncbar" class="bm-syncbar"></div><div id="bm-list"></div><div class="bm-foot" id="bm-foot"></div></div></div>
 <p class="hint" data-i18n="hint"></p>
 <div id="tooltip" hidden></div>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="logo" viewBox="0 0 64 64"><circle cx="32" cy="12" r="8" fill="none" stroke="#7cc4ff" stroke-width="3"/><path d="M32 22v24M18 28l14 4 14-4M24 60l8-14 8 14" fill="none" stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"/><path d="M33 31c3-4 9-2 8 3-1 4-8 8-8 8s-7-4-8-8c-1-5 5-7 8-3z" fill="#ff4d5e"/></symbol></defs></svg>
