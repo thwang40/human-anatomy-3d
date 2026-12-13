@@ -1,0 +1,905 @@
+[
+ {
+  "deck": "id",
+  "n": 1,
+  "i": 2,
+  "old": "Dokter mendengarkan jantung saya.",
+  "text": "Dokter lagi periksa jantung saya."
+ },
+ {
+  "deck": "id",
+  "n": 3,
+  "i": 1,
+  "old": "Pembuluh darah membawa darah ke seluruh tubuh.",
+  "text": "Pembuluh darah itu yang bawa darah ke seluruh tubuh."
+ },
+ {
+  "deck": "id",
+  "n": 3,
+  "i": 2,
+  "old": "Olahraga baik untuk pembuluh darah.",
+  "text": "Olahraga bagus buat pembuluh darah."
+ },
+ {
+  "deck": "id",
+  "n": 5,
+  "i": 1,
+  "old": "Jantung saya berdetak kencang waktu saya gugup.",
+  "text": "Jantung saya berdetak kencang banget pas saya gugup."
+ },
+ {
+  "deck": "id",
+  "n": 5,
+  "i": 2,
+  "old": "Jantung bayi berdetak lebih cepat.",
+  "text": "Jantung bayi berdetak lebih cepat daripada jantung orang dewasa."
+ },
+ {
+  "deck": "id",
+  "n": 6,
+  "i": 2,
+  "old": "Air mengalir dari keran.",
+  "text": "Airnya nggak mengalir, kerannya rusak, ya?"
+ },
+ {
+  "deck": "id",
+  "n": 7,
+  "i": 1,
+  "old": "Jari saya berdarah karena kena pisau.",
+  "text": "Jari saya berdarah, tadi kena pisau."
+ },
+ {
+  "deck": "id",
+  "n": 7,
+  "i": 2,
+  "old": "Gusi saya berdarah waktu sikat gigi.",
+  "text": "Gusi saya berdarah pas sikat gigi."
+ },
+ {
+  "deck": "id",
+  "n": 8,
+  "i": 2,
+  "old": "Tolong tutup hidung dan mulut saat batuk.",
+  "text": "Tutup hidung dan mulut kamu pas batuk, ya."
+ },
+ {
+  "deck": "id",
+  "n": 9,
+  "i": 2,
+  "old": "Minum air hangat baik untuk tenggorokan.",
+  "text": "Minum air hangat enak buat tenggorokan."
+ },
+ {
+  "deck": "id",
+  "n": 10,
+  "i": 1,
+  "old": "Merokok tidak baik untuk paru-paru.",
+  "text": "Merokok nggak baik buat paru-paru."
+ },
+ {
+  "deck": "id",
+  "n": 10,
+  "i": 2,
+  "old": "Dokter memeriksa paru-paru saya dengan stetoskop.",
+  "text": "Dokter periksa paru-paru saya pakai stetoskop."
+ },
+ {
+  "deck": "id",
+  "n": 11,
+  "i": 2,
+  "old": "Saya sesak napas setelah naik tangga.",
+  "text": "Saya sesak napas habis naik tangga."
+ },
+ {
+  "deck": "id",
+  "n": 13,
+  "i": 1,
+  "old": "Saya suka menghirup udara segar di pagi hari.",
+  "text": "Enak banget menghirup udara segar pagi-pagi."
+ },
+ {
+  "deck": "id",
+  "n": 14,
+  "i": 1,
+  "old": "Silakan mengembuskan napas pelan-pelan.",
+  "text": "Tarik napas dulu, terus mengembuskan pelan-pelan, ya."
+ },
+ {
+  "deck": "id",
+  "n": 14,
+  "i": 2,
+  "old": "Dia mengembuskan napas panjang karena lelah.",
+  "text": "Dia mengembuskan napas panjang, kelihatan capek banget."
+ },
+ {
+  "deck": "id",
+  "n": 15,
+  "i": 1,
+  "old": "Saya batuk dan pilek sudah tiga hari.",
+  "text": "Saya sudah tiga hari batuk pilek."
+ },
+ {
+  "deck": "id",
+  "n": 16,
+  "i": 1,
+  "old": "Tolong buka mulut Anda.",
+  "text": "Coba buka mulut, ya."
+ },
+ {
+  "deck": "id",
+  "n": 16,
+  "i": 2,
+  "old": "Jangan bicara dengan mulut penuh.",
+  "text": "Jangan ngomong pas mulut penuh."
+ },
+ {
+  "deck": "id",
+  "n": 17,
+  "i": 1,
+  "old": "Gigi saya sakit, saya mau ke dokter gigi.",
+  "text": "Gigi saya sakit, mau ke dokter gigi."
+ },
+ {
+  "deck": "id",
+  "n": 17,
+  "i": 2,
+  "old": "Sikat gigi dua kali sehari.",
+  "text": "Sikat gigi dua kali sehari, ya."
+ },
+ {
+  "deck": "id",
+  "n": 18,
+  "i": 2,
+  "old": "Perut saya bunyi, saya lapar.",
+  "text": "Perut saya bunyi terus, sudah lapar."
+ },
+ {
+  "deck": "id",
+  "n": 19,
+  "i": 2,
+  "old": "Kopi bisa membuat lambung tidak nyaman.",
+  "text": "Minum kopi bikin lambung saya nggak enak."
+ },
+ {
+  "deck": "id",
+  "n": 20,
+  "i": 1,
+  "old": "Makanan dicerna di usus.",
+  "text": "Usus saya lagi nggak enak, mungkin salah makan."
+ },
+ {
+  "deck": "id",
+  "n": 20,
+  "i": 2,
+  "old": "Sayur dan buah baik untuk usus.",
+  "text": "Sayur sama buah bagus buat usus."
+ },
+ {
+  "deck": "id",
+  "n": 21,
+  "i": 1,
+  "old": "Ayo makan siang bersama.",
+  "text": "Ayo makan siang bareng."
+ },
+ {
+  "deck": "id",
+  "n": 21,
+  "i": 2,
+  "old": "Obat ini diminum sesudah makan.",
+  "text": "Obat ini diminum habis makan."
+ },
+ {
+  "deck": "id",
+  "n": 22,
+  "i": 1,
+  "old": "Saya mau minum air putih.",
+  "text": "Saya mau minum air putih aja."
+ },
+ {
+  "deck": "id",
+  "n": 23,
+  "i": 1,
+  "old": "Mengunyah makanan pelan-pelan baik untuk perut.",
+  "text": "Kalau mengunyah pelan-pelan, perut jadi lebih enak."
+ },
+ {
+  "deck": "id",
+  "n": 23,
+  "i": 2,
+  "old": "Saya susah mengunyah karena gigi sakit.",
+  "text": "Gigi saya sakit, jadi susah mengunyah."
+ },
+ {
+  "deck": "id",
+  "n": 24,
+  "i": 1,
+  "old": "Saya sakit waktu menelan makanan.",
+  "text": "Pas saya menelan, tenggorokan sakit."
+ },
+ {
+  "deck": "id",
+  "n": 24,
+  "i": 2,
+  "old": "Anak kecil susah menelan obat.",
+  "text": "Anak kecil biasanya susah menelan obat."
+ },
+ {
+  "deck": "id",
+  "n": 25,
+  "i": 1,
+  "old": "Saya lapar sekali, ayo makan.",
+  "text": "Saya lapar banget, ayo makan."
+ },
+ {
+  "deck": "id",
+  "n": 27,
+  "i": 1,
+  "old": "Kepala saya terbentur pintu.",
+  "text": "Kepala saya kejedot pintu."
+ },
+ {
+  "deck": "id",
+  "n": 27,
+  "i": 2,
+  "old": "Pakai helm untuk melindungi kepala.",
+  "text": "Pakai helm biar kepala aman."
+ },
+ {
+  "deck": "id",
+  "n": 28,
+  "i": 1,
+  "old": "Tidur cukup baik untuk otak.",
+  "text": "Tidur cukup bagus buat otak."
+ },
+ {
+  "deck": "id",
+  "n": 28,
+  "i": 2,
+  "old": "Otak saya capek setelah belajar lama.",
+  "text": "Habis belajar lama, otak saya capek."
+ },
+ {
+  "deck": "id",
+  "n": 29,
+  "i": 1,
+  "old": "Saraf mengirim pesan dari otak ke tubuh.",
+  "text": "Saraf itu yang kirim sinyal dari otak ke seluruh tubuh."
+ },
+ {
+  "deck": "id",
+  "n": 29,
+  "i": 2,
+  "old": "Tangan saya kesemutan, mungkin sarafnya terjepit.",
+  "text": "Tangan saya kesemutan, kayaknya saraf terjepit."
+ },
+ {
+  "deck": "id",
+  "n": 30,
+  "i": 1,
+  "old": "Saya perlu waktu untuk berpikir.",
+  "text": "Saya perlu waktu buat berpikir dulu."
+ },
+ {
+  "deck": "id",
+  "n": 30,
+  "i": 2,
+  "old": "Jangan terlalu banyak berpikir, istirahat dulu.",
+  "text": "Jangan kebanyakan berpikir, istirahat dulu."
+ },
+ {
+  "deck": "id",
+  "n": 31,
+  "i": 1,
+  "old": "Saya tidak ingat nama obatnya.",
+  "text": "Saya nggak ingat nama obatnya."
+ },
+ {
+  "deck": "id",
+  "n": 31,
+  "i": 2,
+  "old": "Ingat, minum obat setelah makan.",
+  "text": "Ingat, minum obatnya habis makan, ya."
+ },
+ {
+  "deck": "id",
+  "n": 33,
+  "i": 1,
+  "old": "Saya tidur jam sebelas malam.",
+  "text": "Biasanya saya tidur jam sebelas malam."
+ },
+ {
+  "deck": "id",
+  "n": 33,
+  "i": 2,
+  "old": "Saya tidak bisa tidur semalam.",
+  "text": "Semalam saya nggak bisa tidur."
+ },
+ {
+  "deck": "id",
+  "n": 34,
+  "i": 2,
+  "old": "Saya pusing karena kurang tidur.",
+  "text": "Saya pusing, kurang tidur."
+ },
+ {
+  "deck": "id",
+  "n": 35,
+  "i": 1,
+  "old": "Saya sakit kepala sejak pagi.",
+  "text": "Saya sakit kepala dari pagi."
+ },
+ {
+  "deck": "id",
+  "n": 35,
+  "i": 2,
+  "old": "Apakah ada obat sakit kepala?",
+  "text": "Ada obat sakit kepala, nggak?"
+ },
+ {
+  "deck": "id",
+  "n": 36,
+  "i": 1,
+  "old": "Susu baik untuk tulang.",
+  "text": "Susu bagus buat tulang."
+ },
+ {
+  "deck": "id",
+  "n": 37,
+  "i": 2,
+  "old": "Lakukan pemanasan supaya sendi tidak cedera.",
+  "text": "Pemanasan dulu biar sendi nggak cedera."
+ },
+ {
+  "deck": "id",
+  "n": 38,
+  "i": 1,
+  "old": "Leher saya kaku setelah kerja di komputer.",
+  "text": "Leher saya kaku habis kerja di depan komputer."
+ },
+ {
+  "deck": "id",
+  "n": 38,
+  "i": 2,
+  "old": "Pakai syal supaya leher tetap hangat.",
+  "text": "Pakai syal biar leher tetap hangat."
+ },
+ {
+  "deck": "id",
+  "n": 39,
+  "i": 1,
+  "old": "Bahu saya pegal karena tas berat.",
+  "text": "Bahu saya pegal, tasnya berat banget."
+ },
+ {
+  "deck": "id",
+  "n": 40,
+  "i": 1,
+  "old": "Punggung saya sakit karena duduk terlalu lama.",
+  "text": "Punggung saya sakit, kelamaan duduk."
+ },
+ {
+  "deck": "id",
+  "n": 40,
+  "i": 2,
+  "old": "Tidur telentang baik untuk punggung.",
+  "text": "Tidur telentang bagus buat punggung."
+ },
+ {
+  "deck": "id",
+  "n": 41,
+  "i": 1,
+  "old": "Pinggang saya sakit setelah angkat barang.",
+  "text": "Pinggang saya sakit habis angkat barang."
+ },
+ {
+  "deck": "id",
+  "n": 41,
+  "i": 2,
+  "old": "Celana ini terlalu ketat di pinggang.",
+  "text": "Celana ini kekecilan di pinggang."
+ },
+ {
+  "deck": "id",
+  "n": 42,
+  "i": 1,
+  "old": "Lutut saya sakit waktu naik tangga.",
+  "text": "Lutut saya sakit pas naik tangga."
+ },
+ {
+  "deck": "id",
+  "n": 42,
+  "i": 2,
+  "old": "Anak itu jatuh dan lututnya luka.",
+  "text": "Dia jatuh dari sepeda, bagian lutut luka-luka."
+ },
+ {
+  "deck": "id",
+  "n": 43,
+  "i": 1,
+  "old": "Silakan berdiri di sini.",
+  "text": "Tolong berdiri di sini, ya."
+ },
+ {
+  "deck": "id",
+  "n": 44,
+  "i": 2,
+  "old": "Jangan duduk terlalu lama, sering-sering jalan.",
+  "text": "Jangan kelamaan duduk, sering-sering jalan."
+ },
+ {
+  "deck": "id",
+  "n": 45,
+  "i": 2,
+  "old": "Berjalan 30 menit sehari baik untuk kesehatan.",
+  "text": "Berjalan kaki 30 menit sehari bagus buat kesehatan."
+ },
+ {
+  "deck": "id",
+  "n": 46,
+  "i": 1,
+  "old": "Saya suka berlari di taman pada hari Minggu.",
+  "text": "Hari Minggu saya suka berlari di taman."
+ },
+ {
+  "deck": "id",
+  "n": 46,
+  "i": 2,
+  "old": "Jangan berlari di dalam rumah sakit.",
+  "text": "Jangan berlari di rumah sakit, ya."
+ },
+ {
+  "deck": "id",
+  "n": 47,
+  "i": 1,
+  "old": "Kaki saya patah waktu main sepak bola.",
+  "text": "Kaki saya patah pas main bola."
+ },
+ {
+  "deck": "id",
+  "n": 47,
+  "i": 2,
+  "old": "Tulang tangannya patah, jadi harus digips.",
+  "text": "Tangannya patah, jadi harus dipasang gips."
+ },
+ {
+  "deck": "id",
+  "n": 48,
+  "i": 2,
+  "old": "Istirahatkan mata setiap satu jam.",
+  "text": "Mata perlu istirahat tiap satu jam."
+ },
+ {
+  "deck": "id",
+  "n": 49,
+  "i": 1,
+  "old": "Cahaya ini terlalu terang untuk mata saya.",
+  "text": "Cahaya ini silau banget buat mata saya."
+ },
+ {
+  "deck": "id",
+  "n": 49,
+  "i": 2,
+  "old": "Saya suka membaca dengan cahaya matahari pagi.",
+  "text": "Saya suka baca di bawah cahaya matahari pagi."
+ },
+ {
+  "deck": "id",
+  "n": 50,
+  "i": 1,
+  "old": "Air mata saya keluar karena memotong bawang.",
+  "text": "Air mata saya keluar gara-gara potong bawang."
+ },
+ {
+  "deck": "id",
+  "n": 50,
+  "i": 2,
+  "old": "Filmnya sedih sekali, air mata saya keluar terus.",
+  "text": "Filmnya sedih banget, air mata saya keluar terus."
+ },
+ {
+  "deck": "id",
+  "n": 51,
+  "i": 1,
+  "old": "Saya tidak bisa melihat tulisan itu dengan jelas.",
+  "text": "Tulisannya kecil, saya nggak bisa melihat dengan jelas."
+ },
+ {
+  "deck": "id",
+  "n": 51,
+  "i": 2,
+  "old": "Boleh saya melihat menunya?",
+  "text": "Mbak, boleh saya melihat menunya?"
+ },
+ {
+  "deck": "id",
+  "n": 52,
+  "i": 1,
+  "old": "Saya suka menonton film di akhir pekan.",
+  "text": "Akhir pekan saya suka menonton film."
+ },
+ {
+  "deck": "id",
+  "n": 52,
+  "i": 2,
+  "old": "Jangan menonton HP terlalu dekat.",
+  "text": "Jangan menonton layar HP terlalu dekat."
+ },
+ {
+  "deck": "id",
+  "n": 53,
+  "i": 1,
+  "old": "Saya pakai kacamata untuk membaca.",
+  "text": "Saya pakai kacamata buat membaca."
+ },
+ {
+  "deck": "id",
+  "n": 53,
+  "i": 2,
+  "old": "Saya membaca buku sebelum tidur.",
+  "text": "Sebelum tidur saya suka membaca buku."
+ },
+ {
+  "deck": "id",
+  "n": 55,
+  "i": 1,
+  "old": "Kamar ini terang sekali.",
+  "text": "Kamar ini terang banget."
+ },
+ {
+  "deck": "id",
+  "n": 55,
+  "i": 2,
+  "old": "Layarnya terlalu terang, tolong dikurangi.",
+  "text": "Layarnya terlalu terang, tolong dikecilkan sedikit."
+ },
+ {
+  "deck": "id",
+  "n": 56,
+  "i": 2,
+  "old": "Jangan membaca di tempat gelap.",
+  "text": "Jangan baca di tempat gelap."
+ },
+ {
+  "deck": "id",
+  "n": 57,
+  "i": 1,
+  "old": "Minum cukup air baik untuk ginjal.",
+  "text": "Minum air yang cukup bagus buat ginjal."
+ },
+ {
+  "deck": "id",
+  "n": 57,
+  "i": 2,
+  "old": "Dokter mau memeriksa fungsi ginjal saya.",
+  "text": "Dokter mau cek fungsi ginjal saya."
+ },
+ {
+  "deck": "id",
+  "n": 58,
+  "i": 2,
+  "old": "Saya minum dua liter air setiap hari.",
+  "text": "Saya minum dua liter air tiap hari."
+ },
+ {
+  "deck": "id",
+  "n": 59,
+  "i": 2,
+  "old": "Saya mau ke kamar mandi sebentar.",
+  "text": "Permisi, boleh numpang pakai toilet?"
+ },
+ {
+  "deck": "id",
+  "n": 60,
+  "i": 1,
+  "old": "Saya sering buang air kecil di malam hari.",
+  "text": "Malam-malam saya sering buang air kecil."
+ },
+ {
+  "deck": "id",
+  "n": 60,
+  "i": 2,
+  "old": "Sakit waktu buang air kecil, Dok.",
+  "text": "Dok, sakit pas buang air kecil."
+ },
+ {
+  "deck": "id",
+  "n": 61,
+  "i": 2,
+  "old": "Jangan menahan kencing terlalu lama.",
+  "text": "Jangan ditahan, kalau mau kencing langsung ke toilet."
+ },
+ {
+  "deck": "id",
+  "n": 62,
+  "i": 2,
+  "old": "Cuaca panas bikin cepat haus.",
+  "text": "Cuaca panas bikin gampang haus."
+ },
+ {
+  "deck": "id",
+  "n": 63,
+  "i": 1,
+  "old": "Cuci tangan supaya kuman hilang.",
+  "text": "Cuci tangan biar kuman hilang."
+ },
+ {
+  "deck": "id",
+  "n": 63,
+  "i": 2,
+  "old": "Jangan makan makanan yang jatuh, banyak kumannya.",
+  "text": "Makanan yang jatuh jangan dimakan, banyak kuman."
+ },
+ {
+  "deck": "id",
+  "n": 65,
+  "i": 2,
+  "old": "Pakai jaket supaya tidak pilek.",
+  "text": "Pakai jaket biar nggak pilek."
+ },
+ {
+  "deck": "id",
+  "n": 66,
+  "i": 1,
+  "old": "Apotek di mana? Saya mau beli obat.",
+  "text": "Apotek di mana, ya? Saya mau beli obat."
+ },
+ {
+  "deck": "id",
+  "n": 67,
+  "i": 1,
+  "old": "Saya sakit, hari ini tidak masuk kerja.",
+  "text": "Saya lagi sakit, hari ini nggak masuk kerja."
+ },
+ {
+  "deck": "id",
+  "n": 68,
+  "i": 1,
+  "old": "Semoga cepat sehat kembali!",
+  "text": "Semoga cepat sehat lagi, ya!"
+ },
+ {
+  "deck": "id",
+  "n": 68,
+  "i": 2,
+  "old": "Makan sayur supaya badan sehat.",
+  "text": "Makan sayur biar badan sehat."
+ },
+ {
+  "deck": "id",
+  "n": 69,
+  "i": 1,
+  "old": "Semoga lekas sembuh!",
+  "text": "Semoga cepat sembuh, ya!"
+ },
+ {
+  "deck": "id",
+  "n": 70,
+  "i": 1,
+  "old": "Anda perlu istirahat dua hari.",
+  "text": "Kamu perlu istirahat dua hari."
+ },
+ {
+  "deck": "id",
+  "n": 71,
+  "i": 1,
+  "old": "Jangan lupa minum obat sesudah makan.",
+  "text": "Jangan lupa minum obat habis makan."
+ },
+ {
+  "deck": "id",
+  "n": 74,
+  "i": 1,
+  "old": "Bayinya sedang tidur.",
+  "text": "Bayi lagi tidur, jangan berisik, ya."
+ },
+ {
+  "deck": "id",
+  "n": 74,
+  "i": 2,
+  "old": "Berapa umur bayi Anda?",
+  "text": "Bayi Ibu umur berapa?"
+ },
+ {
+  "deck": "id",
+  "n": 75,
+  "i": 1,
+  "old": "Istri saya sedang hamil lima bulan.",
+  "text": "Istri saya lagi hamil lima bulan."
+ },
+ {
+  "deck": "id",
+  "n": 75,
+  "i": 2,
+  "old": "Ibu hamil boleh duduk di sini.",
+  "text": "Ibu hamil, silakan duduk di sini."
+ },
+ {
+  "deck": "id",
+  "n": 77,
+  "i": 1,
+  "old": "Kakak saya melahirkan anak kedua kemarin.",
+  "text": "Kakak saya baru melahirkan anak kedua kemarin."
+ },
+ {
+  "deck": "id",
+  "n": 78,
+  "i": 1,
+  "old": "Anak-anak tumbuh dengan cepat.",
+  "text": "Anak-anak cepat banget tumbuh."
+ },
+ {
+  "deck": "id",
+  "n": 78,
+  "i": 2,
+  "old": "Makan sayur supaya cepat tumbuh besar.",
+  "text": "Makan sayur biar cepat tumbuh besar."
+ },
+ {
+  "deck": "id",
+  "n": 79,
+  "i": 1,
+  "old": "Olahraga membuat tubuh lebih sehat.",
+  "text": "Olahraga bikin tubuh jadi lebih sehat."
+ },
+ {
+  "deck": "id",
+  "n": 79,
+  "i": 2,
+  "old": "Badan saya lemas hari ini.",
+  "text": "Tubuh saya lemas banget hari ini."
+ },
+ {
+  "deck": "id",
+  "n": 80,
+  "i": 2,
+  "old": "Pakai tabir surya untuk melindungi kulit.",
+  "text": "Pakai tabir surya biar kulit nggak terbakar."
+ },
+ {
+  "deck": "id",
+  "n": 81,
+  "i": 2,
+  "old": "Wajahmu pucat, kamu sakit?",
+  "text": "Wajahmu pucat banget, kamu sakit?"
+ },
+ {
+  "deck": "id",
+  "n": 82,
+  "i": 1,
+  "old": "Telinga saya sakit setelah berenang.",
+  "text": "Telinga saya sakit habis berenang."
+ },
+ {
+  "deck": "id",
+  "n": 82,
+  "i": 2,
+  "old": "Suaranya terlalu keras untuk telinga.",
+  "text": "Suaranya keras banget, telinga saya sakit."
+ },
+ {
+  "deck": "id",
+  "n": 83,
+  "i": 2,
+  "old": "Tangan saya dingin sekali.",
+  "text": "Tangan saya dingin banget."
+ },
+ {
+  "deck": "id",
+  "n": 84,
+  "i": 2,
+  "old": "Dia memakai cincin di jari manis.",
+  "text": "Dia pakai cincin di jari manis."
+ },
+ {
+  "deck": "id",
+  "n": 85,
+  "i": 1,
+  "old": "Kaki saya pegal setelah jalan jauh.",
+  "text": "Kaki saya pegal habis jalan jauh."
+ },
+ {
+  "deck": "id",
+  "n": 86,
+  "i": 1,
+  "old": "Jangan menyentuh luka dengan tangan kotor.",
+  "text": "Jangan menyentuh lukanya pakai tangan kotor."
+ },
+ {
+  "deck": "id",
+  "n": 86,
+  "i": 2,
+  "old": "Tolong jangan menyentuh barang di toko ini.",
+  "text": "Tolong jangan menyentuh barang di sini, ya."
+ },
+ {
+  "deck": "id",
+  "n": 87,
+  "i": 2,
+  "old": "Saya merasa capek sekali.",
+  "text": "Saya merasa capek banget."
+ },
+ {
+  "deck": "id",
+  "n": 88,
+  "i": 1,
+  "old": "Hari ini panas sekali.",
+  "text": "Hari ini panas banget."
+ },
+ {
+  "deck": "id",
+  "n": 89,
+  "i": 1,
+  "old": "Saya kedinginan, AC-nya terlalu dingin.",
+  "text": "Saya kedinginan, AC-nya dingin banget."
+ },
+ {
+  "deck": "ja",
+  "n": 1,
+  "i": 1,
+  "old": "運動の後、心臓がドキドキします。",
+  "text": "走ったあと、心臓がドキドキします。"
+ },
+ {
+  "deck": "ja",
+  "n": 1,
+  "i": 2,
+  "old": "お医者さんが心臓の音を聞きました。",
+  "text": "お医者さんに心臓の音を聞いてもらいました。"
+ },
+ {
+  "deck": "ja",
+  "n": 2,
+  "i": 1,
+  "old": "明日の朝、血の検査をします。",
+  "text": "明日の朝、血の検査があります。"
+ },
+ {
+  "deck": "ja",
+  "n": 19,
+  "i": 2,
+  "old": "この薬はご飯を食べた後に飲みます。",
+  "text": "ご飯を食べたあとに、この薬を飲んでください。"
+ },
+ {
+  "deck": "ja",
+  "n": 25,
+  "i": 1,
+  "old": "よく寝ると、脳が休みます。",
+  "text": "寝ないと、脳が疲れます。"
+ },
+ {
+  "deck": "ja",
+  "n": 33,
+  "i": 1,
+  "old": "パソコンの仕事で首が痛いです。",
+  "text": "パソコンを使いすぎて、首が痛いです。"
+ },
+ {
+  "deck": "ja",
+  "n": 51,
+  "i": 2,
+  "old": "病院で腎臓の検査をしました。",
+  "text": "病院で腎臓を調べてもらいました。"
+ },
+ {
+  "deck": "ja",
+  "n": 66,
+  "i": 1,
+  "old": "女のお医者さんをお願いします。",
+  "text": "女の先生でお願いします。"
+ },
+ {
+  "deck": "ja",
+  "n": 73,
+  "i": 2,
+  "old": "祖父は耳が少し遠いです。",
+  "text": "おじいちゃんは耳が遠くなりました。"
+ },
+ {
+  "deck": "ja",
+  "n": 78,
+  "i": 1,
+  "old": "少し寒さを感じます。",
+  "text": "今日はちょっと寒く感じます。"
+ }
+]

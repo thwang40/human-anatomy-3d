@@ -14,7 +14,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-01-ex2.mp3",
-  "text": "Dokter mendengarkan jantung saya.",
+  "text": "Dokter lagi periksa jantung saya.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -44,13 +44,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-03-ex1.mp3",
-  "text": "Pembuluh darah membawa darah ke seluruh tubuh.",
+  "text": "Pembuluh darah itu yang bawa darah ke seluruh tubuh.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-03-ex2.mp3",
-  "text": "Olahraga baik untuk pembuluh darah.",
+  "text": "Olahraga bagus buat pembuluh darah.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -80,13 +80,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-05-ex1.mp3",
-  "text": "Jantung saya berdetak kencang waktu saya gugup.",
+  "text": "Jantung saya berdetak kencang banget pas saya gugup.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-05-ex2.mp3",
-  "text": "Jantung bayi berdetak lebih cepat.",
+  "text": "Jantung bayi berdetak lebih cepat daripada jantung orang dewasa.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -104,7 +104,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-06-ex2.mp3",
-  "text": "Air mengalir dari keran.",
+  "text": "Airnya nggak mengalir, kerannya rusak, ya?",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -116,13 +116,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-07-ex1.mp3",
-  "text": "Jari saya berdarah karena kena pisau.",
+  "text": "Jari saya berdarah, tadi kena pisau.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-07-ex2.mp3",
-  "text": "Gusi saya berdarah waktu sikat gigi.",
+  "text": "Gusi saya berdarah pas sikat gigi.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -140,7 +140,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-08-ex2.mp3",
-  "text": "Tolong tutup hidung dan mulut saat batuk.",
+  "text": "Tutup hidung dan mulut kamu pas batuk, ya.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -158,7 +158,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-09-ex2.mp3",
-  "text": "Minum air hangat baik untuk tenggorokan.",
+  "text": "Minum air hangat enak buat tenggorokan.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -170,13 +170,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-10-ex1.mp3",
-  "text": "Merokok tidak baik untuk paru-paru.",
+  "text": "Merokok nggak baik buat paru-paru.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-10-ex2.mp3",
-  "text": "Dokter memeriksa paru-paru saya dengan stetoskop.",
+  "text": "Dokter periksa paru-paru saya pakai stetoskop.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -194,7 +194,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-11-ex2.mp3",
-  "text": "Saya sesak napas setelah naik tangga.",
+  "text": "Saya sesak napas habis naik tangga.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -224,7 +224,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-13-ex1.mp3",
-  "text": "Saya suka menghirup udara segar di pagi hari.",
+  "text": "Enak banget menghirup udara segar pagi-pagi.",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -242,13 +242,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-14-ex1.mp3",
-  "text": "Silakan mengembuskan napas pelan-pelan.",
+  "text": "Tarik napas dulu, terus mengembuskan pelan-pelan, ya.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-14-ex2.mp3",
-  "text": "Dia mengembuskan napas panjang karena lelah.",
+  "text": "Dia mengembuskan napas panjang, kelihatan capek banget.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -260,7 +260,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-15-ex1.mp3",
-  "text": "Saya batuk dan pilek sudah tiga hari.",
+  "text": "Saya sudah tiga hari batuk pilek.",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -278,13 +278,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-16-ex1.mp3",
-  "text": "Tolong buka mulut Anda.",
+  "text": "Coba buka mulut, ya.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-16-ex2.mp3",
-  "text": "Jangan bicara dengan mulut penuh.",
+  "text": "Jangan ngomong pas mulut penuh.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -296,13 +296,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-17-ex1.mp3",
-  "text": "Gigi saya sakit, saya mau ke dokter gigi.",
+  "text": "Gigi saya sakit, mau ke dokter gigi.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-17-ex2.mp3",
-  "text": "Sikat gigi dua kali sehari.",
+  "text": "Sikat gigi dua kali sehari, ya.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -320,7 +320,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-18-ex2.mp3",
-  "text": "Perut saya bunyi, saya lapar.",
+  "text": "Perut saya bunyi terus, sudah lapar.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -338,7 +338,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-19-ex2.mp3",
-  "text": "Kopi bisa membuat lambung tidak nyaman.",
+  "text": "Minum kopi bikin lambung saya nggak enak.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -350,13 +350,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-20-ex1.mp3",
-  "text": "Makanan dicerna di usus.",
+  "text": "Usus saya lagi nggak enak, mungkin salah makan.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-20-ex2.mp3",
-  "text": "Sayur dan buah baik untuk usus.",
+  "text": "Sayur sama buah bagus buat usus.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -368,13 +368,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-21-ex1.mp3",
-  "text": "Ayo makan siang bersama.",
+  "text": "Ayo makan siang bareng.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-21-ex2.mp3",
-  "text": "Obat ini diminum sesudah makan.",
+  "text": "Obat ini diminum habis makan.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -386,7 +386,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-22-ex1.mp3",
-  "text": "Saya mau minum air putih.",
+  "text": "Saya mau minum air putih aja.",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -404,13 +404,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-23-ex1.mp3",
-  "text": "Mengunyah makanan pelan-pelan baik untuk perut.",
+  "text": "Kalau mengunyah pelan-pelan, perut jadi lebih enak.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-23-ex2.mp3",
-  "text": "Saya susah mengunyah karena gigi sakit.",
+  "text": "Gigi saya sakit, jadi susah mengunyah.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -422,13 +422,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-24-ex1.mp3",
-  "text": "Saya sakit waktu menelan makanan.",
+  "text": "Pas saya menelan, tenggorokan sakit.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-24-ex2.mp3",
-  "text": "Anak kecil susah menelan obat.",
+  "text": "Anak kecil biasanya susah menelan obat.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -440,7 +440,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-25-ex1.mp3",
-  "text": "Saya lapar sekali, ayo makan.",
+  "text": "Saya lapar banget, ayo makan.",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -476,13 +476,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-27-ex1.mp3",
-  "text": "Kepala saya terbentur pintu.",
+  "text": "Kepala saya kejedot pintu.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-27-ex2.mp3",
-  "text": "Pakai helm untuk melindungi kepala.",
+  "text": "Pakai helm biar kepala aman.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -494,13 +494,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-28-ex1.mp3",
-  "text": "Tidur cukup baik untuk otak.",
+  "text": "Tidur cukup bagus buat otak.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-28-ex2.mp3",
-  "text": "Otak saya capek setelah belajar lama.",
+  "text": "Habis belajar lama, otak saya capek.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -512,13 +512,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-29-ex1.mp3",
-  "text": "Saraf mengirim pesan dari otak ke tubuh.",
+  "text": "Saraf itu yang kirim sinyal dari otak ke seluruh tubuh.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-29-ex2.mp3",
-  "text": "Tangan saya kesemutan, mungkin sarafnya terjepit.",
+  "text": "Tangan saya kesemutan, kayaknya saraf terjepit.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -530,13 +530,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-30-ex1.mp3",
-  "text": "Saya perlu waktu untuk berpikir.",
+  "text": "Saya perlu waktu buat berpikir dulu.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-30-ex2.mp3",
-  "text": "Jangan terlalu banyak berpikir, istirahat dulu.",
+  "text": "Jangan kebanyakan berpikir, istirahat dulu.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -548,13 +548,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-31-ex1.mp3",
-  "text": "Saya tidak ingat nama obatnya.",
+  "text": "Saya nggak ingat nama obatnya.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-31-ex2.mp3",
-  "text": "Ingat, minum obat setelah makan.",
+  "text": "Ingat, minum obatnya habis makan, ya.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -584,13 +584,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-33-ex1.mp3",
-  "text": "Saya tidur jam sebelas malam.",
+  "text": "Biasanya saya tidur jam sebelas malam.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-33-ex2.mp3",
-  "text": "Saya tidak bisa tidur semalam.",
+  "text": "Semalam saya nggak bisa tidur.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -608,7 +608,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-34-ex2.mp3",
-  "text": "Saya pusing karena kurang tidur.",
+  "text": "Saya pusing, kurang tidur.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -620,13 +620,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-35-ex1.mp3",
-  "text": "Saya sakit kepala sejak pagi.",
+  "text": "Saya sakit kepala dari pagi.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-35-ex2.mp3",
-  "text": "Apakah ada obat sakit kepala?",
+  "text": "Ada obat sakit kepala, nggak?",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -638,7 +638,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-36-ex1.mp3",
-  "text": "Susu baik untuk tulang.",
+  "text": "Susu bagus buat tulang.",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -662,7 +662,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-37-ex2.mp3",
-  "text": "Lakukan pemanasan supaya sendi tidak cedera.",
+  "text": "Pemanasan dulu biar sendi nggak cedera.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -674,13 +674,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-38-ex1.mp3",
-  "text": "Leher saya kaku setelah kerja di komputer.",
+  "text": "Leher saya kaku habis kerja di depan komputer.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-38-ex2.mp3",
-  "text": "Pakai syal supaya leher tetap hangat.",
+  "text": "Pakai syal biar leher tetap hangat.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -692,7 +692,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-39-ex1.mp3",
-  "text": "Bahu saya pegal karena tas berat.",
+  "text": "Bahu saya pegal, tasnya berat banget.",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -710,13 +710,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-40-ex1.mp3",
-  "text": "Punggung saya sakit karena duduk terlalu lama.",
+  "text": "Punggung saya sakit, kelamaan duduk.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-40-ex2.mp3",
-  "text": "Tidur telentang baik untuk punggung.",
+  "text": "Tidur telentang bagus buat punggung.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -728,13 +728,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-41-ex1.mp3",
-  "text": "Pinggang saya sakit setelah angkat barang.",
+  "text": "Pinggang saya sakit habis angkat barang.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-41-ex2.mp3",
-  "text": "Celana ini terlalu ketat di pinggang.",
+  "text": "Celana ini kekecilan di pinggang.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -746,13 +746,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-42-ex1.mp3",
-  "text": "Lutut saya sakit waktu naik tangga.",
+  "text": "Lutut saya sakit pas naik tangga.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-42-ex2.mp3",
-  "text": "Anak itu jatuh dan lututnya luka.",
+  "text": "Dia jatuh dari sepeda, bagian lutut luka-luka.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -764,7 +764,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-43-ex1.mp3",
-  "text": "Silakan berdiri di sini.",
+  "text": "Tolong berdiri di sini, ya.",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -788,7 +788,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-44-ex2.mp3",
-  "text": "Jangan duduk terlalu lama, sering-sering jalan.",
+  "text": "Jangan kelamaan duduk, sering-sering jalan.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -806,7 +806,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-45-ex2.mp3",
-  "text": "Berjalan 30 menit sehari baik untuk kesehatan.",
+  "text": "Berjalan kaki 30 menit sehari bagus buat kesehatan.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -818,13 +818,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-46-ex1.mp3",
-  "text": "Saya suka berlari di taman pada hari Minggu.",
+  "text": "Hari Minggu saya suka berlari di taman.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-46-ex2.mp3",
-  "text": "Jangan berlari di dalam rumah sakit.",
+  "text": "Jangan berlari di rumah sakit, ya.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -836,13 +836,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-47-ex1.mp3",
-  "text": "Kaki saya patah waktu main sepak bola.",
+  "text": "Kaki saya patah pas main bola.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-47-ex2.mp3",
-  "text": "Tulang tangannya patah, jadi harus digips.",
+  "text": "Tangannya patah, jadi harus dipasang gips.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -860,7 +860,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-48-ex2.mp3",
-  "text": "Istirahatkan mata setiap satu jam.",
+  "text": "Mata perlu istirahat tiap satu jam.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -872,13 +872,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-49-ex1.mp3",
-  "text": "Cahaya ini terlalu terang untuk mata saya.",
+  "text": "Cahaya ini silau banget buat mata saya.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-49-ex2.mp3",
-  "text": "Saya suka membaca dengan cahaya matahari pagi.",
+  "text": "Saya suka baca di bawah cahaya matahari pagi.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -890,13 +890,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-50-ex1.mp3",
-  "text": "Air mata saya keluar karena memotong bawang.",
+  "text": "Air mata saya keluar gara-gara potong bawang.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-50-ex2.mp3",
-  "text": "Filmnya sedih sekali, air mata saya keluar terus.",
+  "text": "Filmnya sedih banget, air mata saya keluar terus.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -908,13 +908,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-51-ex1.mp3",
-  "text": "Saya tidak bisa melihat tulisan itu dengan jelas.",
+  "text": "Tulisannya kecil, saya nggak bisa melihat dengan jelas.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-51-ex2.mp3",
-  "text": "Boleh saya melihat menunya?",
+  "text": "Mbak, boleh saya melihat menunya?",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -926,13 +926,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-52-ex1.mp3",
-  "text": "Saya suka menonton film di akhir pekan.",
+  "text": "Akhir pekan saya suka menonton film.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-52-ex2.mp3",
-  "text": "Jangan menonton HP terlalu dekat.",
+  "text": "Jangan menonton layar HP terlalu dekat.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -944,13 +944,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-53-ex1.mp3",
-  "text": "Saya pakai kacamata untuk membaca.",
+  "text": "Saya pakai kacamata buat membaca.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-53-ex2.mp3",
-  "text": "Saya membaca buku sebelum tidur.",
+  "text": "Sebelum tidur saya suka membaca buku.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -980,13 +980,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-55-ex1.mp3",
-  "text": "Kamar ini terang sekali.",
+  "text": "Kamar ini terang banget.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-55-ex2.mp3",
-  "text": "Layarnya terlalu terang, tolong dikurangi.",
+  "text": "Layarnya terlalu terang, tolong dikecilkan sedikit.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1004,7 +1004,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-56-ex2.mp3",
-  "text": "Jangan membaca di tempat gelap.",
+  "text": "Jangan baca di tempat gelap.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1016,13 +1016,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-57-ex1.mp3",
-  "text": "Minum cukup air baik untuk ginjal.",
+  "text": "Minum air yang cukup bagus buat ginjal.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-57-ex2.mp3",
-  "text": "Dokter mau memeriksa fungsi ginjal saya.",
+  "text": "Dokter mau cek fungsi ginjal saya.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1040,7 +1040,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-58-ex2.mp3",
-  "text": "Saya minum dua liter air setiap hari.",
+  "text": "Saya minum dua liter air tiap hari.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1058,7 +1058,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-59-ex2.mp3",
-  "text": "Saya mau ke kamar mandi sebentar.",
+  "text": "Permisi, boleh numpang pakai toilet?",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1070,13 +1070,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-60-ex1.mp3",
-  "text": "Saya sering buang air kecil di malam hari.",
+  "text": "Malam-malam saya sering buang air kecil.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-60-ex2.mp3",
-  "text": "Sakit waktu buang air kecil, Dok.",
+  "text": "Dok, sakit pas buang air kecil.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1094,7 +1094,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-61-ex2.mp3",
-  "text": "Jangan menahan kencing terlalu lama.",
+  "text": "Jangan ditahan, kalau mau kencing langsung ke toilet.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1112,7 +1112,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-62-ex2.mp3",
-  "text": "Cuaca panas bikin cepat haus.",
+  "text": "Cuaca panas bikin gampang haus.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1124,13 +1124,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-63-ex1.mp3",
-  "text": "Cuci tangan supaya kuman hilang.",
+  "text": "Cuci tangan biar kuman hilang.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-63-ex2.mp3",
-  "text": "Jangan makan makanan yang jatuh, banyak kumannya.",
+  "text": "Makanan yang jatuh jangan dimakan, banyak kuman.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1166,7 +1166,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-65-ex2.mp3",
-  "text": "Pakai jaket supaya tidak pilek.",
+  "text": "Pakai jaket biar nggak pilek.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1178,7 +1178,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-66-ex1.mp3",
-  "text": "Apotek di mana? Saya mau beli obat.",
+  "text": "Apotek di mana, ya? Saya mau beli obat.",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -1196,7 +1196,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-67-ex1.mp3",
-  "text": "Saya sakit, hari ini tidak masuk kerja.",
+  "text": "Saya lagi sakit, hari ini nggak masuk kerja.",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -1214,13 +1214,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-68-ex1.mp3",
-  "text": "Semoga cepat sehat kembali!",
+  "text": "Semoga cepat sehat lagi, ya!",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-68-ex2.mp3",
-  "text": "Makan sayur supaya badan sehat.",
+  "text": "Makan sayur biar badan sehat.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1232,7 +1232,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-69-ex1.mp3",
-  "text": "Semoga lekas sembuh!",
+  "text": "Semoga cepat sembuh, ya!",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -1250,7 +1250,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-70-ex1.mp3",
-  "text": "Anda perlu istirahat dua hari.",
+  "text": "Kamu perlu istirahat dua hari.",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -1268,7 +1268,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-71-ex1.mp3",
-  "text": "Jangan lupa minum obat sesudah makan.",
+  "text": "Jangan lupa minum obat habis makan.",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -1322,13 +1322,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-74-ex1.mp3",
-  "text": "Bayinya sedang tidur.",
+  "text": "Bayi lagi tidur, jangan berisik, ya.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-74-ex2.mp3",
-  "text": "Berapa umur bayi Anda?",
+  "text": "Bayi Ibu umur berapa?",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1340,13 +1340,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-75-ex1.mp3",
-  "text": "Istri saya sedang hamil lima bulan.",
+  "text": "Istri saya lagi hamil lima bulan.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-75-ex2.mp3",
-  "text": "Ibu hamil boleh duduk di sini.",
+  "text": "Ibu hamil, silakan duduk di sini.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1376,7 +1376,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-77-ex1.mp3",
-  "text": "Kakak saya melahirkan anak kedua kemarin.",
+  "text": "Kakak saya baru melahirkan anak kedua kemarin.",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -1394,13 +1394,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-78-ex1.mp3",
-  "text": "Anak-anak tumbuh dengan cepat.",
+  "text": "Anak-anak cepat banget tumbuh.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-78-ex2.mp3",
-  "text": "Makan sayur supaya cepat tumbuh besar.",
+  "text": "Makan sayur biar cepat tumbuh besar.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1412,13 +1412,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-79-ex1.mp3",
-  "text": "Olahraga membuat tubuh lebih sehat.",
+  "text": "Olahraga bikin tubuh jadi lebih sehat.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-79-ex2.mp3",
-  "text": "Badan saya lemas hari ini.",
+  "text": "Tubuh saya lemas banget hari ini.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1436,7 +1436,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-80-ex2.mp3",
-  "text": "Pakai tabir surya untuk melindungi kulit.",
+  "text": "Pakai tabir surya biar kulit nggak terbakar.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1454,7 +1454,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-81-ex2.mp3",
-  "text": "Wajahmu pucat, kamu sakit?",
+  "text": "Wajahmu pucat banget, kamu sakit?",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1466,13 +1466,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-82-ex1.mp3",
-  "text": "Telinga saya sakit setelah berenang.",
+  "text": "Telinga saya sakit habis berenang.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-82-ex2.mp3",
-  "text": "Suaranya terlalu keras untuk telinga.",
+  "text": "Suaranya keras banget, telinga saya sakit.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1490,7 +1490,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-83-ex2.mp3",
-  "text": "Tangan saya dingin sekali.",
+  "text": "Tangan saya dingin banget.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1508,7 +1508,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-84-ex2.mp3",
-  "text": "Dia memakai cincin di jari manis.",
+  "text": "Dia pakai cincin di jari manis.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1520,7 +1520,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-85-ex1.mp3",
-  "text": "Kaki saya pegal setelah jalan jauh.",
+  "text": "Kaki saya pegal habis jalan jauh.",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -1538,13 +1538,13 @@
  {
   "dir": "vocab-id",
   "file": "vid-86-ex1.mp3",
-  "text": "Jangan menyentuh luka dengan tangan kotor.",
+  "text": "Jangan menyentuh lukanya pakai tangan kotor.",
   "voice": "id-ID-GadisNeural"
  },
  {
   "dir": "vocab-id",
   "file": "vid-86-ex2.mp3",
-  "text": "Tolong jangan menyentuh barang di toko ini.",
+  "text": "Tolong jangan menyentuh barang di sini, ya.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1562,7 +1562,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-87-ex2.mp3",
-  "text": "Saya merasa capek sekali.",
+  "text": "Saya merasa capek banget.",
   "voice": "id-ID-ArdiNeural"
  },
  {
@@ -1574,7 +1574,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-88-ex1.mp3",
-  "text": "Hari ini panas sekali.",
+  "text": "Hari ini panas banget.",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -1592,7 +1592,7 @@
  {
   "dir": "vocab-id",
   "file": "vid-89-ex1.mp3",
-  "text": "Saya kedinginan, AC-nya terlalu dingin.",
+  "text": "Saya kedinginan, AC-nya dingin banget.",
   "voice": "id-ID-GadisNeural"
  },
  {
@@ -1610,13 +1610,13 @@
  {
   "dir": "vocab-ja",
   "file": "vja-01-ex1.mp3",
-  "text": "運動の後、心臓がドキドキします。",
+  "text": "走ったあと、心臓がドキドキします。",
   "voice": "ja-JP-NanamiNeural"
  },
  {
   "dir": "vocab-ja",
   "file": "vja-01-ex2.mp3",
-  "text": "お医者さんが心臓の音を聞きました。",
+  "text": "お医者さんに心臓の音を聞いてもらいました。",
   "voice": "ja-JP-KeitaNeural"
  },
  {
@@ -1628,7 +1628,7 @@
  {
   "dir": "vocab-ja",
   "file": "vja-02-ex1.mp3",
-  "text": "明日の朝、血の検査をします。",
+  "text": "明日の朝、血の検査があります。",
   "voice": "ja-JP-NanamiNeural"
  },
  {
@@ -1940,7 +1940,7 @@
  {
   "dir": "vocab-ja",
   "file": "vja-19-ex2.mp3",
-  "text": "この薬はご飯を食べた後に飲みます。",
+  "text": "ご飯を食べたあとに、この薬を飲んでください。",
   "voice": "ja-JP-KeitaNeural"
  },
  {
@@ -2042,7 +2042,7 @@
  {
   "dir": "vocab-ja",
   "file": "vja-25-ex1.mp3",
-  "text": "よく寝ると、脳が休みます。",
+  "text": "寝ないと、脳が疲れます。",
   "voice": "ja-JP-NanamiNeural"
  },
  {
@@ -2186,7 +2186,7 @@
  {
   "dir": "vocab-ja",
   "file": "vja-33-ex1.mp3",
-  "text": "パソコンの仕事で首が痛いです。",
+  "text": "パソコンを使いすぎて、首が痛いです。",
   "voice": "ja-JP-NanamiNeural"
  },
  {
@@ -2516,7 +2516,7 @@
  {
   "dir": "vocab-ja",
   "file": "vja-51-ex2.mp3",
-  "text": "病院で腎臓の検査をしました。",
+  "text": "病院で腎臓を調べてもらいました。",
   "voice": "ja-JP-KeitaNeural"
  },
  {
@@ -2780,7 +2780,7 @@
  {
   "dir": "vocab-ja",
   "file": "vja-66-ex1.mp3",
-  "text": "女のお医者さんをお願いします。",
+  "text": "女の先生でお願いします。",
   "voice": "ja-JP-NanamiNeural"
  },
  {
@@ -2912,7 +2912,7 @@
  {
   "dir": "vocab-ja",
   "file": "vja-73-ex2.mp3",
-  "text": "祖父は耳が少し遠いです。",
+  "text": "おじいちゃんは耳が遠くなりました。",
   "voice": "ja-JP-KeitaNeural"
  },
  {
@@ -2996,7 +2996,7 @@
  {
   "dir": "vocab-ja",
   "file": "vja-78-ex1.mp3",
-  "text": "少し寒さを感じます。",
+  "text": "今日はちょっと寒く感じます。",
   "voice": "ja-JP-NanamiNeural"
  },
  {

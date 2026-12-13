@@ -1,0 +1,131 @@
+#ID
+1|2|Dokter lagi periksa jantung saya.|醫生正在檢查我的心臟。|The doctor is checking my heart.
+3|1|Pembuluh darah itu yang bawa darah ke seluruh tubuh.|血管就是負責把血送到全身的。|Blood vessels are what carry blood all over the body.
+3|2|Olahraga bagus buat pembuluh darah.
+5|1|Jantung saya berdetak kencang banget pas saya gugup.|我緊張的時候心跳超快的。|My heart pounds like crazy when I'm nervous.
+5|2|Jantung bayi berdetak lebih cepat daripada jantung orang dewasa.|嬰兒的心跳比大人快。|A baby's heart beats faster than an adult's.
+6|2|Airnya nggak mengalir, kerannya rusak, ya?|水都不流，水龍頭壞了嗎？|The water isn't flowing—is the tap broken?
+7|1|Jari saya berdarah, tadi kena pisau.|我的手指流血了，剛剛被刀割到。|My finger is bleeding; I just cut it on a knife.
+7|2|Gusi saya berdarah pas sikat gigi.
+8|2|Tutup hidung dan mulut kamu pas batuk, ya.|咳嗽的時候要遮住口鼻喔。|Cover your nose and mouth when you cough, okay?
+9|2|Minum air hangat enak buat tenggorokan.|喝溫水，喉嚨會舒服一點。|Drinking warm water soothes your throat.
+10|1|Merokok nggak baik buat paru-paru.
+10|2|Dokter periksa paru-paru saya pakai stetoskop.
+11|2|Saya sesak napas habis naik tangga.
+13|1|Enak banget menghirup udara segar pagi-pagi.|一大早吸新鮮空氣好舒服。|It feels so good to breathe in fresh air in the morning.
+14|1|Tarik napas dulu, terus mengembuskan pelan-pelan, ya.|先吸氣，再慢慢吐氣喔。|Breathe in first, then slowly breathe out, okay?
+14|2|Dia mengembuskan napas panjang, kelihatan capek banget.|他長長地吐了一口氣，看起來累壞了。|He let out a long breath; he looked exhausted.
+15|1|Saya sudah tiga hari batuk pilek.
+16|1|Coba buka mulut, ya.|來，把嘴巴張開。|Open your mouth, please.
+16|2|Jangan ngomong pas mulut penuh.
+17|1|Gigi saya sakit, mau ke dokter gigi.
+17|2|Sikat gigi dua kali sehari, ya.
+18|2|Perut saya bunyi terus, sudah lapar.
+19|2|Minum kopi bikin lambung saya nggak enak.|喝咖啡讓我的胃不舒服。|Coffee makes my stomach feel off.
+20|1|Usus saya lagi nggak enak, mungkin salah makan.|我的腸子不舒服，可能吃錯東西了。|My gut feels off—maybe I ate something bad.
+20|2|Sayur sama buah bagus buat usus.
+21|1|Ayo makan siang bareng.
+21|2|Obat ini diminum habis makan.
+22|1|Saya mau minum air putih aja.
+23|1|Kalau mengunyah pelan-pelan, perut jadi lebih enak.|慢慢咀嚼的話，肚子會比較舒服。|If you chew slowly, your stomach feels better.
+23|2|Gigi saya sakit, jadi susah mengunyah.|我牙痛，所以很難咀嚼。|My tooth hurts, so it's hard to chew.
+24|1|Pas saya menelan, tenggorokan sakit.|我吞東西的時候喉嚨會痛。|My throat hurts when I swallow.
+24|2|Anak kecil biasanya susah menelan obat.
+25|1|Saya lapar banget, ayo makan.
+27|1|Kepala saya kejedot pintu.
+27|2|Pakai helm biar kepala aman.|戴安全帽，頭才安全。|Wear a helmet to keep your head safe.
+28|1|Tidur cukup bagus buat otak.
+28|2|Habis belajar lama, otak saya capek.
+29|1|Saraf itu yang kirim sinyal dari otak ke seluruh tubuh.|神經負責把訊號從大腦傳到全身。|Nerves are what send signals from the brain to the whole body.
+29|2|Tangan saya kesemutan, kayaknya saraf terjepit.|我的手發麻，好像是神經被壓到了。|My hand is tingling; I think a nerve is pinched.
+30|1|Saya perlu waktu buat berpikir dulu.|我需要先想一想。|I need some time to think first.
+30|2|Jangan kebanyakan berpikir, istirahat dulu.
+31|1|Saya nggak ingat nama obatnya.
+31|2|Ingat, minum obatnya habis makan, ya.
+33|1|Biasanya saya tidur jam sebelas malam.|我平常晚上十一點睡覺。|I usually go to bed at eleven at night.
+33|2|Semalam saya nggak bisa tidur.
+34|2|Saya pusing, kurang tidur.
+35|1|Saya sakit kepala dari pagi.
+35|2|Ada obat sakit kepala, nggak?
+36|1|Susu bagus buat tulang.
+37|2|Pemanasan dulu biar sendi nggak cedera.|先暖身，關節才不會受傷。|Warm up first so your joints don't get hurt.
+38|1|Leher saya kaku habis kerja di depan komputer.
+38|2|Pakai syal biar leher tetap hangat.
+39|1|Bahu saya pegal, tasnya berat banget.|我肩膀好痠，包包太重了。|My shoulders ache; my bag is so heavy.
+40|1|Punggung saya sakit, kelamaan duduk.|我背痛，坐太久了。|My back hurts from sitting too long.
+40|2|Tidur telentang bagus buat punggung.|仰睡對背部很好。|Sleeping on your back is good for your back.
+41|1|Pinggang saya sakit habis angkat barang.
+41|2|Celana ini kekecilan di pinggang.|這條褲子腰太緊了。|These pants are too tight at the waist.
+42|1|Lutut saya sakit pas naik tangga.
+42|2|Dia jatuh dari sepeda, bagian lutut luka-luka.|他從腳踏車上摔下來，膝蓋擦傷了。|He fell off his bike and scraped his knee.
+43|1|Tolong berdiri di sini, ya.
+44|2|Jangan kelamaan duduk, sering-sering jalan.
+45|2|Berjalan kaki 30 menit sehari bagus buat kesehatan.
+46|1|Hari Minggu saya suka berlari di taman.
+46|2|Jangan berlari di rumah sakit, ya.
+47|1|Kaki saya patah pas main bola.
+47|2|Tangannya patah, jadi harus dipasang gips.|他的手骨折了，所以要打石膏。|His arm is broken, so it needs a cast.
+48|2|Mata perlu istirahat tiap satu jam.|眼睛每小時要休息一下。|Your eyes need a rest every hour.
+49|1|Cahaya ini silau banget buat mata saya.|這光對我的眼睛太刺眼了。|This light is too dazzling for my eyes.
+49|2|Saya suka baca di bawah cahaya matahari pagi.|我喜歡在早晨的陽光下看書。|I like reading in the morning sunlight.
+50|1|Air mata saya keluar gara-gara potong bawang.
+50|2|Filmnya sedih banget, air mata saya keluar terus.
+51|1|Tulisannya kecil, saya nggak bisa melihat dengan jelas.|字太小，我看不清楚。|The writing is small; I can't see it clearly.
+51|2|Mbak, boleh saya melihat menunya?|小姐，可以給我看一下菜單嗎？|Miss, may I see the menu?
+52|1|Akhir pekan saya suka menonton film.
+52|2|Jangan menonton layar HP terlalu dekat.|看手機螢幕不要太近。|Don't watch your phone screen from too close.
+53|1|Saya pakai kacamata buat membaca.
+53|2|Sebelum tidur saya suka membaca buku.|睡前我喜歡看書。|I like reading a book before bed.
+55|1|Kamar ini terang banget.
+55|2|Layarnya terlalu terang, tolong dikecilkan sedikit.|螢幕太亮了，請調暗一點。|The screen is too bright; please turn it down a bit.
+56|2|Jangan baca di tempat gelap.
+57|1|Minum air yang cukup bagus buat ginjal.
+57|2|Dokter mau cek fungsi ginjal saya.
+58|2|Saya minum dua liter air tiap hari.
+59|2|Permisi, boleh numpang pakai toilet?|不好意思，可以借我用一下廁所嗎？|Excuse me, may I use your toilet?
+60|1|Malam-malam saya sering buang air kecil.
+60|2|Dok, sakit pas buang air kecil.
+61|2|Jangan ditahan, kalau mau kencing langsung ke toilet.|想尿就別憋，直接去廁所。|Don't hold it in—if you need to pee, just go to the toilet.
+62|2|Cuaca panas bikin gampang haus.
+63|1|Cuci tangan biar kuman hilang.
+63|2|Makanan yang jatuh jangan dimakan, banyak kuman.|掉在地上的食物不要吃，細菌很多。|Don't eat food that fell on the floor; it's full of germs.
+65|2|Pakai jaket biar nggak pilek.
+66|1|Apotek di mana, ya? Saya mau beli obat.
+67|1|Saya lagi sakit, hari ini nggak masuk kerja.
+68|1|Semoga cepat sehat lagi, ya!
+68|2|Makan sayur biar badan sehat.
+69|1|Semoga cepat sembuh, ya!
+70|1|Kamu perlu istirahat dua hari.
+71|1|Jangan lupa minum obat habis makan.
+74|1|Bayi lagi tidur, jangan berisik, ya.|寶寶在睡覺，不要吵喔。|The baby is sleeping—please keep it down.
+74|2|Bayi Ibu umur berapa?|你的寶寶多大了？|How old is your baby?
+75|1|Istri saya lagi hamil lima bulan.
+75|2|Ibu hamil, silakan duduk di sini.|孕婦請坐這裡。|Pregnant ladies, please sit here.
+77|1|Kakak saya baru melahirkan anak kedua kemarin.
+78|1|Anak-anak cepat banget tumbuh.
+78|2|Makan sayur biar cepat tumbuh besar.
+79|1|Olahraga bikin tubuh jadi lebih sehat.
+79|2|Tubuh saya lemas banget hari ini.
+80|2|Pakai tabir surya biar kulit nggak terbakar.|擦防曬，皮膚才不會曬傷。|Wear sunscreen so your skin doesn't burn.
+81|2|Wajahmu pucat banget, kamu sakit?
+82|1|Telinga saya sakit habis berenang.
+82|2|Suaranya keras banget, telinga saya sakit.|聲音好大，我耳朵好痛。|It's so loud; my ears hurt.
+83|2|Tangan saya dingin banget.
+84|2|Dia pakai cincin di jari manis.
+85|1|Kaki saya pegal habis jalan jauh.
+86|1|Jangan menyentuh lukanya pakai tangan kotor.
+86|2|Tolong jangan menyentuh barang di sini, ya.
+87|2|Saya merasa capek banget.
+88|1|Hari ini panas banget.
+89|1|Saya kedinginan, AC-nya dingin banget.
+#JA
+1|1|走[はし]ったあと、心臓[しんぞう]がドキドキします。|跑完之後，心跳很快。|My heart is pounding after I ran.
+1|2|お医者[いしゃ]さんに心臓[しんぞう]の音[おと]を聞[き]いてもらいました。|請醫生聽了我的心跳聲。|The doctor listened to my heartbeat.
+2|1|明日[あした]の朝[あさ]、血[ち]の検査[けんさ]があります。|明天早上要驗血。|I have a blood test tomorrow morning.
+19|2|ご飯[はん]を食[た]べたあとに、この薬[くすり]を飲[の]んでください。|請在吃完飯後吃這個藥。|Please take this medicine after eating.
+25|1|寝[ね]ないと、脳[のう]が疲[つか]れます。|不睡覺，大腦會累。|If you don't sleep, your brain gets tired.
+33|1|パソコンを使[つか]いすぎて、首[くび]が痛[いた]いです。|電腦用太久，脖子很痛。|I used the computer too much and my neck hurts.
+51|2|病院[びょういん]で腎臓[じんぞう]を調[しら]べてもらいました。|在醫院請醫生檢查了腎臟。|I had my kidneys checked at the hospital.
+66|1|女[おんな]の先生[せんせい]でお願[ねが]いします。|麻煩安排女醫生。|A female doctor, please.
+73|2|おじいちゃんは耳[みみ]が遠[とお]くなりました。|爺爺的耳朵變得重聽了。|My grandpa has become hard of hearing.
+78|1|今日[きょう]はちょっと寒[さむ]く感[かん]じます。|今天覺得有點冷。|It feels a bit cold today.
