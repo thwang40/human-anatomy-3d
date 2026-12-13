@@ -7,6 +7,8 @@ import { SYS_EXTRA, ORGAN_FACT, UI3 } from "./explain.js";
 import { systemInfo, systemText, organText } from "./narration.js";
 import { VOCAB, slug, UI4 } from "./vocab.js";
 import { vocabForTopic, vocabRegex } from "./vocabmatch.js";
+import { DigestSim } from "./digestsim.js";
+import { SIMT, STAGES } from "./digest_i18n.js";
 import "./style.css";
 
 const LS_KEY = "ha3d.lang", SEX_KEY = "ha3d.sex";
@@ -14,7 +16,7 @@ let sex = localStorage.getItem(SEX_KEY) === "female" ? "female" : "male";
 const $ = (s) => document.querySelector(s);
 let lang = localStorage.getItem(LS_KEY);
 if (!LANGS.some((l) => l.code === lang)) lang = "en";
-const t = (k) => UI[k]?.[lang] ?? UI3[k]?.[lang] ?? UI4[k]?.[lang] ?? UI[k]?.en ?? k;
+const t = (k) => UI[k]?.[lang] ?? UI3[k]?.[lang] ?? UI4[k]?.[lang] ?? SIMT[k]?.[lang] ?? UI[k]?.en ?? k;
 
 // ---------- WebGL check ----------
 const canvas = $("#scene");
@@ -78,6 +80,7 @@ const BODIES = {
   female: { pos: new Float32Array(femaleBuf), index: new Uint32Array(indexBuf), J: meta.female.joints, sex: "female", height: meta.female.height },
 };
 let A = null, allMeshes = [];
+const sim = new DigestSim();
 function disposeTree(o) { o.traverse((m) => { if (m.isMesh) { m.geometry.dispose(); } }); }
 function buildBody() {
   if (A) { scene.remove(A.root); disposeTree(A.root); }
@@ -85,6 +88,7 @@ function buildBody() {
   A.shellMat.uniforms.uOpacity.value = state.shell;
   scene.add(A.root);
   allMeshes = Object.values(A.organMeshes).flat();
+  if (sim.active) sim.attach(A);
 }
 
 // ---------- State ----------
@@ -207,7 +211,7 @@ function setSex(v) {
   const sel = state.selected; state.selected = null;
   buildBody(); applyVisibility(); buildSexToggle(); buildSidebar(); syncSidebar();
   if (sel) select(sel); else renderInfo();
-  setView(currentView, 700);
+  if (sim.active) simView(); else setView(currentView, 700);
 }
 function setLang(code) {
   if (!LANGS.some((l) => l.code === code)) return;
@@ -222,6 +226,7 @@ function renderTexts() {
   document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); el.setAttribute("aria-label", t(el.dataset.i18nTitle)); });
   buildSidebar();
   renderInfo();
+  renderSim();
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function buildSidebar() {
@@ -379,8 +384,8 @@ function panelSystemId(s) { return s === "reproductive" ? "reproductive_" + sex 
 function renderInfo() {
   const p = $("#info"), pn = state.panel;
   if (pn && pn.type === "org" && ORGANS[pn.key].sex && ORGANS[pn.key].sex !== sex) state.panel = null;
-  if (!state.panel) { p.hidden = true; stopAudio(); player.src = null; return; }
-  p.hidden = false;
+  if (!state.panel) { p.hidden = true; document.body.classList.remove("info-open"); stopAudio(); player.src = null; return; }
+  p.hidden = false; document.body.classList.add("info-open");
   if (pn.type === "sys") {
     const id = panelSystemId(pn.key), i = systemInfo(id);
     p.dataset.kind = "sys";
@@ -409,6 +414,8 @@ function renderInfo() {
     loadAudio("org-" + pn.key, organText(pn.key, lang));
   }
   $("#info-h-facts").textContent = t("facts");
+  const dig = (pn.type === "sys" && pn.key === "digestive") || (pn.type === "org" && ORGANS[pn.key].system === "digestive");
+  $("#info-sim").hidden = !dig; $("#info-sim-l").textContent = t("simOpen");
   renderVocab();
   updatePlayer();
 }
@@ -424,6 +431,59 @@ $("#info-vocab").addEventListener("click", (e) => {
 $("#info").addEventListener("click", (e) => { const w = e.target.closest(".vw"); if (!w) return; const c = document.getElementById("vc-" + w.dataset.v); if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } });
 $("#info-sys").addEventListener("click", (e) => { const b = e.target.closest("[data-sysopen]"); if (b) openSystem(b.dataset.sysopen); });
 
+// ---------- v5 digestion simulation ----------
+let simLastStage = -1;
+function renderSimStage() {
+  const s = sim.info().s, st = STAGES[s], m = sim.mode;
+  $("#sim-stage").textContent = (s + 1) + ". " + st.name[lang];
+  $("#sim-time").textContent = "⏱ " + t("simTransit") + ": " + st.time[m][lang];
+  $("#sim-exp").textContent = st.exp[m][lang];
+  document.querySelectorAll(".sim-dot").forEach((d, i) => { d.classList.toggle("active", i === s); d.classList.toggle("done", i < s); });
+}
+function renderSim() {
+  if (!sim.active) return;
+  document.querySelectorAll(".sim-dot span").forEach((e, i) => (e.textContent = STAGES[i].name[lang]));
+  document.querySelectorAll("#sim .pill").forEach((b) => b.classList.toggle("active", b.dataset.mode === sim.mode));
+  const pb = $("#sim-play"); pb.textContent = sim.playing ? "❚❚" : "▶"; pb.title = t(sim.playing ? "simPause" : "simPlay"); pb.setAttribute("aria-label", pb.title);
+  $("#sim-speed").textContent = sim.speed + "×";
+  $("#sim-iso").textContent = state.isolated?.k === "digestive" ? t("simShowBody") : t("simIsoGI");
+  $("#sim").dataset.mode = sim.mode;
+  renderSimStage();
+}
+function updateSimHud() {
+  const { s, frac } = sim.info();
+  $("#sim-fill").style.width = (frac * 100).toFixed(2) + "%";
+  if (s !== simLastStage) { simLastStage = s; renderSimStage(); }
+}
+function startSim() {
+  state.sys.digestive = true; SYSTEM_ORGANS.digestive.forEach((k) => (state.organ[k] = true)); applyVisibility();
+  sim.start(A); $("#sim").hidden = false; document.body.classList.add("sim-on");
+  if (window.innerWidth < 860) document.body.classList.remove("drawer-open");
+  simView(); simLastStage = -1; renderSim();
+}
+function simView() {
+  const box = new THREE.Box3(); ["stomach", "smallIntestine", "largeIntestine", "liver"].forEach((k) => box.expandByObject(A.organs[k]));
+  const c = box.getCenter(new THREE.Vector3()), h = box.getSize(new THREE.Vector3()).y, tgt = c.clone().add(new THREE.Vector3(0, -h * 0.3, 0));
+  flyTo(tgt.clone().add(new THREE.Vector3(0.1, 0.05, Math.max(0.6, h * 2.4))).toArray(), tgt.toArray());
+}
+function stopSim() { sim.stop(); $("#sim").hidden = true; document.body.classList.remove("sim-on"); }
+$("#sim").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.mode) { sim.setMode(b.dataset.mode); simLastStage = -1; renderSim(); }
+  else if (b.dataset.stage) { sim.setStage(+b.dataset.stage); simLastStage = -1; updateSimHud(); }
+  else if (b.id === "sim-play") { sim.playing = !sim.playing; renderSim(); }
+  else if (b.id === "sim-restart") { sim.restart(); sim.playing = true; simLastStage = -1; renderSim(); }
+  else if (b.id === "sim-speed") { const sp = [0.5, 1, 2]; sim.speed = sp[(sp.indexOf(sim.speed) + 1) % 3]; renderSim(); }
+  else if (b.id === "sim-iso") { if (state.isolated?.k === "digestive") { showAll(true); } else isolate("sys", "digestive"); simView(); renderSim(); }
+  else if (b.id === "sim-close") stopSim();
+});
+$("#sim-track").addEventListener("click", (e) => {
+  const r = e.currentTarget.getBoundingClientRect(), f = Math.max(0, Math.min(5.999, ((e.clientX - r.left) / r.width) * 6)), s = Math.floor(f);
+  sim.T = sim.starts()[s] + (f - s) * sim.dur[s]; sim.resetSparks(); simLastStage = -1; updateSimHud();
+});
+$("#sim-open").onclick = startSim;
+$("#info-sim").onclick = startSim;
+
 buildBody();
 // ---------- Resize / loop ----------
 function resize() {
@@ -437,8 +497,11 @@ setView("full", 1);
 if (window.innerWidth < 860) document.body.classList.remove("drawer-open"); else document.body.classList.add("drawer-open");
 
 const clock = new THREE.Clock();
+let lastF = 0;
 function frame() {
   const now = performance.now(), et = clock.getElapsedTime();
+  const dts = lastF ? (now - lastF) / 1000 : 0; lastF = now;
+  if (sim.active) { sim.update(dts); updateSimHud(); }
   if (tween) {
     let k = Math.min(1, (now - tween.t0) / tween.dur); const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
     camera.position.lerpVectors(tween.fromP, tween.toP, e); controls.target.lerpVectors(tween.fromT, tween.toT, e);
@@ -465,4 +528,4 @@ $("#loading").remove();
 frame();
 
 // Hooks for automated checks
-window.__anatomy = { vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
+window.__anatomy = { sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };

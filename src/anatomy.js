@@ -112,7 +112,7 @@ export function buildAnatomy(body) {
   const female = body.sex === "female";
   const J = body.J, jv = (n) => V(...J[n]);
   const root = new THREE.Group();
-  const systems = {}, organs = {}, organMeshes = {};
+  const systems = {}, organs = {}, organMeshes = {}, gi = {};
   const matCache = new Map();
   const T = textures();
 
@@ -393,8 +393,8 @@ export function buildAnatomy(body) {
   // ---------------- Digestive ----------------
   {
     const wet = (color, extra = {}) => ({ color, roughness: 0.38, clearcoat: 0.7, bump: "tissue", bumpScale: 0.8, sheen: 0.3, sheenColor: "#ffd0c0", ...extra });
-    add("esophagus", "digestive", taper([V(0, 1.52, 0.0), V(0, 1.42, -0.032), V(0.004, 1.3, -0.04), V(0.008, 1.18, -0.035), V(0.03, 1.1, -0.005), V(0.052, 1.075, 0.01)], 0.0068, { segments: 60, radial: 10 }), wet("#d9897a"));
-    add("stomach", "digestive", taper([V(0.05, 1.082, 0.008), V(0.072, 1.088, 0.012), V(0.098, 1.065, 0.022), V(0.108, 1.03, 0.032), V(0.095, 0.995, 0.045), V(0.06, 0.982, 0.052), V(0.025, 0.995, 0.048), V(0.0, 1.015, 0.04), V(-0.012, 1.025, 0.035)], [0.018, 0.03, 0.037, 0.039, 0.035, 0.027, 0.017, 0.011, 0.01], { segments: 80, radial: 28 }), wet("#e3907d", { bump: "muscle", bumpScale: 0.6 }));
+    add("esophagus", "digestive", taper(gi.esophagus = [V(0, 1.52, 0.0), V(0, 1.42, -0.032), V(0.004, 1.3, -0.04), V(0.008, 1.18, -0.035), V(0.03, 1.1, -0.005), V(0.052, 1.075, 0.01)], 0.0068, { segments: 60, radial: 10 }), wet("#d9897a"));
+    add("stomach", "digestive", taper(gi.stomach = [V(0.05, 1.082, 0.008), V(0.072, 1.088, 0.012), V(0.098, 1.065, 0.022), V(0.108, 1.03, 0.032), V(0.095, 0.995, 0.045), V(0.06, 0.982, 0.052), V(0.025, 0.995, 0.048), V(0.0, 1.015, 0.04), V(-0.012, 1.025, 0.035)], [0.018, 0.03, 0.037, 0.039, 0.035, 0.027, 0.017, 0.011, 0.01], { segments: 80, radial: 28 }), wet("#e3907d", { bump: "muscle", bumpScale: 0.6 }));
     add("liver", "digestive", ellipsoid([-0.038, 1.088, 0.022], [0.118, 0.058, 0.078], 64, (v) => {
       const k = 1 - (v.x + 1) * 0.3; v.y *= k + 0.12; v.z *= 0.6 + 0.4 * (1 - (v.x + 1) * 0.3); if (v.y < 0) v.y *= 0.65;
       if (v.y > 0) v.y *= 1 - 0.25 * Math.exp(-((v.x - 0.25) ** 2) / 0.01); // falciform notch between lobes
@@ -408,10 +408,11 @@ export function buildAnatomy(body) {
       const y = 0.995 - r * 0.0135, dir = r % 2 ? -1 : 1, wdt = 0.072 * (1 - Math.abs(r - 4) * 0.035);
       for (let k = 0; k <= 16; k++) { const u = k / 16; sip.push(V(dir * (-wdt + u * 2 * wdt), y + Math.sin(u * Math.PI * 6 + r) * 0.0055, 0.035 + Math.sin(u * Math.PI * 5 + r * 1.7) * 0.026)); }
     }
+    gi.sip = sip;
     add("smallIntestine", "digestive", taper(sip, 0.0078, { segments: 1100, radial: 10 }), wet("#e9a291"));
-    add("largeIntestine", "digestive", taper([V(-0.088, 0.885, 0.032), V(-0.094, 0.95, 0.035), V(-0.095, 1.005, 0.04), V(-0.082, 1.022, 0.058), V(-0.02, 1.0, 0.076), V(0.05, 1.005, 0.072), V(0.1, 1.03, 0.04), V(0.108, 0.96, 0.022), V(0.102, 0.9, 0.026), V(0.07, 0.862, 0.042), V(0.025, 0.86, 0.03), V(0.004, 0.872, -0.012), V(0.0, 0.87, -0.03)],
+    add("largeIntestine", "digestive", taper(gi.largeIntestine = [V(-0.088, 0.885, 0.032), V(-0.094, 0.95, 0.035), V(-0.095, 1.005, 0.04), V(-0.082, 1.022, 0.058), V(-0.02, 1.0, 0.076), V(0.05, 1.005, 0.072), V(0.1, 1.03, 0.04), V(0.108, 0.96, 0.022), V(0.102, 0.9, 0.026), V(0.07, 0.862, 0.042), V(0.025, 0.86, 0.03), V(0.004, 0.872, -0.012), V(0.0, 0.87, -0.03)],
       null, { segments: 600, radial: 18, radiusFn: (t) => (t < 0.06 ? 0.019 : 0.0145) * (1 + 0.16 * Math.pow(Math.abs(Math.sin(t * 95)), 0.6) - 0.08) }), wet("#c98a6e"));
-    add("rectum", "digestive", taper([V(0.0, 0.87, -0.03), V(0.0, 0.84, -0.045), V(0.0, 0.8, -0.035), V(0.0, 0.78, -0.02)], [0.013, 0.015, 0.012, 0.007], { segments: 24, radial: 14 }), wet("#b8735c"));
+    add("rectum", "digestive", taper(gi.rectum = [V(0.0, 0.87, -0.03), V(0.0, 0.84, -0.045), V(0.0, 0.8, -0.035), V(0.0, 0.78, -0.02)], [0.013, 0.015, 0.012, 0.007], { segments: 24, radial: 14 }), wet("#b8735c"));
   }
 
   // ---------------- Nervous ----------------
@@ -490,5 +491,5 @@ export function buildAnatomy(body) {
     }
   }
 
-  return { root, systems, organs, organMeshes, heartGroup, shellMat };
+  return { root, systems, organs, organMeshes, heartGroup, shellMat, gi, warp: W };
 }
