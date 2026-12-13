@@ -3,6 +3,8 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { buildAnatomy } from "./anatomy.js";
 import { LANGS, UI, SYSTEMS, ORGANS, SYSTEM_ORGANS } from "./i18n.js";
+import { SYS_EXTRA, ORGAN_FACT, UI3 } from "./explain.js";
+import { systemInfo, systemText, organText } from "./narration.js";
 import "./style.css";
 
 const LS_KEY = "ha3d.lang", SEX_KEY = "ha3d.sex";
@@ -10,7 +12,7 @@ let sex = localStorage.getItem(SEX_KEY) === "female" ? "female" : "male";
 const $ = (s) => document.querySelector(s);
 let lang = localStorage.getItem(LS_KEY);
 if (!LANGS.some((l) => l.code === lang)) lang = "en";
-const t = (k) => UI[k]?.[lang] ?? UI[k]?.en ?? k;
+const t = (k) => UI[k]?.[lang] ?? UI3[k]?.[lang] ?? UI[k]?.en ?? k;
 
 // ---------- WebGL check ----------
 const canvas = $("#scene");
@@ -87,7 +89,7 @@ function buildBody() {
 const state = {
   sys: Object.fromEntries(Object.keys(SYSTEMS).map((s) => [s, true])),
   organ: Object.fromEntries(Object.keys(ORGANS).map((o) => [o, true])),
-  isolated: null, selected: null, heartbeat: true, autoRotate: false, shell: 0.3,
+  isolated: null, selected: null, panel: null, heartbeat: true, autoRotate: false, shell: 0.3,
   expanded: {},
 };
 function applyVisibility() {
@@ -142,9 +144,17 @@ function setHighlight(organ, on) {
 function select(organ) {
   if (state.selected) setHighlight(state.selected, false);
   state.selected = organ;
-  if (organ) setHighlight(organ, true);
+  if (organ) { setHighlight(organ, true); state.panel = { type: "org", key: organ }; }
+  else if (state.panel && state.panel.type === "org") state.panel = null;
   renderInfo();
 }
+function openSystem(s) {
+  if (state.selected) setHighlight(state.selected, false);
+  state.selected = null;
+  state.panel = { type: "sys", key: s };
+  renderInfo();
+}
+function closePanel() { if (state.selected) setHighlight(state.selected, false); state.selected = null; state.panel = null; renderInfo(); }
 
 // ---------- Raycasting ----------
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -219,11 +229,12 @@ function buildSidebar() {
     return '<li class="sys" data-sys="' + s + '">' +
       '<div class="sys-row">' +
       '<button class="caret" data-act="expand" aria-label="expand">' + (state.expanded[s] ? "▾" : "▸") + "</button>" +
-      '<label class="chk"><input type="checkbox" data-act="sys"' + (state.sys[s] ? " checked" : "") + '><span class="dot" style="background:' + d.color + '"></span><span class="nm">' + esc(d.name[lang]) + '</span></label>' +
+      '<label class="chk box"><input type="checkbox" data-act="sys"' + (state.sys[s] ? " checked" : "") + '><span class="dot" style="background:' + d.color + '"></span></label>' +
+      '<button class="nm nm-btn" data-act="sys-info" title="' + esc(t("overview")) + '">' + esc(d.name[lang]) + '</button>' +
       '<span class="count">' + organs.length + "</span>" +
       '<button class="iso" data-act="iso-sys">' + esc(t("isolate")) + "</button></div>" +
       '<ul class="organs"' + (state.expanded[s] ? "" : " hidden") + ">" +
-      organs.map((o) => '<li class="org" data-org="' + o + '"><label class="chk"><input type="checkbox" data-act="org"' + (state.organ[o] ? " checked" : "") + '><span class="nm">' + esc(ORGANS[o].name[lang]) + '</span></label><button class="iso sm" data-act="iso-org">' + esc(t("isolate")) + '</button><button class="info-btn" data-act="info" aria-label="info">i</button></li>').join("") +
+      organs.map((o) => '<li class="org" data-org="' + o + '"><label class="chk box"><input type="checkbox" data-act="org"' + (state.organ[o] ? " checked" : "") + '></label><button class="nm nm-btn org-nm" data-act="info">' + esc(ORGANS[o].name[lang]) + '</button><button class="iso sm" data-act="iso-org">' + esc(t("isolate")) + '</button><button class="info-btn" data-act="info" aria-label="info">i</button></li>').join("") +
       "</ul></li>";
   }).join("");
 }
@@ -238,6 +249,7 @@ $("#system-list").addEventListener("click", (e) => {
   const act = b.dataset.act;
   if (act === "expand") { state.expanded[s] = !state.expanded[s]; sysLi.querySelector(".organs").hidden = !state.expanded[s]; b.textContent = state.expanded[s] ? "▾" : "▸"; }
   else if (act === "iso-sys") isolate("sys", s);
+  else if (act === "sys-info") openSystem(s);
   else if (act === "iso-org") isolate("org", o);
   else if (act === "info") { select(o); frameObjects([A.organs[o]]); }
 });
@@ -253,7 +265,7 @@ function isolate(type, k) {
   state.isolated = { type, k };
   applyVisibility();
   frameObjects(type === "sys" ? [A.systems[k]] : [A.organs[k]]);
-  if (type === "org") select(k);
+  if (type === "org") select(k); else openSystem(k);
 }
 function showAll(v = true) {
   for (const s of Object.keys(SYSTEMS)) state.sys[s] = v;
@@ -269,21 +281,87 @@ $("#shell").oninput = (e) => { state.shell = +e.target.value; A.shellMat.uniform
 document.querySelectorAll(".view-btn").forEach((b) => (b.onclick = () => setView(b.dataset.view)));
 $("#menu-btn").onclick = () => document.body.classList.toggle("drawer-open");
 $("#scrim").onclick = () => document.body.classList.remove("drawer-open");
-$("#info-close").onclick = () => select(null);
-$("#info-focus").onclick = () => state.selected && frameObjects([A.organs[state.selected]]);
+$("#info-close").onclick = () => closePanel();
+$("#info-focus").onclick = () => { const pn = state.panel; if (!pn) return; frameObjects([pn.type === "org" ? A.organs[pn.key] : A.systems[pn.key]]); };
 
-function renderInfo() {
-  const p = $("#info");
-  const o = state.selected && ORGANS[state.selected];
-  if (!o) { p.hidden = true; return; }
-  const s = SYSTEMS[o.system];
-  p.hidden = false;
-  $("#info-name").textContent = o.name[lang];
-  $("#info-sys").innerHTML = '<span class="dot" style="background:' + s.color + '"></span>' + esc(t("system")) + ": " + esc(s.name[lang]);
-  $("#info-fn").textContent = o.fn[lang];
-  $("#info-sysfn").textContent = s.fn[lang];
-  $("#info-facts").innerHTML = s.facts.map((f) => "<li>" + esc(f[lang]) + "</li>").join("");
+// ---------- Explanation panel + narration player ----------
+const audio = new Audio(); audio.preload = "metadata";
+const player = { id: null, src: null, speed: +(localStorage.getItem("ha3d.speed") || 1), tts: false, text: "", ttsLang: "en" };
+const SPEEDS = [0.85, 1, 1.25];
+const fmt = (x) => (isFinite(x) ? Math.floor(x / 60) + ":" + String(Math.floor(x % 60)).padStart(2, "0") : "0:00");
+function stopAudio() { audio.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); player.tts = false; updatePlayer(); }
+function loadAudio(id, text) {
+  const src = import.meta.env.BASE_URL + "audio/" + lang + "/" + id + ".mp3";
+  player.text = text; player.ttsLang = { en: "en-US", "zh-TW": "zh-TW", id: "id-ID", ja: "ja-JP", fr: "fr-FR" }[lang];
+  if (player.src === src) return;
+  stopAudio(); player.id = id; player.src = src; player.failed = false;
+  audio.src = src; audio.playbackRate = player.speed; audio.load(); updatePlayer();
 }
+function speakFallback() {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(player.text); u.lang = player.ttsLang; u.rate = player.speed;
+  u.onend = () => { player.tts = false; updatePlayer(); };
+  player.tts = true; speechSynthesis.speak(u); updatePlayer();
+}
+function togglePlay() {
+  if (player.failed) { if (player.tts) { speechSynthesis.cancel(); player.tts = false; updatePlayer(); } else speakFallback(); return; }
+  if (audio.paused) { audio.playbackRate = player.speed; audio.play().catch(() => { player.failed = true; speakFallback(); }); } else audio.pause();
+}
+function updatePlayer() {
+  const playing = player.failed ? player.tts : !audio.paused;
+  const b = $("#ap-play"); if (!b) return;
+  b.textContent = playing ? "❚❚" : "▶"; b.title = t(playing ? "pause" : "play"); b.setAttribute("aria-label", b.title);
+  $("#ap-replay").title = t("replay"); $("#ap-replay").setAttribute("aria-label", t("replay"));
+  $("#ap-speed").textContent = player.speed + "×"; $("#ap-speed").title = t("speed");
+  const d = audio.duration, c = audio.currentTime;
+  $("#ap-fill").style.width = (isFinite(d) && d ? (c / d) * 100 : 0) + "%";
+  $("#ap-time").textContent = player.failed ? t("ttsFallback") : fmt(c) + " / " + fmt(d);
+  $("#ap-label").textContent = t("listen");
+}
+audio.addEventListener("timeupdate", updatePlayer); audio.addEventListener("play", updatePlayer); audio.addEventListener("pause", updatePlayer);
+audio.addEventListener("loadedmetadata", updatePlayer); audio.addEventListener("ended", updatePlayer);
+audio.addEventListener("error", () => { if (!audio.src) return; player.failed = true; updatePlayer(); });
+$("#ap-play").onclick = togglePlay;
+$("#ap-replay").onclick = () => { if (player.failed) { speakFallback(); return; } audio.currentTime = 0; audio.playbackRate = player.speed; audio.play().catch(() => {}); };
+$("#ap-speed").onclick = () => { player.speed = SPEEDS[(SPEEDS.indexOf(player.speed) + 1) % SPEEDS.length]; localStorage.setItem("ha3d.speed", player.speed); audio.playbackRate = player.speed; if (player.tts) speakFallback(); updatePlayer(); };
+$("#ap-bar").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); if (isFinite(audio.duration)) audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration; };
+$("#info-parts").addEventListener("click", (e) => { const b = e.target.closest("[data-org]"); if (!b) return; const o = b.dataset.org; if (!state.organ[o]) { state.organ[o] = true; state.sys[ORGANS[o].system] = true; applyVisibility(); } select(o); frameObjects([A.organs[o]]); });
+function panelSystemId(s) { return s === "reproductive" ? "reproductive_" + sex : s; }
+function renderInfo() {
+  const p = $("#info"), pn = state.panel;
+  if (pn && pn.type === "org" && ORGANS[pn.key].sex && ORGANS[pn.key].sex !== sex) state.panel = null;
+  if (!state.panel) { p.hidden = true; stopAudio(); player.src = null; return; }
+  p.hidden = false;
+  if (pn.type === "sys") {
+    const id = panelSystemId(pn.key), i = systemInfo(id);
+    p.dataset.kind = "sys";
+    $("#info-name").textContent = i.name[lang];
+    $("#info-sys").innerHTML = '<span class="dot" style="background:' + i.color + '"></span>' + esc(i.role[lang]);
+    $("#info-h-overview").textContent = t("overview");
+    $("#info-fn").textContent = i.overview[lang];
+    $("#info-sysfn").textContent = i.fn[lang];
+    $("#info-facts").innerHTML = i.facts.map((f) => "<li>" + esc(f[lang]) + "</li>").join("");
+    const parts = SYSTEM_ORGANS[pn.key].filter((o) => !ORGANS[o].sex || ORGANS[o].sex === sex);
+    $("#info-h-parts").textContent = t("partsList"); $("#info-h-parts").hidden = false;
+    $("#info-parts").innerHTML = parts.map((o) => '<button class="chip" data-org="' + o + '">' + esc(ORGANS[o].name[lang]) + "</button>").join("");
+    loadAudio("sys-" + id, systemText(id, lang));
+  } else {
+    const o = ORGANS[pn.key], sid = o.system === "reproductive" ? "reproductive_" + sex : o.system, si = systemInfo(sid);
+    p.dataset.kind = "org";
+    $("#info-name").textContent = o.name[lang];
+    $("#info-sys").innerHTML = '<button class="badge" data-sysopen="' + o.system + '"><span class="dot" style="background:' + si.color + '"></span>' + esc(t("system")) + ": " + esc(si.name[lang]) + "</button>";
+    $("#info-h-overview").textContent = t("fn");
+    $("#info-fn").textContent = o.fn[lang];
+    $("#info-sysfn").textContent = si.role[lang] + " — " + si.fn[lang];
+    $("#info-facts").innerHTML = [ORGAN_FACT[pn.key], si.facts[0], si.facts[1]].map((f) => "<li>" + esc(f[lang]) + "</li>").join("");
+    $("#info-h-parts").hidden = true; $("#info-parts").innerHTML = "";
+    loadAudio("org-" + pn.key, organText(pn.key, lang));
+  }
+  $("#info-h-facts").textContent = t("facts");
+  updatePlayer();
+}
+$("#info-sys").addEventListener("click", (e) => { const b = e.target.closest("[data-sysopen]"); if (b) openSystem(b.dataset.sysopen); });
 
 buildBody();
 // ---------- Resize / loop ----------
@@ -326,4 +404,4 @@ $("#loading").remove();
 frame();
 
 // Hooks for automated checks
-window.__anatomy = { setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
+window.__anatomy = { openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };

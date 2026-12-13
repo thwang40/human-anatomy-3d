@@ -42,12 +42,24 @@
 </nav>
 <section id="info" hidden>
   <div class="info-head"><h2 id="info-name"></h2><button id="info-close" class="icon-btn" data-i18n-title="close">✕</button></div>
-  <p id="info-sys" class="info-sys"></p>
-  <h4 data-i18n="fn"></h4>
+  <div id="info-sys" class="info-sys"></div>
+  <div class="player" id="player">
+    <span class="ap-label" id="ap-label">Listen</span>
+    <div class="ap-row">
+      <button id="ap-play" class="ap-btn main" aria-label="Play">▶</button>
+      <button id="ap-replay" class="ap-btn" aria-label="Replay">↺</button>
+      <div id="ap-bar" class="ap-bar"><div id="ap-fill" class="ap-fill"></div></div>
+      <span id="ap-time" class="ap-time">0:00 / 0:00</span>
+      <button id="ap-speed" class="ap-btn speed">1×</button>
+    </div>
+  </div>
+  <h4 id="info-h-overview"></h4>
   <p id="info-fn"></p>
   <p id="info-sysfn" class="muted"></p>
-  <h4 data-i18n="facts"></h4>
+  <h4 id="info-h-facts"></h4>
   <ul id="info-facts"></ul>
+  <h4 id="info-h-parts" hidden></h4>
+  <div id="info-parts" class="chips"></div>
   <button id="info-focus" class="btn sm" data-i18n="focus">Focus</button>
 </section>
 <p class="hint" data-i18n="hint"></p>

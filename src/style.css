@@ -74,3 +74,22 @@ body.drawer-open #sidebar{transform:none}
 .sex-btn[data-sex=male].active{background:linear-gradient(180deg,#2a74c9,#1d5aa6);color:#fff}
 .sex-btn[data-sex=female].active{background:linear-gradient(180deg,#c0569a,#93407a);color:#fff}
 @media (max-width:860px){.sex-btn{padding:6px 8px}.sex-btn span:not(.sym){display:none}.sex-btn .sym{font-size:16px}}
+.chk.box{flex:none}
+.nm-btn{background:none;border:0;padding:2px 0;text-align:left;cursor:pointer;flex:1;min-width:0;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--txt)}
+.nm-btn:hover{color:#9fd3ff;text-decoration:underline;text-underline-offset:3px}
+.org .nm-btn{font-size:12.5px;color:#cdd8ea}
+.player{background:linear-gradient(180deg,rgba(95,184,255,.12),rgba(95,184,255,.05));border:1px solid rgba(95,184,255,.28);border-radius:12px;padding:9px 10px;margin:10px 0 4px}
+.ap-label{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.ap-row{display:flex;align-items:center;gap:7px}
+.ap-btn{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:8px;height:30px;min-width:30px;cursor:pointer;font-size:13px;padding:0 7px}
+.ap-btn.main{background:linear-gradient(180deg,#2a74c9,#1d5aa6);min-width:38px;font-size:14px}
+.ap-btn.speed{font-size:12px;min-width:46px}
+.ap-bar{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:6px;cursor:pointer;position:relative;overflow:hidden}
+.ap-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#5fb8ff,#9fe1ff);border-radius:6px}
+.ap-time{font-size:11px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:4px 10px;font-size:12px;cursor:pointer;color:#dbe6f5}
+.chip:hover{background:rgba(95,184,255,.2)}
+.badge{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:0;color:var(--mut);font-size:12.5px;cursor:pointer}
+.badge:hover{color:#9fd3ff}
+.info-sys{display:flex;align-items:center;gap:8px}

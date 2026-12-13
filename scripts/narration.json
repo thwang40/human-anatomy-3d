@@ -1,0 +1,1727 @@
+[
+ {
+  "lang": "en",
+  "id": "sys-circulatory",
+  "text": "Circulatory (Blood) System. The body’s transport network. The heart pumps blood into arteries, which branch into ever smaller vessels until tiny capillaries reach every cell. There, oxygen and nutrients are delivered and waste is collected, and veins carry the blood back to the heart to start the loop again. Arteries (red) carry blood away from the heart; veins (blue) bring it back. An adult has about 5 liters of blood. All blood vessels laid end to end would stretch about 100,000 km."
+ },
+ {
+  "lang": "en",
+  "id": "sys-lymphatic",
+  "text": "Lymphatic System. Drainage and immune defense. Fluid that leaks out of blood vessels into tissues is collected by thin lymphatic vessels. On its way back to the bloodstream it passes through lymph nodes, where white blood cells inspect it and destroy germs. The spleen and thymus are key immune organs of this system. The body has roughly 500–700 lymph nodes. Lymph has no central pump; muscle movement pushes it along. The thoracic duct drains about three-quarters of the body’s lymph."
+ },
+ {
+  "lang": "en",
+  "id": "sys-skeletal",
+  "text": "Skeletal System. The body’s living framework. Bones give the body its shape and act as levers that muscles pull on to create movement. They shield delicate organs such as the brain, heart and lungs, store calcium, and the marrow inside them produces new blood cells every day. An adult skeleton has 206 bones. The femur is the longest and strongest bone. More than half of all bones are in the hands and feet."
+ },
+ {
+  "lang": "en",
+  "id": "sys-heart",
+  "text": "Heart. The tireless central pump. The heart is really two pumps side by side. The right side sends oxygen-poor blood to the lungs, and the left side pushes oxygen-rich blood out to the whole body. Valves keep blood flowing in one direction, and an electrical signal sets the rhythm of each beat. It beats about 100,000 times a day. Four chambers: two atria on top, two ventricles below. It sits in the middle of the chest, tilted slightly to the left."
+ },
+ {
+  "lang": "en",
+  "id": "sys-eyes",
+  "text": "Eyes. Our cameras on the world. Light passes through the cornea and pupil, and the lens focuses it onto the retina at the back of the eye. Millions of light-sensitive cells turn the image into nerve signals that travel along the optic nerves to the brain, which builds the picture we see. Each eyeball is about 24 mm across. At the optic chiasm, half of each nerve’s fibers cross to the other side. The pupil widens or narrows to control how much light enters."
+ },
+ {
+  "lang": "en",
+  "id": "sys-digestive",
+  "text": "Digestive (GI) System. Turning food into fuel. Food travels down the esophagus to the stomach, where acid and enzymes break it apart. In the small intestine, bile from the liver and enzymes from the pancreas finish digestion and nutrients are absorbed into the blood. The large intestine then reclaims water and forms waste. The whole GI tract is about 9 m long. The small intestine (about 6 m) absorbs most nutrients. The liver is the largest internal organ."
+ },
+ {
+  "lang": "en",
+  "id": "sys-nervous",
+  "text": "Nervous System & Brain. The body’s command center. The brain and spinal cord form the central nervous system, which receives information from the senses, makes decisions and sends commands. Peripheral nerves carry these signals to and from every muscle, organ and patch of skin in a fraction of a second. The brain has about 86 billion neurons. The spinal cord ends around the first lumbar vertebra. The sciatic nerve is the longest nerve in the body."
+ },
+ {
+  "lang": "en",
+  "id": "sys-respiratory",
+  "text": "Respiratory System. Breathing in oxygen, breathing out CO2. When the diaphragm contracts, air is drawn through the trachea and bronchi deep into the lungs. In millions of tiny air sacs called alveoli, oxygen crosses into the blood while carbon dioxide moves out to be exhaled. We breathe roughly 20,000 times a day. The right lung has 3 lobes; the left has 2 to make room for the heart. The lungs contain about 300–500 million alveoli."
+ },
+ {
+  "lang": "en",
+  "id": "sys-urinary",
+  "text": "Urinary System. The body’s filter and water balance. Each kidney contains about a million tiny filters called nephrons that clean the blood and keep salt, water and acidity in balance. The resulting urine flows down the ureters to the bladder, which stores it until it is released. The kidneys filter about 180 liters of blood plasma a day. Only about 1–2 liters end up as urine. The right kidney sits a little lower than the left, below the liver."
+ },
+ {
+  "lang": "en",
+  "id": "sys-body",
+  "text": "Outer Body Silhouette. Your spatial reference. This translucent outline is shaped from a real adult male or female body. It shows exactly where each organ sits beneath the skin. Lower its opacity to look deeper, or raise it to see the body’s shape more clearly. Skin is the body’s largest organ, about 1.5–2 m² in adults. Use the opacity slider to make it more or less visible. Anatomical left is the person’s left (your right when facing them)."
+ },
+ {
+  "lang": "en",
+  "id": "sys-reproductive_male",
+  "text": "Reproductive System. Making sperm and male hormones. The testes continuously produce sperm and the hormone testosterone. Sperm mature in the epididymis and travel through the vas deferens, where fluids from the seminal vesicles and prostate gland join them to form semen. The testes sit outside the body because sperm need a temperature about 2–3 °C cooler. Millions of new sperm are produced every day. The prostate surrounds the urethra just below the bladder."
+ },
+ {
+  "lang": "en",
+  "id": "sys-reproductive_female",
+  "text": "Reproductive System. Eggs, hormones and pregnancy. About once a month an ovary releases an egg, which is swept into a fallopian tube. If it meets a sperm there and is fertilized, it travels to the uterus and implants in its lining, where a baby can grow for about nine months. The cervix and vagina form the birth canal. A girl is born with about one to two million immature eggs. Fertilization usually happens in the fallopian tube, not in the uterus. The uterus can stretch from the size of a pear to hold a full-term baby."
+ },
+ {
+  "lang": "en",
+  "id": "org-aorta",
+  "text": "Aorta. The body’s main artery: it leaves the left ventricle, arches over the heart and runs down in front of the spine. It is about 2.5 cm wide, about as thick as a garden hose."
+ },
+ {
+  "lang": "en",
+  "id": "org-arteries",
+  "text": "Major arteries. Carotid, subclavian–brachial, iliac and femoral arteries carry oxygen-rich blood to the head, arms and legs. You can feel arteries as a pulse at the wrist and neck."
+ },
+ {
+  "lang": "en",
+  "id": "org-venaCava",
+  "text": "Venae cavae. The superior and inferior venae cavae return oxygen-poor blood from the body into the right atrium. The inferior vena cava is the largest vein in the body."
+ },
+ {
+  "lang": "en",
+  "id": "org-veins",
+  "text": "Major veins. Jugular, subclavian, iliac and femoral veins drain blood from the head and limbs back toward the heart. Leg veins have one-way valves so blood can climb back up to the heart."
+ },
+ {
+  "lang": "en",
+  "id": "org-thoracicDuct",
+  "text": "Thoracic duct. The largest lymph vessel; it runs up beside the spine and empties lymph into the left subclavian vein. It carries about 2 to 4 liters of lymph back to the blood each day."
+ },
+ {
+  "lang": "en",
+  "id": "org-lymphVessels",
+  "text": "Lymphatic vessels. Thin vessels in the neck, armpits, limbs and groin that collect tissue fluid (lymph). Like veins, lymph vessels contain valves that keep lymph moving one way."
+ },
+ {
+  "lang": "en",
+  "id": "org-lymphNodes",
+  "text": "Lymph nodes. Bean-shaped filters clustered in the neck, armpits, abdomen and groin where immune cells trap germs. Swollen nodes in the neck often mean the body is fighting an infection."
+ },
+ {
+  "lang": "en",
+  "id": "org-thymus",
+  "text": "Thymus. Behind the breastbone; trains T cells and is largest in childhood. After puberty the thymus slowly shrinks and is replaced by fat."
+ },
+ {
+  "lang": "en",
+  "id": "org-spleen",
+  "text": "Spleen. Upper-left abdomen; filters blood, recycles old red cells and stores immune cells. People can live without a spleen, but they become more prone to infections."
+ },
+ {
+  "lang": "en",
+  "id": "org-skull",
+  "text": "Skull (cranium). Fused bones that protect the brain and form the eye sockets and face (shown translucent). A newborn’s skull has soft spots that close during the first two years."
+ },
+ {
+  "lang": "en",
+  "id": "org-mandible",
+  "text": "Mandible (lower jaw). The only movable skull bone; holds the lower teeth and enables chewing and speech. It is the strongest bone of the face."
+ },
+ {
+  "lang": "en",
+  "id": "org-spine",
+  "text": "Spine (vertebral column). A stack of vertebrae (cervical, thoracic, lumbar, sacrum) that supports the body and protects the spinal cord. It has 33 vertebrae at birth; several fuse to form the sacrum and tailbone."
+ },
+ {
+  "lang": "en",
+  "id": "org-ribcage",
+  "text": "Ribcage & sternum. 12 pairs of ribs and the breastbone form a protective cage around the heart and lungs. The ribcage expands with every breath you take."
+ },
+ {
+  "lang": "en",
+  "id": "org-shoulderGirdle",
+  "text": "Clavicles & scapulae. The shoulder girdle connects the arms to the trunk and allows wide arm movement. The collarbone is one of the most commonly broken bones."
+ },
+ {
+  "lang": "en",
+  "id": "org-pelvis",
+  "text": "Pelvis. A bony ring that carries upper-body weight to the legs and protects the bladder and lower organs. The female pelvis is wider and rounder to allow childbirth."
+ },
+ {
+  "lang": "en",
+  "id": "org-upperLimbBones",
+  "text": "Humerus, radius & ulna. The upper-arm bone and the two forearm bones, which rotate around each other to turn the palm. The ‘funny bone’ is actually the ulnar nerve passing behind the elbow."
+ },
+ {
+  "lang": "en",
+  "id": "org-handBones",
+  "text": "Hand bones. 27 bones per hand: carpals, metacarpals and phalanges for fine, precise movement. The thumb’s saddle joint lets it touch every other finger."
+ },
+ {
+  "lang": "en",
+  "id": "org-lowerLimbBones",
+  "text": "Femur, tibia & fibula. The thigh bone and the two shin bones carry body weight for standing, walking and running. The femur is about one-quarter of a person’s height."
+ },
+ {
+  "lang": "en",
+  "id": "org-patella",
+  "text": "Patella (kneecap). A small bone in the quadriceps tendon that protects the knee and improves leverage. It is the largest sesamoid bone, a bone that grows inside a tendon."
+ },
+ {
+  "lang": "en",
+  "id": "org-footBones",
+  "text": "Foot bones. 26 bones per foot form arches that absorb shock and balance the body. The heel bone is the largest bone in the foot."
+ },
+ {
+  "lang": "en",
+  "id": "org-ventricles",
+  "text": "Ventricles. The thick lower chambers: the right pumps blood to the lungs, the left pumps it to the whole body. The left ventricle wall is about three times thicker than the right."
+ },
+ {
+  "lang": "en",
+  "id": "org-atria",
+  "text": "Atria. The upper receiving chambers: the right collects blood from the body, the left from the lungs. The heartbeat starts in the right atrium, at the sinoatrial node."
+ },
+ {
+  "lang": "en",
+  "id": "org-pulmonaryTrunk",
+  "text": "Pulmonary trunk. Carries oxygen-poor blood from the right ventricle to both lungs (shown blue). It is the only artery that carries oxygen-poor blood."
+ },
+ {
+  "lang": "en",
+  "id": "org-coronaryArteries",
+  "text": "Coronary arteries. Small arteries on the heart surface that feed the heart muscle itself. A blockage in these arteries causes a heart attack."
+ },
+ {
+  "lang": "en",
+  "id": "org-eyeball",
+  "text": "Eyeball (sclera). The tough white outer coat that protects the eye and keeps its round shape. Eye muscles move each eyeball more than 100,000 times a day."
+ },
+ {
+  "lang": "en",
+  "id": "org-iris",
+  "text": "Iris & pupil. The colored iris adjusts the pupil opening to control incoming light. Every iris pattern is unique, even between identical twins."
+ },
+ {
+  "lang": "en",
+  "id": "org-opticNerve",
+  "text": "Optic nerves. Carry visual signals from each retina toward the brain. Where it leaves the eye there are no light cells, creating a blind spot."
+ },
+ {
+  "lang": "en",
+  "id": "org-opticChiasm",
+  "text": "Optic chiasm. The X-shaped crossing where nerve fibers swap sides so each brain half sees the opposite visual field. It sits just above the pituitary gland at the base of the brain."
+ },
+ {
+  "lang": "en",
+  "id": "org-esophagus",
+  "text": "Esophagus. A muscular tube that moves swallowed food from the throat to the stomach. Wave-like muscle contractions move food down even if you are upside down."
+ },
+ {
+  "lang": "en",
+  "id": "org-stomach",
+  "text": "Stomach. A J-shaped muscular bag that churns food with acid and enzymes. Its lining renews itself every few days to protect against its own acid."
+ },
+ {
+  "lang": "en",
+  "id": "org-liver",
+  "text": "Liver. Upper-right abdomen; makes bile, stores energy and detoxifies the blood. The liver can regrow to full size even after part of it is removed."
+ },
+ {
+  "lang": "en",
+  "id": "org-gallbladder",
+  "text": "Gallbladder. Stores and concentrates bile, releasing it to digest fats. Gallstones form when bile becomes too concentrated."
+ },
+ {
+  "lang": "en",
+  "id": "org-pancreas",
+  "text": "Pancreas. Behind the stomach; makes digestive enzymes and the hormones insulin and glucagon. Islet cells release insulin to control blood sugar."
+ },
+ {
+  "lang": "en",
+  "id": "org-smallIntestine",
+  "text": "Small intestine. About 6 m of coiled tube where most nutrients are absorbed. Tiny finger-like villi give it a surface area of about 30 square meters."
+ },
+ {
+  "lang": "en",
+  "id": "org-largeIntestine",
+  "text": "Large intestine (colon). Ascending, transverse, descending and sigmoid colon absorb water and form stool. Trillions of helpful bacteria live here and make some vitamins."
+ },
+ {
+  "lang": "en",
+  "id": "org-rectum",
+  "text": "Rectum. The final section of the large intestine that stores stool before elimination. Stretch sensors in its wall tell you when it is time to go."
+ },
+ {
+  "lang": "en",
+  "id": "org-cerebrum",
+  "text": "Cerebrum. Two hemispheres responsible for thought, memory, language, senses and voluntary movement. Its folds pack a large surface into the skull; the left side controls the right body."
+ },
+ {
+  "lang": "en",
+  "id": "org-cerebellum",
+  "text": "Cerebellum. Coordinates balance, posture and smooth, precise movement. It holds more than half of the brain’s neurons."
+ },
+ {
+  "lang": "en",
+  "id": "org-brainstem",
+  "text": "Brainstem. Connects brain and spinal cord; controls breathing, heart rate and other vital functions. It works automatically, even while you sleep."
+ },
+ {
+  "lang": "en",
+  "id": "org-spinalCord",
+  "text": "Spinal cord. The main nerve pathway between brain and body, protected inside the spine. Reflexes are handled by the spinal cord before the brain even notices."
+ },
+ {
+  "lang": "en",
+  "id": "org-nerves",
+  "text": "Peripheral nerves. Brachial plexus nerves serve the arms; the sciatic nerve serves the legs. Nerve signals can travel at more than 100 meters per second."
+ },
+ {
+  "lang": "en",
+  "id": "org-trachea",
+  "text": "Trachea (windpipe). A tube stiffened by cartilage rings that carries air to the lungs. About 16 to 20 C-shaped cartilage rings keep it open."
+ },
+ {
+  "lang": "en",
+  "id": "org-bronchi",
+  "text": "Bronchi. The trachea splits into left and right bronchi that branch like a tree inside the lungs. The airways branch about 23 times before reaching the alveoli."
+ },
+ {
+  "lang": "en",
+  "id": "org-lungs",
+  "text": "Lungs. Spongy organs where oxygen enters the blood and carbon dioxide leaves (shown translucent). Spread out, the alveoli would cover about half a tennis court."
+ },
+ {
+  "lang": "en",
+  "id": "org-diaphragm",
+  "text": "Diaphragm. Dome-shaped muscle under the lungs; it flattens to pull air in. Hiccups are sudden involuntary spasms of the diaphragm."
+ },
+ {
+  "lang": "en",
+  "id": "org-kidneys",
+  "text": "Kidneys. Two bean-shaped organs at the back of the abdomen that filter blood and make urine. Each kidney is about the size of a fist."
+ },
+ {
+  "lang": "en",
+  "id": "org-ureters",
+  "text": "Ureters. Narrow tubes that carry urine from the kidneys down to the bladder. Muscle waves push urine down every few seconds."
+ },
+ {
+  "lang": "en",
+  "id": "org-bladder",
+  "text": "Urinary bladder. A stretchy muscular sac that stores urine until it is released. A healthy adult bladder holds about 400 to 600 mL."
+ },
+ {
+  "lang": "en",
+  "id": "org-testes",
+  "text": "Testes. Paired glands in the scrotum that produce sperm and testosterone. They hang in the scrotum to stay a few degrees cooler than the body."
+ },
+ {
+  "lang": "en",
+  "id": "org-epididymis",
+  "text": "Epididymis & vas deferens. Sperm mature in the epididymis, then travel up the vas deferens over the bladder to the prostate. Uncoiled, the epididymis would be about 6 meters long."
+ },
+ {
+  "lang": "en",
+  "id": "org-prostate",
+  "text": "Prostate gland. A walnut-sized gland below the bladder that adds fluid to semen and surrounds the urethra. The prostate often enlarges with age, which can slow urination."
+ },
+ {
+  "lang": "en",
+  "id": "org-seminalVesicles",
+  "text": "Seminal vesicles. Two glands behind the bladder that make most of the fluid in semen. Their fluid is rich in fructose, an energy source for sperm."
+ },
+ {
+  "lang": "en",
+  "id": "org-uterus",
+  "text": "Uterus. A pear-shaped muscular organ above the bladder where a fertilized egg implants and a baby grows. Its lining thickens each month and is shed during menstruation."
+ },
+ {
+  "lang": "en",
+  "id": "org-ovaries",
+  "text": "Ovaries. Almond-shaped glands that release eggs and produce estrogen and progesterone. Usually only one egg is released each month, alternating sides."
+ },
+ {
+  "lang": "en",
+  "id": "org-fallopianTubes",
+  "text": "Fallopian tubes. Tubes with finger-like ends that catch the egg and carry it to the uterus; fertilization usually happens here. Tiny hair-like cilia sweep the egg toward the uterus."
+ },
+ {
+  "lang": "en",
+  "id": "org-cervixVagina",
+  "text": "Cervix & vagina. The cervix is the narrow lower end of the uterus; it opens into the muscular vaginal canal. The cervix widens to about 10 cm during childbirth."
+ },
+ {
+  "lang": "en",
+  "id": "org-skin",
+  "text": "Body surface. A glass-like contour of the skin so you can see where every organ sits inside the body. Your outer skin layer is completely replaced about every month."
+ },
+ {
+  "lang": "zh-TW",
+  "id": "sys-circulatory",
+  "text": "血液循環系統。全身的運輸網路。心臟把血液打進動脈，動脈不斷分支成更細的血管，最後由微血管到達每個細胞。在那裡送出氧氣和養分、收集廢物，再由靜脈把血液帶回心臟，重新開始循環。動脈（紅色）把血液送離心臟；靜脈（藍色）把血液帶回心臟。成人約有 5 公升血液。全身血管連起來約有 10 萬公里長。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "sys-lymphatic",
+  "text": "淋巴系統。排水與免疫防線。從血管滲到組織間的液體，會由細細的淋巴管收集。回到血液之前，它會流經淋巴結，讓白血球檢查並消滅病菌。脾臟和胸腺是這個系統重要的免疫器官。人體約有 500–700 個淋巴結。淋巴沒有中央幫浦，靠肌肉收縮推動。胸管收集全身約四分之三的淋巴液。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "sys-skeletal",
+  "text": "骨骼系統。身體的活骨架。骨骼構成身體的形狀，也像槓桿一樣讓肌肉拉動產生動作。它保護大腦、心臟和肺等脆弱器官，儲存鈣質，骨髓每天還會製造新的血球。成人骨骼共有 206 塊骨頭。股骨是人體最長、最強壯的骨頭。超過一半的骨頭位於手和腳。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "sys-heart",
+  "text": "心臟。永不停歇的中央幫浦。心臟其實是並排的兩個幫浦：右側把缺氧的血送到肺，左側把含氧血推送到全身。瓣膜讓血液只往一個方向流，電訊號則決定每一次心跳的節奏。每天約跳動 10 萬次。有四個腔室：上方兩個心房、下方兩個心室。位於胸腔中央，稍微偏左。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "sys-eyes",
+  "text": "眼睛。看見世界的相機。光線穿過角膜和瞳孔，再由水晶體聚焦到眼球後方的視網膜。數百萬個感光細胞把影像轉成神經訊號，經視神經傳到大腦，大腦再組合出我們看到的畫面。每顆眼球直徑約 24 毫米。在視交叉，每條視神經約一半纖維交叉到對側。瞳孔會放大或縮小，調節進入的光量。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "sys-digestive",
+  "text": "腸胃消化系統。把食物變成能量。食物經食道進入胃，被胃酸和酵素分解。到了小腸，肝臟分泌的膽汁和胰臟的酵素完成消化，養分被吸收進血液。最後大腸回收水分並形成糞便。整條消化道約 9 公尺長。小腸（約 6 公尺）負責吸收大部分養分。肝臟是最大的內臟器官。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "sys-nervous",
+  "text": "神經系統與大腦。身體的指揮中心。大腦和脊髓組成中樞神經系統，接收感官資訊、做出判斷並發出指令。周邊神經在一瞬間把訊號往返傳送到每塊肌肉、每個器官和每一寸皮膚。大腦約有 860 億個神經元。脊髓大約在第一腰椎附近結束。坐骨神經是人體最長的神經。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "sys-respiratory",
+  "text": "呼吸系統。吸入氧氣、呼出二氧化碳。橫膈膜收縮時，空氣經氣管和支氣管被吸進肺的深處。在數億個稱為肺泡的小氣囊裡，氧氣進入血液，二氧化碳則被排出、隨呼氣離開身體。每天約呼吸 2 萬次。右肺有 3 葉，左肺只有 2 葉，讓出空間給心臟。肺部約有 3–5 億個肺泡。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "sys-urinary",
+  "text": "泌尿系統。身體的濾網與水分平衡。每顆腎臟約有一百萬個稱為腎元的小濾網，負責清潔血液並維持鹽分、水分與酸鹼平衡。產生的尿液經輸尿管流到膀胱，儲存到排尿為止。腎臟每天過濾約 180 公升血漿。其中只有約 1–2 公升成為尿液。右腎位於肝臟下方，比左腎略低。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "sys-body",
+  "text": "人體輪廓。空間位置的參考。這個半透明輪廓取自真實成人男女的身形，可以清楚看出每個器官在皮膚下的位置。把透明度調低能看得更深入，調高則更容易看出身體外形。皮膚是人體最大的器官，成人約 1.5–2 平方公尺。可用透明度滑桿調整輪廓明顯程度。解剖學的左邊是人體自己的左邊（面對他時在你的右邊）。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "sys-reproductive_male",
+  "text": "生殖系統。製造精子與男性荷爾蒙。睪丸持續製造精子和睪固酮。精子在副睪成熟後經輸精管輸送，途中與儲精囊和攝護腺分泌的液體混合成精液。睪丸位於體外，因為精子需要比體溫低約 2–3°C 的環境。每天會產生數百萬個新精子。攝護腺就在膀胱下方，包圍著尿道。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "sys-reproductive_female",
+  "text": "生殖系統。卵子、荷爾蒙與懷孕。卵巢大約每個月排出一顆卵子，被輸卵管接住。若在那裡與精子結合受精，受精卵會移動到子宮並在內膜著床，胎兒可在此成長約九個月。子宮頸和陰道則構成產道。女性出生時約有一百萬到兩百萬個未成熟的卵子。受精通常發生在輸卵管，而不是子宮。子宮可從梨子大小撐大到容納足月胎兒。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-aorta",
+  "text": "主動脈。人體最大的動脈：從左心室出發，在心臟上方形成主動脈弓，再沿脊椎前方往下走。直徑約 2.5 公分，差不多和水管一樣粗。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-arteries",
+  "text": "主要動脈。頸動脈、鎖骨下–肱動脈、髂動脈與股動脈把含氧血送到頭部、手臂和雙腿。在手腕和脖子可以摸到動脈的脈搏。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-venaCava",
+  "text": "上下腔靜脈。上腔靜脈與下腔靜脈把全身缺氧的血液送回右心房。下腔靜脈是人體最大的靜脈。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-veins",
+  "text": "主要靜脈。頸靜脈、鎖骨下靜脈、髂靜脈與股靜脈把頭部與四肢的血液送回心臟。腿部靜脈有單向瓣膜，讓血液能往上流回心臟。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-thoracicDuct",
+  "text": "胸管。最大的淋巴管，沿脊椎往上，把淋巴液注入左鎖骨下靜脈。每天把約 2–4 公升淋巴液送回血液。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-lymphVessels",
+  "text": "淋巴管。分布在頸部、腋下、四肢與鼠蹊部的細管，收集組織液（淋巴）。和靜脈一樣，淋巴管也有瓣膜讓淋巴液單向流動。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-lymphNodes",
+  "text": "淋巴結。豆子狀的過濾站，集中在頸部、腋下、腹部和鼠蹊部，免疫細胞在此攔截病菌。頸部淋巴結腫大，通常表示身體正在對抗感染。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-thymus",
+  "text": "胸腺。位於胸骨後方，負責訓練 T 細胞，兒童時期最大。青春期後胸腺會逐漸萎縮，被脂肪取代。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-spleen",
+  "text": "脾臟。位於左上腹，過濾血液、回收老舊紅血球並儲存免疫細胞。人沒有脾臟也能生活，但比較容易受到感染。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-skull",
+  "text": "頭骨（顱骨）。多塊骨頭癒合而成，保護大腦並形成眼窩與臉部（此處以半透明顯示）。新生兒的頭骨有柔軟的囟門，約兩歲前閉合。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-mandible",
+  "text": "下顎骨。頭骨中唯一能動的骨頭，承載下排牙齒，負責咀嚼與說話。下顎骨是臉部最堅固的骨頭。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-spine",
+  "text": "脊椎。由頸椎、胸椎、腰椎與薦椎堆疊而成，支撐身體並保護脊髓。出生時有 33 節脊椎，其中幾節會癒合成薦骨和尾骨。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-ribcage",
+  "text": "胸廓與胸骨。12 對肋骨與胸骨組成保護心臟和肺的籠子。每次呼吸時，胸廓都會跟著擴張。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-shoulderGirdle",
+  "text": "鎖骨與肩胛骨。肩帶把手臂連接到軀幹，讓手臂能大幅活動。鎖骨是最常骨折的骨頭之一。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-pelvis",
+  "text": "骨盆。骨質環狀結構，把上半身重量傳到雙腿，並保護膀胱等下腹器官。女性骨盆較寬圓，以便分娩。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-upperLimbBones",
+  "text": "肱骨、橈骨與尺骨。上臂骨與兩根前臂骨，前臂兩骨互相旋轉讓手掌翻轉。撞到手肘發麻的「麻筋」，其實是經過手肘後方的尺神經。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-handBones",
+  "text": "手骨。每隻手 27 塊骨：腕骨、掌骨與指骨，做出精細動作。拇指的鞍狀關節讓它能碰到其他每一根手指。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-lowerLimbBones",
+  "text": "股骨、脛骨與腓骨。大腿骨與兩根小腿骨承受體重，支撐站立、走路和跑步。股骨長度約為身高的四分之一。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-patella",
+  "text": "髕骨（膝蓋骨）。位於股四頭肌肌腱中的小骨頭，保護膝關節並增加槓桿力。髕骨是最大的籽骨，也就是長在肌腱裡的骨頭。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-footBones",
+  "text": "足骨。每隻腳 26 塊骨，形成足弓以吸收衝擊、維持平衡。跟骨是腳部最大的骨頭。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-ventricles",
+  "text": "心室。心臟下方較厚的腔室：右心室把血打到肺，左心室把血打到全身。左心室壁約是右心室的三倍厚。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-atria",
+  "text": "心房。上方接收血液的腔室：右心房接收全身回流的血，左心房接收來自肺的血。心跳起源於右心房的竇房結。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-pulmonaryTrunk",
+  "text": "肺動脈幹。把右心室缺氧的血送往左右兩肺（以藍色顯示）。它是唯一運送缺氧血的動脈。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-coronaryArteries",
+  "text": "冠狀動脈。分布在心臟表面的小動脈，供應心肌本身血液。這些動脈阻塞就會造成心肌梗塞。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-eyeball",
+  "text": "眼球（鞏膜）。堅韌的白色外層，保護眼睛並維持球形。眼部肌肉每天轉動眼球超過 10 萬次。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-iris",
+  "text": "虹膜與瞳孔。有顏色的虹膜調整瞳孔大小，控制進光量。每個人的虹膜紋路都獨一無二，連同卵雙胞胎也不同。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-opticNerve",
+  "text": "視神經。把視網膜的影像訊號傳向大腦。視神經離開眼球的地方沒有感光細胞，形成盲點。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-opticChiasm",
+  "text": "視交叉。X 形交叉處，部分神經纖維換邊，讓左右腦各自處理對側視野。視交叉位於腦底、腦下垂體的正上方。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-esophagus",
+  "text": "食道。肌肉管道，把吞下的食物從喉嚨送到胃。肌肉的波浪狀收縮能把食物往下推，即使倒立也可以。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-stomach",
+  "text": "胃。J 形的肌肉袋，用胃酸和酵素攪拌消化食物。胃黏膜每隔幾天就會更新，以抵擋自己的胃酸。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-liver",
+  "text": "肝臟。位於右上腹，製造膽汁、儲存能量並分解毒素。即使切除一部分，肝臟仍能再生到原本大小。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-gallbladder",
+  "text": "膽囊。儲存並濃縮膽汁，在消化脂肪時釋放。膽汁過度濃縮時就可能形成膽結石。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-pancreas",
+  "text": "胰臟。位於胃後方，分泌消化酵素以及胰島素、升糖素。胰島細胞分泌胰島素來控制血糖。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-smallIntestine",
+  "text": "小腸。約 6 公尺長的盤繞管道，吸收大部分養分。細小的絨毛讓它的表面積達到約 30 平方公尺。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-largeIntestine",
+  "text": "大腸（結腸）。升結腸、橫結腸、降結腸與乙狀結腸吸收水分並形成糞便。這裡住著數兆個有益細菌，還能製造部分維生素。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-rectum",
+  "text": "直腸。大腸的最後一段，在排便前暫存糞便。直腸壁上的伸張感受器會提醒你該上廁所了。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-cerebrum",
+  "text": "大腦。左右兩個半球，負責思考、記憶、語言、感覺與自主動作。大腦的皺褶讓大面積的皮質塞進頭骨；左腦控制右半身。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-cerebellum",
+  "text": "小腦。協調平衡、姿勢與流暢精準的動作。小腦擁有超過一半的腦神經元。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-brainstem",
+  "text": "腦幹。連接大腦與脊髓，控制呼吸、心跳等維生功能。腦幹會自動運作，連睡覺時也不停止。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-spinalCord",
+  "text": "脊髓。大腦與身體之間的主要神經通道，受脊椎保護。反射動作由脊髓處理，大腦還沒察覺就已完成。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-nerves",
+  "text": "周邊神經。臂神經叢負責手臂，坐骨神經負責雙腿。神經訊號速度可超過每秒 100 公尺。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-trachea",
+  "text": "氣管。由軟骨環支撐的管道，把空氣送往肺部。約 16–20 個 C 形軟骨環讓氣管保持暢通。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-bronchi",
+  "text": "支氣管。氣管分成左右支氣管，在肺內像樹枝一樣分岔。呼吸道大約分岔 23 次才到達肺泡。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-lungs",
+  "text": "肺。海綿狀器官，氧氣在此進入血液、二氧化碳排出（以半透明顯示）。把肺泡攤開，面積約有半個網球場大。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-diaphragm",
+  "text": "橫膈膜。肺下方的圓頂形肌肉，收縮變平時把空氣吸進來。打嗝就是橫膈膜突然不自主的痙攣。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-kidneys",
+  "text": "腎臟。腹部後方兩顆豆形器官，過濾血液並產生尿液。每顆腎臟大約和拳頭一樣大。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-ureters",
+  "text": "輸尿管。細長管道，把尿液從腎臟送到膀胱。肌肉每隔幾秒就以蠕動波把尿液往下推。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-bladder",
+  "text": "膀胱。有彈性的肌肉囊袋，儲存尿液直到排出。健康成人的膀胱約可容納 400–600 毫升。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-testes",
+  "text": "睪丸。位於陰囊內的一對腺體，製造精子與睪固酮。睪丸懸在陰囊裡，比體溫低幾度。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-epididymis",
+  "text": "副睪與輸精管。精子在副睪成熟，再經輸精管繞過膀胱上方送到攝護腺。副睪拉直後長約 6 公尺。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-prostate",
+  "text": "攝護腺（前列腺）。位於膀胱下方、核桃大小的腺體，分泌精液成分並包圍尿道。攝護腺常隨年齡增大，可能讓排尿變慢。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-seminalVesicles",
+  "text": "儲精囊。膀胱後方的一對腺體，製造精液中大部分的液體。它們分泌的液體富含果糖，是精子的能量來源。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-uterus",
+  "text": "子宮。位於膀胱上方的梨形肌肉器官，受精卵在此著床、胎兒在此成長。子宮內膜每個月增厚，月經時剝落排出。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-ovaries",
+  "text": "卵巢。杏仁狀的腺體，排出卵子並分泌雌激素與黃體素。通常每個月只排出一顆卵子，左右輪流。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-fallopianTubes",
+  "text": "輸卵管。末端呈手指狀，負責接住卵子送往子宮；受精通常在此發生。細小的纖毛會把卵子掃向子宮。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-cervixVagina",
+  "text": "子宮頸與陰道。子宮頸是子宮下端較窄的部分，向下連接有彈性的陰道。分娩時子宮頸會擴張到約 10 公分。"
+ },
+ {
+  "lang": "zh-TW",
+  "id": "org-skin",
+  "text": "身體表面。玻璃般的皮膚輪廓，讓你看清各器官在體內的位置。皮膚最外層大約每個月就會完全更新。"
+ },
+ {
+  "lang": "id",
+  "id": "sys-circulatory",
+  "text": "Sistem Peredaran Darah. Jaringan transportasi tubuh. Jantung memompa darah ke arteri yang bercabang menjadi pembuluh makin kecil hingga kapiler mencapai setiap sel. Di sana oksigen dan nutrisi dikirim serta limbah dikumpulkan, lalu vena membawa darah kembali ke jantung. Arteri (merah) membawa darah menjauhi jantung; vena (biru) membawanya kembali. Orang dewasa memiliki sekitar 5 liter darah. Jika disambung, seluruh pembuluh darah panjangnya sekitar 100.000 km."
+ },
+ {
+  "lang": "id",
+  "id": "sys-lymphatic",
+  "text": "Sistem Limfatik. Drainase dan pertahanan imun. Cairan yang merembes dari pembuluh darah ke jaringan dikumpulkan oleh pembuluh limfa. Dalam perjalanan kembali ke darah, cairan melewati kelenjar getah bening tempat sel darah putih memeriksa dan menghancurkan kuman. Limpa dan timus adalah organ imun utamanya. Tubuh memiliki sekitar 500–700 kelenjar getah bening. Limfa tidak punya pompa pusat; gerakan otot yang mendorongnya. Duktus toraksikus mengalirkan sekitar tiga perempat limfa tubuh."
+ },
+ {
+  "lang": "id",
+  "id": "sys-skeletal",
+  "text": "Sistem Rangka. Kerangka hidup tubuh. Tulang memberi bentuk tubuh dan menjadi tuas yang ditarik otot untuk bergerak. Tulang melindungi organ halus seperti otak, jantung dan paru-paru, menyimpan kalsium, dan sumsumnya membuat sel darah baru setiap hari. Kerangka orang dewasa memiliki 206 tulang. Tulang paha (femur) adalah tulang terpanjang dan terkuat. Lebih dari separuh tulang berada di tangan dan kaki."
+ },
+ {
+  "lang": "id",
+  "id": "sys-heart",
+  "text": "Jantung. Pompa pusat yang tak kenal lelah. Jantung sebenarnya dua pompa berdampingan. Sisi kanan mengirim darah miskin oksigen ke paru-paru, sisi kiri mendorong darah kaya oksigen ke seluruh tubuh. Katup menjaga aliran searah, dan sinyal listrik mengatur irama detak. Berdetak sekitar 100.000 kali sehari. Empat ruang: dua atrium di atas, dua ventrikel di bawah. Terletak di tengah dada, sedikit miring ke kiri."
+ },
+ {
+  "lang": "id",
+  "id": "sys-eyes",
+  "text": "Mata. Kamera kita untuk melihat dunia. Cahaya melewati kornea dan pupil, lalu lensa memfokuskannya ke retina di belakang mata. Jutaan sel peka cahaya mengubah gambar menjadi sinyal saraf yang dikirim lewat saraf optik ke otak. Setiap bola mata berdiameter sekitar 24 mm. Di kiasma optik, separuh serat tiap saraf menyilang ke sisi lain. Pupil melebar atau menyempit untuk mengatur cahaya yang masuk."
+ },
+ {
+  "lang": "id",
+  "id": "sys-digestive",
+  "text": "Sistem Pencernaan. Mengubah makanan menjadi energi. Makanan turun melalui kerongkongan ke lambung, tempat asam dan enzim memecahnya. Di usus halus, empedu dari hati dan enzim pankreas menyelesaikan pencernaan dan nutrisi diserap ke darah. Usus besar lalu menyerap air dan membentuk tinja. Seluruh saluran cerna panjangnya sekitar 9 m. Usus halus (sekitar 6 m) menyerap sebagian besar nutrisi. Hati adalah organ dalam terbesar."
+ },
+ {
+  "lang": "id",
+  "id": "sys-nervous",
+  "text": "Sistem Saraf & Otak. Pusat komando tubuh. Otak dan sumsum tulang belakang membentuk sistem saraf pusat yang menerima informasi dari indra, mengambil keputusan dan mengirim perintah. Saraf tepi membawa sinyal ke dan dari setiap otot, organ dan kulit dalam sekejap. Otak memiliki sekitar 86 miliar neuron. Sumsum tulang belakang berakhir sekitar ruas lumbal pertama. Saraf siatik adalah saraf terpanjang di tubuh."
+ },
+ {
+  "lang": "id",
+  "id": "sys-respiratory",
+  "text": "Sistem Pernapasan. Menghirup oksigen, mengembuskan CO2. Saat diafragma berkontraksi, udara ditarik melalui trakea dan bronkus jauh ke dalam paru-paru. Di jutaan kantong udara kecil bernama alveolus, oksigen masuk ke darah dan karbon dioksida keluar untuk diembuskan. Kita bernapas sekitar 20.000 kali sehari. Paru kanan punya 3 lobus; paru kiri 2 untuk memberi ruang bagi jantung. Paru-paru memiliki sekitar 300–500 juta alveolus."
+ },
+ {
+  "lang": "id",
+  "id": "sys-urinary",
+  "text": "Sistem Kemih. Penyaring dan penyeimbang air tubuh. Setiap ginjal memiliki sekitar satu juta penyaring kecil bernama nefron yang membersihkan darah serta menjaga keseimbangan garam, air dan keasaman. Urine mengalir lewat ureter ke kandung kemih dan disimpan sampai dikeluarkan. Ginjal menyaring sekitar 180 liter plasma darah per hari. Hanya sekitar 1–2 liter yang menjadi urine. Ginjal kanan sedikit lebih rendah dari kiri karena ada hati."
+ },
+ {
+  "lang": "id",
+  "id": "sys-body",
+  "text": "Siluet Tubuh. Acuan posisi Anda. Garis tembus pandang ini dibentuk dari tubuh pria atau wanita dewasa sungguhan, menunjukkan letak setiap organ di bawah kulit. Turunkan opasitas untuk melihat lebih dalam, atau naikkan untuk melihat bentuk tubuh. Kulit adalah organ terbesar, sekitar 1,5–2 m² pada orang dewasa. Gunakan penggeser opasitas untuk mengatur kejelasannya. Kiri anatomis adalah kiri orang itu (kanan Anda saat berhadapan)."
+ },
+ {
+  "lang": "id",
+  "id": "sys-reproductive_male",
+  "text": "Sistem Reproduksi. Membuat sperma dan hormon pria. Testis terus memproduksi sperma dan hormon testosteron. Sperma matang di epididimis dan bergerak melalui vas deferens, lalu cairan dari vesikula seminalis dan prostat bergabung membentuk semen. Testis berada di luar tubuh karena sperma membutuhkan suhu sekitar 2–3 °C lebih dingin. Jutaan sperma baru diproduksi setiap hari. Prostat mengelilingi uretra tepat di bawah kandung kemih."
+ },
+ {
+  "lang": "id",
+  "id": "sys-reproductive_female",
+  "text": "Sistem Reproduksi. Sel telur, hormon dan kehamilan. Sekitar sebulan sekali ovarium melepaskan sel telur yang masuk ke tuba falopi. Jika dibuahi sperma, sel telur bergerak ke rahim dan menempel di dindingnya, tempat bayi tumbuh sekitar sembilan bulan. Serviks dan vagina membentuk jalan lahir. Bayi perempuan lahir dengan sekitar satu sampai dua juta sel telur belum matang. Pembuahan biasanya terjadi di tuba falopi, bukan di rahim. Rahim dapat meregang dari seukuran buah pir hingga memuat bayi cukup bulan."
+ },
+ {
+  "lang": "id",
+  "id": "org-aorta",
+  "text": "Aorta. Arteri utama tubuh: keluar dari ventrikel kiri, melengkung di atas jantung lalu turun di depan tulang belakang. Lebarnya sekitar 2,5 cm, kira-kira setebal selang taman."
+ },
+ {
+  "lang": "id",
+  "id": "org-arteries",
+  "text": "Arteri utama. Arteri karotis, subklavia–brakialis, iliaka dan femoralis membawa darah kaya oksigen ke kepala, lengan dan kaki. Denyut arteri bisa dirasakan di pergelangan tangan dan leher."
+ },
+ {
+  "lang": "id",
+  "id": "org-venaCava",
+  "text": "Vena kava. Vena kava superior dan inferior mengembalikan darah miskin oksigen ke atrium kanan. Vena kava inferior adalah vena terbesar di tubuh."
+ },
+ {
+  "lang": "id",
+  "id": "org-veins",
+  "text": "Vena utama. Vena jugularis, subklavia, iliaka dan femoralis mengalirkan darah dari kepala dan anggota gerak kembali ke jantung. Vena kaki memiliki katup satu arah agar darah bisa naik kembali ke jantung."
+ },
+ {
+  "lang": "id",
+  "id": "org-thoracicDuct",
+  "text": "Duktus toraksikus. Pembuluh limfa terbesar; naik di samping tulang belakang dan mengalirkan limfa ke vena subklavia kiri. Setiap hari mengalirkan sekitar 2–4 liter limfa kembali ke darah."
+ },
+ {
+  "lang": "id",
+  "id": "org-lymphVessels",
+  "text": "Pembuluh limfa. Pembuluh tipis di leher, ketiak, anggota gerak dan selangkangan yang mengumpulkan cairan jaringan (limfa). Seperti vena, pembuluh limfa memiliki katup agar limfa mengalir satu arah."
+ },
+ {
+  "lang": "id",
+  "id": "org-lymphNodes",
+  "text": "Kelenjar getah bening. Penyaring berbentuk kacang di leher, ketiak, perut dan selangkangan tempat sel imun menangkap kuman. Kelenjar leher yang bengkak sering berarti tubuh sedang melawan infeksi."
+ },
+ {
+  "lang": "id",
+  "id": "org-thymus",
+  "text": "Timus. Di belakang tulang dada; melatih sel T dan paling besar saat kanak-kanak. Setelah pubertas timus perlahan mengecil dan digantikan lemak."
+ },
+ {
+  "lang": "id",
+  "id": "org-spleen",
+  "text": "Limpa. Perut kiri atas; menyaring darah, mendaur ulang sel darah merah tua dan menyimpan sel imun. Orang bisa hidup tanpa limpa, tetapi lebih mudah terkena infeksi."
+ },
+ {
+  "lang": "id",
+  "id": "org-skull",
+  "text": "Tengkorak (kranium). Tulang-tulang yang menyatu untuk melindungi otak serta membentuk rongga mata dan wajah (ditampilkan transparan). Tengkorak bayi baru lahir memiliki ubun-ubun lunak yang menutup dalam dua tahun pertama."
+ },
+ {
+  "lang": "id",
+  "id": "org-mandible",
+  "text": "Mandibula (rahang bawah). Satu-satunya tulang tengkorak yang bergerak; menopang gigi bawah untuk mengunyah dan berbicara. Mandibula adalah tulang wajah yang paling kuat."
+ },
+ {
+  "lang": "id",
+  "id": "org-spine",
+  "text": "Tulang belakang. Susunan ruas (servikal, torakal, lumbal, sakrum) yang menopang tubuh dan melindungi sumsum tulang belakang. Saat lahir ada 33 ruas; beberapa menyatu membentuk sakrum dan tulang ekor."
+ },
+ {
+  "lang": "id",
+  "id": "org-ribcage",
+  "text": "Tulang rusuk & sternum. 12 pasang rusuk dan tulang dada membentuk sangkar pelindung jantung dan paru-paru. Rongga dada mengembang setiap kali Anda bernapas."
+ },
+ {
+  "lang": "id",
+  "id": "org-shoulderGirdle",
+  "text": "Klavikula & skapula. Gelang bahu menghubungkan lengan ke badan dan memungkinkan gerakan lengan yang luas. Tulang selangka adalah salah satu tulang yang paling sering patah."
+ },
+ {
+  "lang": "id",
+  "id": "org-pelvis",
+  "text": "Panggul. Cincin tulang yang meneruskan berat tubuh atas ke kaki dan melindungi kandung kemih. Panggul wanita lebih lebar dan bulat untuk persalinan."
+ },
+ {
+  "lang": "id",
+  "id": "org-upperLimbBones",
+  "text": "Humerus, radius & ulna. Tulang lengan atas dan dua tulang lengan bawah yang saling berputar untuk membalik telapak. ‘Tulang lucu’ sebenarnya adalah saraf ulnaris yang lewat di belakang siku."
+ },
+ {
+  "lang": "id",
+  "id": "org-handBones",
+  "text": "Tulang tangan. 27 tulang per tangan: karpal, metakarpal dan falang untuk gerakan halus. Sendi pelana ibu jari memungkinkannya menyentuh semua jari lain."
+ },
+ {
+  "lang": "id",
+  "id": "org-lowerLimbBones",
+  "text": "Femur, tibia & fibula. Tulang paha dan dua tulang kering menopang berat badan untuk berdiri, berjalan dan berlari. Panjang femur sekitar seperempat tinggi badan."
+ },
+ {
+  "lang": "id",
+  "id": "org-patella",
+  "text": "Patela (tempurung lutut). Tulang kecil di tendon paha depan yang melindungi lutut dan menambah daya ungkit. Patela adalah tulang sesamoid terbesar, tulang yang tumbuh di dalam tendon."
+ },
+ {
+  "lang": "id",
+  "id": "org-footBones",
+  "text": "Tulang kaki. 26 tulang per kaki membentuk lengkungan untuk meredam benturan dan menjaga keseimbangan. Tulang tumit adalah tulang terbesar di kaki."
+ },
+ {
+  "lang": "id",
+  "id": "org-ventricles",
+  "text": "Ventrikel. Ruang bawah yang tebal: kanan memompa ke paru-paru, kiri memompa ke seluruh tubuh. Dinding ventrikel kiri sekitar tiga kali lebih tebal dari kanan."
+ },
+ {
+  "lang": "id",
+  "id": "org-atria",
+  "text": "Atrium. Ruang penerima atas: kanan menerima darah dari tubuh, kiri dari paru-paru. Detak jantung dimulai di atrium kanan, pada nodus sinoatrial."
+ },
+ {
+  "lang": "id",
+  "id": "org-pulmonaryTrunk",
+  "text": "Trunkus pulmonalis. Membawa darah miskin oksigen dari ventrikel kanan ke kedua paru (ditampilkan biru). Ini satu-satunya arteri yang membawa darah miskin oksigen."
+ },
+ {
+  "lang": "id",
+  "id": "org-coronaryArteries",
+  "text": "Arteri koroner. Arteri kecil di permukaan jantung yang memberi darah ke otot jantung. Sumbatan di arteri ini menyebabkan serangan jantung."
+ },
+ {
+  "lang": "id",
+  "id": "org-eyeball",
+  "text": "Bola mata (sklera). Lapisan luar putih yang kuat untuk melindungi mata dan menjaga bentuknya. Otot mata menggerakkan bola mata lebih dari 100.000 kali sehari."
+ },
+ {
+  "lang": "id",
+  "id": "org-iris",
+  "text": "Iris & pupil. Iris berwarna mengatur bukaan pupil untuk mengendalikan cahaya. Pola iris setiap orang unik, bahkan pada kembar identik."
+ },
+ {
+  "lang": "id",
+  "id": "org-opticNerve",
+  "text": "Saraf optik. Membawa sinyal visual dari retina ke otak. Di tempat saraf keluar dari mata tidak ada sel cahaya, sehingga ada titik buta."
+ },
+ {
+  "lang": "id",
+  "id": "org-opticChiasm",
+  "text": "Kiasma optik. Persilangan berbentuk X tempat serat saraf bertukar sisi sehingga tiap belahan otak melihat bidang pandang berlawanan. Letaknya tepat di atas kelenjar hipofisis di dasar otak."
+ },
+ {
+  "lang": "id",
+  "id": "org-esophagus",
+  "text": "Kerongkongan. Saluran berotot yang membawa makanan dari tenggorokan ke lambung. Kontraksi otot seperti gelombang mendorong makanan turun, bahkan saat terbalik."
+ },
+ {
+  "lang": "id",
+  "id": "org-stomach",
+  "text": "Lambung. Kantong berotot berbentuk J yang mengaduk makanan dengan asam dan enzim. Lapisannya memperbarui diri setiap beberapa hari agar terlindung dari asamnya sendiri."
+ },
+ {
+  "lang": "id",
+  "id": "org-liver",
+  "text": "Hati. Perut kanan atas; membuat empedu, menyimpan energi dan menetralkan racun. Hati dapat tumbuh kembali ke ukuran penuh bahkan setelah sebagian diangkat."
+ },
+ {
+  "lang": "id",
+  "id": "org-gallbladder",
+  "text": "Kantong empedu. Menyimpan dan memekatkan empedu untuk mencerna lemak. Batu empedu terbentuk saat empedu terlalu pekat."
+ },
+ {
+  "lang": "id",
+  "id": "org-pancreas",
+  "text": "Pankreas. Di belakang lambung; membuat enzim pencernaan serta hormon insulin dan glukagon. Sel pulau melepaskan insulin untuk mengatur gula darah."
+ },
+ {
+  "lang": "id",
+  "id": "org-smallIntestine",
+  "text": "Usus halus. Saluran berkelok sekitar 6 m tempat sebagian besar nutrisi diserap. Vili kecil seperti jari memberinya luas permukaan sekitar 30 meter persegi."
+ },
+ {
+  "lang": "id",
+  "id": "org-largeIntestine",
+  "text": "Usus besar (kolon). Kolon asendens, transversum, desendens dan sigmoid menyerap air dan membentuk tinja. Triliunan bakteri baik hidup di sini dan membuat beberapa vitamin."
+ },
+ {
+  "lang": "id",
+  "id": "org-rectum",
+  "text": "Rektum. Bagian akhir usus besar yang menampung tinja sebelum dibuang. Sensor regangan di dindingnya memberi tahu saatnya buang air."
+ },
+ {
+  "lang": "id",
+  "id": "org-cerebrum",
+  "text": "Otak besar (serebrum). Dua belahan yang mengatur pikiran, ingatan, bahasa, indra dan gerakan sadar. Lipatannya memuat permukaan luas di dalam tengkorak; otak kiri mengendalikan tubuh kanan."
+ },
+ {
+  "lang": "id",
+  "id": "org-cerebellum",
+  "text": "Otak kecil (serebelum). Mengatur keseimbangan, postur dan gerakan yang halus. Serebelum memiliki lebih dari separuh neuron otak."
+ },
+ {
+  "lang": "id",
+  "id": "org-brainstem",
+  "text": "Batang otak. Menghubungkan otak dan sumsum tulang belakang; mengatur napas, detak jantung dan fungsi vital. Batang otak bekerja otomatis, bahkan saat tidur."
+ },
+ {
+  "lang": "id",
+  "id": "org-spinalCord",
+  "text": "Sumsum tulang belakang. Jalur saraf utama antara otak dan tubuh, terlindung di dalam tulang belakang. Refleks ditangani sumsum tulang belakang sebelum otak menyadarinya."
+ },
+ {
+  "lang": "id",
+  "id": "org-nerves",
+  "text": "Saraf tepi. Saraf pleksus brakialis melayani lengan; saraf siatik melayani kaki. Sinyal saraf dapat melaju lebih dari 100 meter per detik."
+ },
+ {
+  "lang": "id",
+  "id": "org-trachea",
+  "text": "Trakea (batang tenggorok). Saluran yang diperkuat cincin tulang rawan untuk membawa udara ke paru-paru. Sekitar 16–20 cincin tulang rawan berbentuk C menjaganya tetap terbuka."
+ },
+ {
+  "lang": "id",
+  "id": "org-bronchi",
+  "text": "Bronkus. Trakea bercabang menjadi bronkus kiri dan kanan yang bercabang seperti pohon di paru-paru. Saluran napas bercabang sekitar 23 kali sebelum mencapai alveolus."
+ },
+ {
+  "lang": "id",
+  "id": "org-lungs",
+  "text": "Paru-paru. Organ seperti spons tempat oksigen masuk ke darah dan CO2 keluar (ditampilkan transparan). Jika dibentangkan, alveolus menutupi sekitar setengah lapangan tenis."
+ },
+ {
+  "lang": "id",
+  "id": "org-diaphragm",
+  "text": "Diafragma. Otot berbentuk kubah di bawah paru-paru; mendatar untuk menarik udara masuk. Cegukan adalah kejang diafragma yang tiba-tiba dan tak disengaja."
+ },
+ {
+  "lang": "id",
+  "id": "org-kidneys",
+  "text": "Ginjal. Dua organ berbentuk kacang di belakang perut yang menyaring darah dan membuat urine. Setiap ginjal kira-kira sebesar kepalan tangan."
+ },
+ {
+  "lang": "id",
+  "id": "org-ureters",
+  "text": "Ureter. Saluran sempit yang membawa urine dari ginjal ke kandung kemih. Gelombang otot mendorong urine turun setiap beberapa detik."
+ },
+ {
+  "lang": "id",
+  "id": "org-bladder",
+  "text": "Kandung kemih. Kantong otot elastis yang menampung urine sampai dikeluarkan. Kandung kemih dewasa sehat menampung sekitar 400–600 mL."
+ },
+ {
+  "lang": "id",
+  "id": "org-testes",
+  "text": "Testis. Sepasang kelenjar di skrotum yang menghasilkan sperma dan testosteron. Testis menggantung di skrotum agar beberapa derajat lebih dingin dari tubuh."
+ },
+ {
+  "lang": "id",
+  "id": "org-epididymis",
+  "text": "Epididimis & vas deferens. Sperma matang di epididimis lalu naik melalui vas deferens melewati kandung kemih menuju prostat. Jika diluruskan, epididimis panjangnya sekitar 6 meter."
+ },
+ {
+  "lang": "id",
+  "id": "org-prostate",
+  "text": "Kelenjar prostat. Kelenjar seukuran kenari di bawah kandung kemih yang menambah cairan semen dan mengelilingi uretra. Prostat sering membesar seiring usia, yang dapat memperlambat buang air kecil."
+ },
+ {
+  "lang": "id",
+  "id": "org-seminalVesicles",
+  "text": "Vesikula seminalis. Dua kelenjar di belakang kandung kemih yang membuat sebagian besar cairan semen. Cairannya kaya fruktosa, sumber energi bagi sperma."
+ },
+ {
+  "lang": "id",
+  "id": "org-uterus",
+  "text": "Rahim (uterus). Organ berotot berbentuk pir di atas kandung kemih tempat sel telur yang dibuahi menempel dan bayi tumbuh. Lapisannya menebal setiap bulan dan luruh saat menstruasi."
+ },
+ {
+  "lang": "id",
+  "id": "org-ovaries",
+  "text": "Ovarium. Kelenjar berbentuk almond yang melepaskan sel telur serta menghasilkan estrogen dan progesteron. Biasanya hanya satu sel telur dilepas setiap bulan, bergantian sisi."
+ },
+ {
+  "lang": "id",
+  "id": "org-fallopianTubes",
+  "text": "Tuba falopi. Saluran dengan ujung seperti jari yang menangkap sel telur dan membawanya ke rahim; pembuahan biasanya terjadi di sini. Silia kecil seperti rambut menyapu sel telur ke arah rahim."
+ },
+ {
+  "lang": "id",
+  "id": "org-cervixVagina",
+  "text": "Serviks & vagina. Serviks adalah ujung bawah rahim yang sempit dan terbuka ke saluran vagina yang berotot. Serviks melebar hingga sekitar 10 cm saat melahirkan."
+ },
+ {
+  "lang": "id",
+  "id": "org-skin",
+  "text": "Permukaan tubuh. Kontur kulit seperti kaca agar posisi setiap organ di dalam tubuh terlihat. Lapisan kulit terluar diganti sepenuhnya kira-kira setiap bulan."
+ },
+ {
+  "lang": "ja",
+  "id": "sys-circulatory",
+  "text": "循環器系（血管）。体の輸送ネットワーク。心臓が血液を動脈へ送り出し、動脈は枝分かれして細くなり、毛細血管がすべての細胞に届きます。そこで酸素と栄養を渡して老廃物を受け取り、静脈が血液を心臓へ戻して循環が繰り返されます。動脈（赤）は心臓から血液を送り出し、静脈（青）は心臓へ戻します。成人の血液量は約 5 リットルです。全身の血管をつなぐと約 10 万 km になります。"
+ },
+ {
+  "lang": "ja",
+  "id": "sys-lymphatic",
+  "text": "リンパ系。排水と免疫の防衛線。血管から組織にしみ出た液体は、細いリンパ管に集められます。血液に戻る途中でリンパ節を通り、白血球が調べて病原体を退治します。脾臓と胸腺はこの系の大切な免疫器官です。リンパ節は全身に約 500〜700 個あります。リンパには心臓のようなポンプがなく、筋肉の動きで流れます。胸管は全身のリンパの約 4 分の 3 を集めます。"
+ },
+ {
+  "lang": "ja",
+  "id": "sys-skeletal",
+  "text": "骨格系。体を支える生きた骨組み。骨は体の形をつくり、筋肉が引っぱるてことして動きを生みます。脳や心臓、肺などの大切な臓器を守り、カルシウムを蓄え、骨髄では毎日新しい血球がつくられます。成人の骨は 206 個あります。大腿骨は最も長く強い骨です。骨の半分以上は手と足にあります。"
+ },
+ {
+  "lang": "ja",
+  "id": "sys-heart",
+  "text": "心臓。休まず働く中心ポンプ。心臓は 2 つのポンプが並んだものです。右側は酸素の少ない血液を肺へ、左側は酸素の多い血液を全身へ送ります。弁が血液の逆流を防ぎ、電気信号が拍動のリズムを決めます。1 日に約 10 万回拍動します。上の 2 つの心房と下の 2 つの心室、計 4 つの部屋があります。胸の中央、やや左寄りにあります。"
+ },
+ {
+  "lang": "ja",
+  "id": "sys-eyes",
+  "text": "眼。世界を見るカメラ。光は角膜と瞳孔を通り、水晶体によって目の奥の網膜に焦点を結びます。何百万もの視細胞が像を神経信号に変え、視神経を通って脳へ届き、脳が見える映像を組み立てます。眼球の直径は約 24 mm です。視交叉では、各視神経の線維の半分が反対側へ交差します。瞳孔は広がったり縮んだりして光の量を調節します。"
+ },
+ {
+  "lang": "ja",
+  "id": "sys-digestive",
+  "text": "消化器系（胃腸）。食べ物をエネルギーに変える。食べ物は食道を通って胃に入り、胃酸と酵素で分解されます。小腸では肝臓の胆汁と膵臓の酵素が消化を仕上げ、栄養が血液に吸収されます。最後に大腸が水分を回収して便をつくります。消化管全体の長さは約 9 m です。小腸（約 6 m）が栄養の大部分を吸収します。肝臓は最も大きな内臓です。"
+ },
+ {
+  "lang": "ja",
+  "id": "sys-nervous",
+  "text": "神経系と脳。体の司令塔。脳と脊髄は中枢神経系をつくり、感覚からの情報を受け取って判断し、命令を出します。末梢神経はその信号を一瞬で全身の筋肉や臓器、皮膚とやり取りします。脳には約 860 億個の神経細胞があります。脊髄は第 1 腰椎のあたりで終わります。坐骨神経は人体で最も長い神経です。"
+ },
+ {
+  "lang": "ja",
+  "id": "sys-respiratory",
+  "text": "呼吸器系。酸素を吸い、二酸化炭素を吐く。横隔膜が縮むと、空気は気管と気管支を通って肺の奥へ吸い込まれます。肺胞という無数の小さな袋で、酸素は血液に入り、二酸化炭素は外へ出て吐き出されます。1 日に約 2 万回呼吸します。右肺は 3 葉、左肺は心臓のために 2 葉です。肺には約 3〜5 億個の肺胞があります。"
+ },
+ {
+  "lang": "ja",
+  "id": "sys-urinary",
+  "text": "泌尿器系。体のフィルターと水分バランス。腎臓にはネフロンという小さなフィルターが約 100 万個あり、血液をきれいにし、塩分・水分・酸性度のバランスを保ちます。できた尿は尿管を通って膀胱にたまり、排尿されます。腎臓は 1 日に約 180 リットルの血漿をろ過します。そのうち尿になるのは約 1〜2 リットルだけです。右の腎臓は肝臓の下にあり、左よりやや低い位置です。"
+ },
+ {
+  "lang": "ja",
+  "id": "sys-body",
+  "text": "体の輪郭。位置関係の目安。この半透明の輪郭は実際の成人男性・女性の体形をもとにしており、皮膚の下で各臓器がどこにあるかがわかります。不透明度を下げると奥まで、上げると体の形がよく見えます。皮膚は最大の臓器で、成人で約 1.5〜2 m² あります。不透明度スライダーで見え方を調整できます。解剖学的な左は本人の左（向かい合うとあなたの右）です。"
+ },
+ {
+  "lang": "ja",
+  "id": "sys-reproductive_male",
+  "text": "生殖器系。精子と男性ホルモンをつくる。精巣は精子とテストステロンを絶えずつくっています。精子は精巣上体で成熟して精管を進み、精嚢と前立腺の分泌液と合わさって精液になります。精子は体温より 2〜3℃ 低い温度が必要なため、精巣は体の外にあります。毎日何百万もの新しい精子がつくられます。前立腺は膀胱のすぐ下で尿道を取り囲んでいます。"
+ },
+ {
+  "lang": "ja",
+  "id": "sys-reproductive_female",
+  "text": "生殖器系。卵子・ホルモン・妊娠。卵巣からはおよそ月に 1 回卵子が排出され、卵管に取り込まれます。そこで精子と出会って受精すると子宮へ移動して内膜に着床し、赤ちゃんが約 9 か月育ちます。子宮頸部と腟は産道になります。女の子は生まれたときに約 100〜200 万個の未熟な卵子を持っています。受精はふつう子宮ではなく卵管で起こります。子宮は洋ナシほどの大きさから出産間近の赤ちゃんが入るまで広がります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-aorta",
+  "text": "大動脈。体で最も太い動脈。左心室から出て心臓の上で弓を描き、背骨の前を下ります。太さは約 2.5 cm で、庭のホースほどあります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-arteries",
+  "text": "主な動脈。頸動脈・鎖骨下〜上腕動脈・腸骨動脈・大腿動脈が酸素の多い血液を頭・腕・脚へ運びます。手首や首で動脈の脈を感じることができます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-venaCava",
+  "text": "上大静脈・下大静脈。上大静脈と下大静脈が全身の酸素の少ない血液を右心房へ戻します。下大静脈は体で最も太い静脈です。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-veins",
+  "text": "主な静脈。頸静脈・鎖骨下静脈・腸骨静脈・大腿静脈が頭と手足の血液を心臓へ戻します。脚の静脈には逆流を防ぐ弁があり、血液が心臓へ上っていけます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-thoracicDuct",
+  "text": "胸管。最大のリンパ管で、背骨に沿って上り、左鎖骨下静脈へリンパを注ぎます。1 日に約 2〜4 リットルのリンパを血液に戻します。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-lymphVessels",
+  "text": "リンパ管。首・わき・手足・鼠径部に広がる細い管で、組織液（リンパ）を集めます。静脈と同じく、リンパ管にも一方向に流すための弁があります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-lymphNodes",
+  "text": "リンパ節。首・わき・腹部・鼠径部に集まる豆形のフィルターで、免疫細胞が病原体を捕らえます。首のリンパ節が腫れるのは、体が感染と戦っているしるしです。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-thymus",
+  "text": "胸腺。胸骨の裏にあり、T 細胞を育てます。子どもの時期に最も大きくなります。思春期を過ぎると胸腺は少しずつ小さくなり、脂肪に置き換わります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-spleen",
+  "text": "脾臓。左上腹部にあり、血液をろ過し、古い赤血球を処理し、免疫細胞を蓄えます。脾臓がなくても生きられますが、感染症にかかりやすくなります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-skull",
+  "text": "頭蓋骨。脳を守り、眼窩や顔を形づくる骨の集まりです（半透明で表示）。赤ちゃんの頭蓋骨には柔らかい泉門があり、2 歳ごろまでに閉じます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-mandible",
+  "text": "下顎骨。頭の骨で唯一動く骨で、下の歯を支え、かむ・話す動きを担います。下顎骨は顔で最も丈夫な骨です。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-spine",
+  "text": "脊柱。頸椎・胸椎・腰椎・仙骨が積み重なり、体を支えて脊髄を守ります。生まれたときは 33 個の椎骨があり、いくつかが癒合して仙骨と尾骨になります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-ribcage",
+  "text": "胸郭と胸骨。12 対の肋骨と胸骨が、心臓と肺を守るかごをつくります。息を吸うたびに胸郭が広がります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-shoulderGirdle",
+  "text": "鎖骨と肩甲骨。肩の骨組みで、腕を胴体につなぎ、大きく動かせるようにします。鎖骨は最も骨折しやすい骨のひとつです。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-pelvis",
+  "text": "骨盤。上半身の重さを脚へ伝える骨の輪で、膀胱などを守ります。女性の骨盤は出産のために広く丸い形をしています。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-upperLimbBones",
+  "text": "上腕骨・橈骨・尺骨。上腕の骨と前腕の 2 本の骨。前腕の骨が回り合って手のひらを返します。ひじをぶつけてしびれるのは、ひじの裏を通る尺骨神経です。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-handBones",
+  "text": "手の骨。片手 27 個：手根骨・中手骨・指骨で細かな動きを可能にします。親指の鞍関節のおかげで、ほかのすべての指に触れられます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-lowerLimbBones",
+  "text": "大腿骨・脛骨・腓骨。大腿の骨とすねの 2 本の骨が体重を支え、立つ・歩く・走るを可能にします。大腿骨の長さは身長の約 4 分の 1 です。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-patella",
+  "text": "膝蓋骨（ひざのお皿）。大腿四頭筋の腱の中にある小さな骨で、ひざを守り、てこの力を高めます。膝蓋骨は腱の中にできる種子骨の中で最大です。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-footBones",
+  "text": "足の骨。片足 26 個の骨がアーチをつくり、衝撃を吸収してバランスを保ちます。かかとの骨（踵骨）は足で最も大きな骨です。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-ventricles",
+  "text": "心室。下側の厚い部屋。右心室は肺へ、左心室は全身へ血液を送ります。左心室の壁は右心室の約 3 倍の厚さがあります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-atria",
+  "text": "心房。上側の受け入れ部屋。右心房は全身から、左心房は肺から血液を受け取ります。心拍は右心房の洞結節から始まります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-pulmonaryTrunk",
+  "text": "肺動脈幹。右心室から酸素の少ない血液を左右の肺へ運びます（青で表示）。酸素の少ない血液を運ぶ唯一の動脈です。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-coronaryArteries",
+  "text": "冠動脈。心臓の表面を走り、心筋そのものに血液を届ける動脈です。この動脈が詰まると心筋梗塞が起こります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-eyeball",
+  "text": "眼球（強膜）。白く丈夫な外側の膜で、眼を守り丸い形を保ちます。目の筋肉は 1 日に 10 万回以上眼球を動かします。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-iris",
+  "text": "虹彩と瞳孔。色のついた虹彩が瞳孔の大きさを変えて光の量を調整します。虹彩の模様は一卵性双生児でも一人ひとり違います。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-opticNerve",
+  "text": "視神経。網膜からの映像信号を脳へ伝えます。視神経が目から出る部分には視細胞がなく、盲点になります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-opticChiasm",
+  "text": "視交叉。X 字形の交差部で、線維が左右を入れ替え、左右の脳が反対側の視野を担当します。脳の底、下垂体のすぐ上にあります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-esophagus",
+  "text": "食道。飲み込んだ食べ物をのどから胃へ送る筋肉の管です。筋肉の波のような動きで、逆立ちしていても食べ物を運べます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-stomach",
+  "text": "胃。J 字形の筋肉の袋で、胃酸と酵素で食べ物をかき混ぜます。胃の粘膜は数日ごとに入れ替わり、自分の胃酸から身を守ります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-liver",
+  "text": "肝臓。右上腹部にあり、胆汁をつくり、エネルギーを蓄え、解毒します。肝臓は一部を切除しても元の大きさまで再生できます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-gallbladder",
+  "text": "胆のう。胆汁をためて濃縮し、脂肪の消化のときに出します。胆汁が濃くなりすぎると胆石ができます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-pancreas",
+  "text": "膵臓。胃の裏にあり、消化酵素とインスリン・グルカゴンをつくります。膵島の細胞がインスリンを出して血糖値を調節します。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-smallIntestine",
+  "text": "小腸。約 6 m の曲がりくねった管で、栄養の大部分を吸収します。小さな絨毛のおかげで、表面積は約 30 平方メートルになります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-largeIntestine",
+  "text": "大腸（結腸）。上行・横行・下行・S 状結腸が水分を吸収し、便をつくります。ここには何兆もの善玉菌がすみ、ビタミンもつくります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-rectum",
+  "text": "直腸。大腸の最後の部分で、排便まで便をためます。壁の伸展センサーが便意を知らせます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-cerebrum",
+  "text": "大脳。左右の半球からなり、思考・記憶・言語・感覚・随意運動を担います。しわのおかげで広い表面が頭に収まり、左脳は体の右側を動かします。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-cerebellum",
+  "text": "小脳。バランス・姿勢・なめらかで正確な動きを調整します。小脳には脳の神経細胞の半分以上があります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-brainstem",
+  "text": "脳幹。脳と脊髄をつなぎ、呼吸や心拍など生命維持の働きを調節します。眠っている間も自動的に働き続けます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-spinalCord",
+  "text": "脊髄。脳と体を結ぶ主要な神経の通り道で、背骨の中で守られています。反射は脳が気づく前に脊髄で処理されます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-nerves",
+  "text": "末梢神経。腕神経叢は腕を、坐骨神経は脚を担当します。神経信号は秒速 100 m 以上で伝わることがあります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-trachea",
+  "text": "気管。軟骨の輪で補強された管で、空気を肺へ運びます。16〜20 個の C 字形の軟骨が気管を開いた状態に保ちます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-bronchi",
+  "text": "気管支。気管は左右の気管支に分かれ、肺の中で木の枝のように広がります。気道は肺胞に届くまでに約 23 回枝分かれします。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-lungs",
+  "text": "肺。スポンジ状の臓器で、酸素を取り込み二酸化炭素を出します（半透明で表示）。肺胞を広げるとテニスコート半面ほどになります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-diaphragm",
+  "text": "横隔膜。肺の下にあるドーム状の筋肉で、平らになって空気を吸い込みます。しゃっくりは横隔膜の突然のけいれんです。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-kidneys",
+  "text": "腎臓。腹部の背中側にある 2 つの豆形の臓器で、血液をろ過して尿をつくります。腎臓はそれぞれ握りこぶしほどの大きさです。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-ureters",
+  "text": "尿管。腎臓から膀胱へ尿を運ぶ細い管です。数秒ごとに筋肉の波が尿を押し下げます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-bladder",
+  "text": "膀胱。伸び縮みする筋肉の袋で、排尿まで尿をためます。健康な大人の膀胱は約 400〜600 mL ためられます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-testes",
+  "text": "精巣（睾丸）。陰嚢の中にある一対の器官で、精子とテストステロンをつくります。陰嚢に下がることで体温より数度低く保たれます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-epididymis",
+  "text": "精巣上体と精管。精子は精巣上体で成熟し、精管を通って膀胱の上を回り前立腺へ向かいます。精巣上体をのばすと約 6 m になります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-prostate",
+  "text": "前立腺。膀胱の下にあるクルミ大の腺で、精液の成分をつくり尿道を囲みます。前立腺は年齢とともに大きくなりやすく、排尿しにくくなることがあります。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-seminalVesicles",
+  "text": "精嚢。膀胱の後ろにある 2 つの腺で、精液の大部分の液体をつくります。その液体は精子のエネルギー源となる果糖を多く含みます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-uterus",
+  "text": "子宮。膀胱の上にある洋ナシ形の筋肉の臓器で、受精卵が着床し赤ちゃんが育ちます。子宮内膜は毎月厚くなり、月経ではがれ落ちます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-ovaries",
+  "text": "卵巣。アーモンド形の器官で、卵子を排出し、エストロゲンとプロゲステロンをつくります。ふつう毎月 1 個の卵子が、左右交互に排出されます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-fallopianTubes",
+  "text": "卵管。指のような先端で卵子を受け取り子宮へ運ぶ管で、受精はふつうここで起こります。細かな線毛が卵子を子宮のほうへ運びます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-cervixVagina",
+  "text": "子宮頸部と腟。子宮頸部は子宮の下端の細い部分で、筋肉でできた腟につながります。出産時、子宮頸部は約 10 cm まで開きます。"
+ },
+ {
+  "lang": "ja",
+  "id": "org-skin",
+  "text": "体の表面。ガラスのような皮膚の輪郭で、臓器が体のどこにあるかがわかります。皮膚のいちばん外側の層は約 1 か月ですっかり入れ替わります。"
+ },
+ {
+  "lang": "fr",
+  "id": "sys-circulatory",
+  "text": "Système circulatoire (sang). Le réseau de transport du corps. Le cœur propulse le sang dans les artères, qui se ramifient jusqu’aux capillaires atteignant chaque cellule. L’oxygène et les nutriments y sont livrés, les déchets récupérés, puis les veines ramènent le sang au cœur. Les artères (rouge) éloignent le sang du cœur ; les veines (bleu) le ramènent. Un adulte possède environ 5 litres de sang. Mis bout à bout, les vaisseaux sanguins mesureraient environ 100 000 km."
+ },
+ {
+  "lang": "fr",
+  "id": "sys-lymphatic",
+  "text": "Système lymphatique. Drainage et défense immunitaire. Le liquide qui sort des vaisseaux sanguins vers les tissus est recueilli par de fins vaisseaux lymphatiques. Avant de rejoindre le sang, il traverse les ganglions où les globules blancs détruisent les microbes. La rate et le thymus sont ses organes immunitaires clés. Le corps compte environ 500 à 700 ganglions lymphatiques. La lymphe n’a pas de pompe centrale : ce sont les muscles qui la font circuler. Le canal thoracique draine environ les trois quarts de la lymphe."
+ },
+ {
+  "lang": "fr",
+  "id": "sys-skeletal",
+  "text": "Système squelettique. La charpente vivante du corps. Les os donnent sa forme au corps et servent de leviers que les muscles tirent pour bouger. Ils protègent le cerveau, le cœur et les poumons, stockent le calcium, et leur moelle fabrique chaque jour de nouvelles cellules sanguines. Le squelette adulte compte 206 os. Le fémur est l’os le plus long et le plus solide. Plus de la moitié des os se trouvent dans les mains et les pieds."
+ },
+ {
+  "lang": "fr",
+  "id": "sys-heart",
+  "text": "Cœur. La pompe centrale infatigable. Le cœur est en fait deux pompes côte à côte : le côté droit envoie le sang pauvre en oxygène aux poumons, le côté gauche propulse le sang oxygéné vers tout le corps. Des valves imposent un sens unique et un signal électrique règle le rythme. Il bat environ 100 000 fois par jour. Quatre cavités : deux oreillettes en haut, deux ventricules en bas. Il se trouve au centre du thorax, légèrement à gauche."
+ },
+ {
+  "lang": "fr",
+  "id": "sys-eyes",
+  "text": "Yeux. Nos caméras sur le monde. La lumière traverse la cornée et la pupille, puis le cristallin la focalise sur la rétine. Des millions de cellules sensibles transforment l’image en signaux nerveux qui suivent les nerfs optiques jusqu’au cerveau. Chaque globe oculaire mesure environ 24 mm. Au chiasma optique, la moitié des fibres de chaque nerf passe de l’autre côté. La pupille se dilate ou se contracte pour doser la lumière."
+ },
+ {
+  "lang": "fr",
+  "id": "sys-digestive",
+  "text": "Système digestif. Transformer les aliments en énergie. Les aliments descendent par l’œsophage jusqu’à l’estomac, où acide et enzymes les décomposent. Dans l’intestin grêle, la bile du foie et les enzymes du pancréas achèvent la digestion et les nutriments passent dans le sang. Le gros intestin récupère ensuite l’eau. Le tube digestif mesure environ 9 m. L’intestin grêle (environ 6 m) absorbe la plupart des nutriments. Le foie est le plus gros organe interne."
+ },
+ {
+  "lang": "fr",
+  "id": "sys-nervous",
+  "text": "Système nerveux et cerveau. Le centre de commande du corps. Le cerveau et la moelle épinière forment le système nerveux central, qui reçoit les informations des sens, décide et envoie des ordres. Les nerfs périphériques transportent ces signaux vers chaque muscle, organe et zone de peau en une fraction de seconde. Le cerveau compte environ 86 milliards de neurones. La moelle épinière s’arrête vers la première vertèbre lombaire. Le nerf sciatique est le plus long nerf du corps."
+ },
+ {
+  "lang": "fr",
+  "id": "sys-respiratory",
+  "text": "Système respiratoire. Inspirer l’oxygène, expirer le CO2. Quand le diaphragme se contracte, l’air est aspiré par la trachée et les bronches jusqu’au fond des poumons. Dans des millions d’alvéoles, l’oxygène passe dans le sang et le dioxyde de carbone en sort pour être expiré. Nous respirons environ 20 000 fois par jour. Le poumon droit a 3 lobes ; le gauche 2 pour laisser de la place au cœur. Les poumons contiennent environ 300 à 500 millions d’alvéoles."
+ },
+ {
+  "lang": "fr",
+  "id": "sys-urinary",
+  "text": "Système urinaire. Le filtre et l’équilibre hydrique du corps. Chaque rein contient environ un million de petits filtres, les néphrons, qui nettoient le sang et équilibrent sel, eau et acidité. L’urine descend par les uretères jusqu’à la vessie, qui la stocke jusqu’à son évacuation. Les reins filtrent environ 180 litres de plasma par jour. Seuls 1 à 2 litres deviennent de l’urine. Le rein droit est un peu plus bas que le gauche, sous le foie."
+ },
+ {
+  "lang": "fr",
+  "id": "sys-body",
+  "text": "Silhouette du corps. Votre repère spatial. Ce contour translucide reprend la forme d’un vrai corps adulte, homme ou femme, et montre où se trouve chaque organe sous la peau. Baissez l’opacité pour voir plus profond, augmentez-la pour mieux voir la silhouette. La peau est le plus grand organe : environ 1,5 à 2 m² chez l’adulte. Réglez sa visibilité avec le curseur d’opacité. La gauche anatomique est la gauche du sujet (votre droite face à lui)."
+ },
+ {
+  "lang": "fr",
+  "id": "sys-reproductive_male",
+  "text": "Système reproducteur. Produire spermatozoïdes et hormones masculines. Les testicules produisent en continu des spermatozoïdes et de la testostérone. Ceux-ci mûrissent dans l’épididyme puis empruntent le canal déférent, où les liquides des vésicules séminales et de la prostate forment le sperme. Les testicules sont hors du corps car les spermatozoïdes ont besoin d’une température 2 à 3 °C plus basse. Des millions de spermatozoïdes sont produits chaque jour. La prostate entoure l’urètre juste sous la vessie."
+ },
+ {
+  "lang": "fr",
+  "id": "sys-reproductive_female",
+  "text": "Système reproducteur. Ovules, hormones et grossesse. Environ une fois par mois, un ovaire libère un ovule capté par une trompe. S’il y est fécondé, il rejoint l’utérus et s’implante dans sa paroi, où le bébé grandit environ neuf mois. Le col et le vagin forment le canal de naissance. Une fille naît avec environ un à deux millions d’ovules immatures. La fécondation a généralement lieu dans la trompe, pas dans l’utérus. L’utérus passe de la taille d’une poire à celle qui contient un bébé à terme."
+ },
+ {
+  "lang": "fr",
+  "id": "org-aorta",
+  "text": "Aorte. Artère principale : elle quitte le ventricule gauche, forme une crosse puis descend devant la colonne. Elle mesure environ 2,5 cm de large, comme un tuyau d’arrosage."
+ },
+ {
+  "lang": "fr",
+  "id": "org-arteries",
+  "text": "Artères principales. Carotides, sous-clavières–brachiales, iliaques et fémorales apportent le sang oxygéné à la tête, aux bras et aux jambes. On sent le pouls des artères au poignet et au cou."
+ },
+ {
+  "lang": "fr",
+  "id": "org-venaCava",
+  "text": "Veines caves. Les veines caves supérieure et inférieure ramènent le sang pauvre en oxygène dans l’oreillette droite. La veine cave inférieure est la plus grosse veine du corps."
+ },
+ {
+  "lang": "fr",
+  "id": "org-veins",
+  "text": "Veines principales. Jugulaires, sous-clavières, iliaques et fémorales ramènent le sang de la tête et des membres vers le cœur. Les veines des jambes ont des valves anti-retour pour que le sang remonte au cœur."
+ },
+ {
+  "lang": "fr",
+  "id": "org-thoracicDuct",
+  "text": "Canal thoracique. Plus grand vaisseau lymphatique : il remonte le long de la colonne et se jette dans la veine sous-clavière gauche. Il ramène chaque jour 2 à 4 litres de lymphe dans le sang."
+ },
+ {
+  "lang": "fr",
+  "id": "org-lymphVessels",
+  "text": "Vaisseaux lymphatiques. Fins vaisseaux du cou, des aisselles, des membres et de l’aine qui recueillent la lymphe. Comme les veines, ils possèdent des valves qui imposent un sens unique."
+ },
+ {
+  "lang": "fr",
+  "id": "org-lymphNodes",
+  "text": "Ganglions lymphatiques. Filtres en forme de haricot (cou, aisselles, abdomen, aine) où les cellules immunitaires piègent les microbes. Des ganglions gonflés au cou signalent souvent une infection."
+ },
+ {
+  "lang": "fr",
+  "id": "org-thymus",
+  "text": "Thymus. Derrière le sternum ; il forme les lymphocytes T et est plus gros pendant l’enfance. Après la puberté, le thymus rétrécit et est remplacé par de la graisse."
+ },
+ {
+  "lang": "fr",
+  "id": "org-spleen",
+  "text": "Rate. En haut à gauche de l’abdomen ; filtre le sang, recycle les vieux globules rouges et stocke des cellules immunitaires. On peut vivre sans rate, mais on devient plus sensible aux infections."
+ },
+ {
+  "lang": "fr",
+  "id": "org-skull",
+  "text": "Crâne. Os soudés qui protègent le cerveau et forment les orbites et le visage (affiché translucide). Le crâne du nouveau-né a des fontanelles qui se ferment en deux ans."
+ },
+ {
+  "lang": "fr",
+  "id": "org-mandible",
+  "text": "Mandibule. Seul os mobile du crâne ; porte les dents du bas et permet de mâcher et parler. C’est l’os le plus solide du visage."
+ },
+ {
+  "lang": "fr",
+  "id": "org-spine",
+  "text": "Colonne vertébrale. Empilement de vertèbres (cervicales, thoraciques, lombaires, sacrum) qui soutient le corps et protège la moelle. On naît avec 33 vertèbres ; certaines fusionnent en sacrum et coccyx."
+ },
+ {
+  "lang": "fr",
+  "id": "org-ribcage",
+  "text": "Cage thoracique et sternum. 12 paires de côtes et le sternum forment une cage qui protège le cœur et les poumons. La cage thoracique s’élargit à chaque inspiration."
+ },
+ {
+  "lang": "fr",
+  "id": "org-shoulderGirdle",
+  "text": "Clavicules et omoplates. La ceinture scapulaire relie les bras au tronc et permet de larges mouvements. La clavicule est l’un des os les plus souvent fracturés."
+ },
+ {
+  "lang": "fr",
+  "id": "org-pelvis",
+  "text": "Bassin. Anneau osseux qui transmet le poids du haut du corps aux jambes et protège la vessie. Le bassin féminin est plus large et arrondi pour l’accouchement."
+ },
+ {
+  "lang": "fr",
+  "id": "org-upperLimbBones",
+  "text": "Humérus, radius et cubitus. L’os du bras et les deux os de l’avant-bras, qui pivotent pour tourner la paume. Le « petit juif » du coude est en fait le nerf ulnaire."
+ },
+ {
+  "lang": "fr",
+  "id": "org-handBones",
+  "text": "Os de la main. 27 os par main : carpes, métacarpiens et phalanges pour des gestes précis. L’articulation en selle du pouce lui permet de toucher chaque doigt."
+ },
+ {
+  "lang": "fr",
+  "id": "org-lowerLimbBones",
+  "text": "Fémur, tibia et fibula. L’os de la cuisse et les deux os de la jambe portent le poids pour se tenir, marcher et courir. Le fémur mesure environ un quart de la taille."
+ },
+ {
+  "lang": "fr",
+  "id": "org-patella",
+  "text": "Rotule. Petit os dans le tendon du quadriceps qui protège le genou et améliore le levier. C’est le plus grand os sésamoïde, un os situé dans un tendon."
+ },
+ {
+  "lang": "fr",
+  "id": "org-footBones",
+  "text": "Os du pied. 26 os par pied forment des voûtes qui amortissent les chocs et assurent l’équilibre. Le calcanéus (talon) est le plus gros os du pied."
+ },
+ {
+  "lang": "fr",
+  "id": "org-ventricles",
+  "text": "Ventricules. Cavités inférieures épaisses : le droit envoie le sang aux poumons, le gauche à tout le corps. La paroi du ventricule gauche est environ trois fois plus épaisse."
+ },
+ {
+  "lang": "fr",
+  "id": "org-atria",
+  "text": "Oreillettes. Cavités supérieures : la droite reçoit le sang du corps, la gauche celui des poumons. Le battement naît dans l’oreillette droite, au nœud sinusal."
+ },
+ {
+  "lang": "fr",
+  "id": "org-pulmonaryTrunk",
+  "text": "Tronc pulmonaire. Conduit le sang pauvre en oxygène du ventricule droit vers les poumons (en bleu). C’est la seule artère qui transporte du sang pauvre en oxygène."
+ },
+ {
+  "lang": "fr",
+  "id": "org-coronaryArteries",
+  "text": "Artères coronaires. Petites artères à la surface du cœur qui nourrissent le muscle cardiaque. Leur obstruction provoque un infarctus."
+ },
+ {
+  "lang": "fr",
+  "id": "org-eyeball",
+  "text": "Globe oculaire (sclère). Enveloppe blanche et résistante qui protège l’œil et garde sa forme. Les muscles oculaires bougent l’œil plus de 100 000 fois par jour."
+ },
+ {
+  "lang": "fr",
+  "id": "org-iris",
+  "text": "Iris et pupille. L’iris coloré règle l’ouverture de la pupille pour doser la lumière. Chaque iris est unique, même chez de vrais jumeaux."
+ },
+ {
+  "lang": "fr",
+  "id": "org-opticNerve",
+  "text": "Nerfs optiques. Transmettent les signaux visuels de chaque rétine vers le cerveau. Là où il quitte l’œil, il n’y a pas de cellules visuelles : c’est la tache aveugle."
+ },
+ {
+  "lang": "fr",
+  "id": "org-opticChiasm",
+  "text": "Chiasma optique. Croisement en X où des fibres changent de côté : chaque hémisphère voit le champ visuel opposé. Il se trouve juste au-dessus de l’hypophyse, à la base du cerveau."
+ },
+ {
+  "lang": "fr",
+  "id": "org-esophagus",
+  "text": "Œsophage. Tube musculaire qui conduit les aliments de la gorge à l’estomac. Des contractions en vagues font descendre les aliments, même la tête en bas."
+ },
+ {
+  "lang": "fr",
+  "id": "org-stomach",
+  "text": "Estomac. Poche musculaire en J qui brasse les aliments avec acide et enzymes. Sa muqueuse se renouvelle tous les quelques jours pour résister à son acide."
+ },
+ {
+  "lang": "fr",
+  "id": "org-liver",
+  "text": "Foie. En haut à droite de l’abdomen ; produit la bile, stocke l’énergie et détoxifie le sang. Le foie peut repousser jusqu’à sa taille normale après une ablation partielle."
+ },
+ {
+  "lang": "fr",
+  "id": "org-gallbladder",
+  "text": "Vésicule biliaire. Stocke et concentre la bile, libérée pour digérer les graisses. Les calculs se forment quand la bile est trop concentrée."
+ },
+ {
+  "lang": "fr",
+  "id": "org-pancreas",
+  "text": "Pancréas. Derrière l’estomac ; produit des enzymes digestives, l’insuline et le glucagon. Les îlots libèrent l’insuline qui régule la glycémie."
+ },
+ {
+  "lang": "fr",
+  "id": "org-smallIntestine",
+  "text": "Intestin grêle. Environ 6 m de tube enroulé où la plupart des nutriments sont absorbés. Ses villosités lui donnent une surface d’environ 30 m²."
+ },
+ {
+  "lang": "fr",
+  "id": "org-largeIntestine",
+  "text": "Gros intestin (côlon). Côlons ascendant, transverse, descendant et sigmoïde absorbent l’eau et forment les selles. Des milliers de milliards de bactéries utiles y vivent et produisent des vitamines."
+ },
+ {
+  "lang": "fr",
+  "id": "org-rectum",
+  "text": "Rectum. Dernière partie du gros intestin qui stocke les selles avant l’évacuation. Des capteurs d’étirement signalent qu’il est temps d’aller aux toilettes."
+ },
+ {
+  "lang": "fr",
+  "id": "org-cerebrum",
+  "text": "Cerveau (télencéphale). Deux hémisphères pour la pensée, la mémoire, le langage, les sens et les mouvements volontaires. Ses plis logent une grande surface dans le crâne ; l’hémisphère gauche commande le côté droit."
+ },
+ {
+  "lang": "fr",
+  "id": "org-cerebellum",
+  "text": "Cervelet. Coordonne l’équilibre, la posture et la précision des mouvements. Il contient plus de la moitié des neurones du cerveau."
+ },
+ {
+  "lang": "fr",
+  "id": "org-brainstem",
+  "text": "Tronc cérébral. Relie cerveau et moelle ; contrôle la respiration, le rythme cardiaque et les fonctions vitales. Il fonctionne automatiquement, même pendant le sommeil."
+ },
+ {
+  "lang": "fr",
+  "id": "org-spinalCord",
+  "text": "Moelle épinière. Principale voie nerveuse entre cerveau et corps, protégée dans la colonne. Les réflexes sont traités par la moelle avant même que le cerveau ne réagisse."
+ },
+ {
+  "lang": "fr",
+  "id": "org-nerves",
+  "text": "Nerfs périphériques. Les nerfs du plexus brachial desservent les bras ; le nerf sciatique les jambes. Les signaux nerveux peuvent dépasser 100 mètres par seconde."
+ },
+ {
+  "lang": "fr",
+  "id": "org-trachea",
+  "text": "Trachée. Tube renforcé d’anneaux cartilagineux qui conduit l’air aux poumons. 16 à 20 anneaux cartilagineux en C la maintiennent ouverte."
+ },
+ {
+  "lang": "fr",
+  "id": "org-bronchi",
+  "text": "Bronches. La trachée se divise en bronches gauche et droite qui se ramifient comme un arbre. Les voies aériennes se divisent environ 23 fois avant les alvéoles."
+ },
+ {
+  "lang": "fr",
+  "id": "org-lungs",
+  "text": "Poumons. Organes spongieux où l’oxygène entre dans le sang et le CO2 en sort (affichés translucides). Étalées, les alvéoles couvriraient environ une demi-court de tennis."
+ },
+ {
+  "lang": "fr",
+  "id": "org-diaphragm",
+  "text": "Diaphragme. Muscle en dôme sous les poumons ; il s’aplatit pour faire entrer l’air. Le hoquet est un spasme involontaire du diaphragme."
+ },
+ {
+  "lang": "fr",
+  "id": "org-kidneys",
+  "text": "Reins. Deux organes en forme de haricot à l’arrière de l’abdomen qui filtrent le sang et produisent l’urine. Chaque rein a à peu près la taille d’un poing."
+ },
+ {
+  "lang": "fr",
+  "id": "org-ureters",
+  "text": "Uretères. Fins conduits qui amènent l’urine des reins à la vessie. Des vagues musculaires poussent l’urine toutes les quelques secondes."
+ },
+ {
+  "lang": "fr",
+  "id": "org-bladder",
+  "text": "Vessie. Sac musculaire extensible qui stocke l’urine jusqu’à son évacuation. Une vessie adulte contient environ 400 à 600 mL."
+ },
+ {
+  "lang": "fr",
+  "id": "org-testes",
+  "text": "Testicules. Glandes paires situées dans le scrotum qui produisent spermatozoïdes et testostérone. Ils pendent dans le scrotum pour rester quelques degrés plus frais."
+ },
+ {
+  "lang": "fr",
+  "id": "org-epididymis",
+  "text": "Épididyme et canal déférent. Les spermatozoïdes mûrissent dans l’épididyme puis remontent par le canal déférent jusqu’à la prostate. Déroulé, l’épididyme mesurerait environ 6 mètres."
+ },
+ {
+  "lang": "fr",
+  "id": "org-prostate",
+  "text": "Prostate. Glande de la taille d’une noix sous la vessie, qui ajoute du liquide au sperme et entoure l’urètre. La prostate grossit souvent avec l’âge, ce qui peut ralentir la miction."
+ },
+ {
+  "lang": "fr",
+  "id": "org-seminalVesicles",
+  "text": "Vésicules séminales. Deux glandes derrière la vessie qui produisent l’essentiel du liquide séminal. Leur liquide est riche en fructose, source d’énergie des spermatozoïdes."
+ },
+ {
+  "lang": "fr",
+  "id": "org-uterus",
+  "text": "Utérus. Organe musculaire en forme de poire au-dessus de la vessie, où l’embryon s’implante et le bébé grandit. Sa muqueuse s’épaissit chaque mois et s’élimine lors des règles."
+ },
+ {
+  "lang": "fr",
+  "id": "org-ovaries",
+  "text": "Ovaires. Glandes en forme d’amande qui libèrent les ovules et produisent œstrogènes et progestérone. En général, un seul ovule est libéré par mois, en alternant les côtés."
+ },
+ {
+  "lang": "fr",
+  "id": "org-fallopianTubes",
+  "text": "Trompes de Fallope. Conduits aux extrémités en franges qui captent l’ovule et le guident vers l’utérus ; la fécondation y a lieu. De minuscules cils poussent l’ovule vers l’utérus."
+ },
+ {
+  "lang": "fr",
+  "id": "org-cervixVagina",
+  "text": "Col de l’utérus et vagin. Le col est l’extrémité étroite et basse de l’utérus ; il s’ouvre sur le canal vaginal musculaire. Le col s’ouvre jusqu’à environ 10 cm pendant l’accouchement."
+ },
+ {
+  "lang": "fr",
+  "id": "org-skin",
+  "text": "Surface du corps. Contour de la peau façon verre pour situer chaque organe dans le corps. La couche externe de la peau se renouvelle environ chaque mois."
+ }
+]
