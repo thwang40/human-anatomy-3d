@@ -9,6 +9,8 @@ import { VOCAB, slug, UI4 } from "./vocab.js";
 import { vocabForTopic, vocabRegex } from "./vocabmatch.js";
 import { begFor, begByKey } from "./vocab_beg.js";
 import { visualFor, svgFor, VV_CUE, VV_UI } from "./vocab_visual.js";
+import { collocFor } from "./vocab_colloc.js";
+import { plainJa, rubyJa } from "./vocab_beg.js";
 import { DigestSim } from "./digestsim.js";
 import { SIMT, STAGES, simStage, SIM_BTN } from "./digest_i18n.js";
 import { BM, BMT, bmSet, bmDel, bmClear, bmNewest, bmTime, bmOnChange, bmReplace } from "./bookmarks.js";
@@ -356,7 +358,7 @@ function hl(text) {
 function markVocabPlaying(id) { document.querySelectorAll("#info-vocab .vplay").forEach((b) => b.classList.toggle("playing", b.dataset.play === id)); }
 function playVocab(id, text) {
   audio.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); player.tts = false; updatePlayer();
-  const dir = id.startsWith("vid-") ? "vocab-id/" : id.startsWith("vja-") ? "vocab-ja/" : "vocab/";
+  const dir = /^v(id|ja)-\d+-c\d+$/.test(id) ? (id.startsWith("vid-") ? "colloc-id/" : "colloc-ja/") : id.startsWith("vid-") ? "vocab-id/" : id.startsWith("vja-") ? "vocab-ja/" : "vocab/";
   const src = import.meta.env.BASE_URL + "audio/" + dir + id + ".mp3" + (dir === "vocab/" ? "" : "?v=12");
   if (vocabAudio.dataset.id === id && !vocabAudio.paused) { vocabAudio.pause(); markVocabPlaying(null); return; }
   vocabAudio.dataset.id = id; vocabAudio.src = src; vocabAudio.playbackRate = Math.min(player.speed, 1);
@@ -385,7 +387,18 @@ function begCard(v) {
       return '<div class="vex"><button class="vplay sm" data-play="' + sl + "-ex" + (i + 1) + '" data-text="' + esc(e[0]) + '" title="' + esc(t("playSentence")) + '" aria-label="' + esc(t("playSentence")) + '">🔊</button>' +
         '<div class="vex-body"><button class="vmask" data-act="reveal"' + (rv ? " hidden" : "") + ">" + esc(t("tapReveal")) + "</button>" +
         '<div class="vtext step"' + (rv ? "" : " hidden") + ' data-act="step" data-step="1"><button class="vcopy" data-copy="' + esc(e[0]) + '" title="' + esc(vt("copy")) + '" aria-label="' + esc(vt("copy")) + '">📋</button><div class="ven" lang="' + v.deck + '">' + boldId(e[3]) + '</div><div class="vtr vtr-en" lang="en" hidden>' + esc(e[2]) + '</div><span class="ven-hint" title="' + esc(vt("showEn")) + '">EN ▸</span></div></div></div>';
-    }).join("") + "</div>";
+    }).join("") + collocBlock(v, boldId) + "</div>";
+}
+// v13: cross-domain collocations (English gloss only), collapsed by default
+function collocBlock(v, boldId) {
+  const list = collocFor(v.key); if (!list.length) return "";
+  const rows = list.map((x, i) => {
+    const plain = v.deck === "ja" ? plainJa(x[0]) : x[0], html = v.deck === "ja" ? rubyJa(x[0]) : boldId(esc(x[0]));
+    return '<div class="vcol-row"><button class="vplay sm" data-play="' + v.key + "-c" + (i + 1) + '" data-text="' + esc(plain) + '" title="' + esc(t("playWord")) + '" aria-label="' + esc(t("playWord")) + '">🔊</button>' +
+      '<div class="vcol-main"><span class="vcol-ph" lang="' + v.deck + '">' + html + '</span><span class="vcol-tag t-' + esc(x[1]) + '">' + esc(x[1]) + '</span><div class="vcol-en" lang="en">' + esc(x[2]) + "</div></div>" +
+      '<button class="vcopy" data-copy="' + esc(plain) + '" title="' + esc(vt("copy")) + '" aria-label="' + esc(vt("copy")) + '">📋</button></div>';
+  }).join("");
+  return '<div class="vcol"><button class="vcol-btn" data-act="colloc" aria-expanded="false"><span class="vcol-sign">＋</span> ' + esc(vt("colloc")) + " (" + list.length + ')</button><div class="vcol-list" hidden>' + rows + "</div></div>";
 }
 function renderVocab() {
   const box = $("#info-vocab");
@@ -570,6 +583,7 @@ $("#info-vocab").addEventListener("click", (e) => {
   const a = e.target.closest("[data-act]"); if (!a) return;
   const card = a.closest(".vcard");
   if (a.dataset.act === "all") { vocabRevealAll = !vocabRevealAll; const keep = vocabAudio.dataset.id; renderVocab(); bmPaint(); if (!vocabAudio.paused) markVocabPlaying(keep); }
+  else if (a.dataset.act === "colloc") { const l = a.nextElementSibling; l.hidden = !l.hidden; a.setAttribute("aria-expanded", String(!l.hidden)); a.querySelector(".vcol-sign").textContent = l.hidden ? "＋" : "－"; a.classList.toggle("on", !l.hidden); }
   else if (a.dataset.act === "mean") { const m = card.querySelector(".vmean"); m.hidden = !m.hidden; a.textContent = t(m.hidden ? "showMeaning" : "hideMeaning"); }
   else if (a.dataset.act === "reveal") { a.hidden = true; const x = a.nextElementSibling; x.hidden = false; if (x.dataset.step) begStep(x, 1); }
   else if (a.dataset.act === "step") { if (String(window.getSelection ? getSelection() : "").trim()) return; const st = +a.dataset.step; if (st === 1) begStep(a, 2); else { a.hidden = true; a.previousElementSibling.hidden = false; begStep(a, 1); } }

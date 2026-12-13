@@ -174,6 +174,7 @@ export const VV_CUE = {
   body: L5("The whole body and skin", "全身與皮膚", "Seluruh tubuh dan kulit", "全身と肌", "Le corps entier et la peau"),
 };
 export const VV_UI = {
+  colloc: L5("Collocations & uses", "常用搭配", "Kolokasi & pemakaian", "よく使う組み合わせ", "Collocations et usages"),
   showEn: L5("Tap again to show English", "再點一次顯示英文", "Ketuk lagi untuk lihat bahasa Inggris", "もう一度タップで英語を表示", "Touchez encore pour voir l’anglais"),
   visual: L5("Show 3D + animation", "看 3D 與示意動畫", "Lihat 3D + animasi", "3Dとアニメで見る", "Voir en 3D + animation"),
   close: L5("Close", "關閉", "Tutup", "閉じる", "Fermer"),

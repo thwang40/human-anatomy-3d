@@ -401,3 +401,19 @@ body.drawer-open #sidebar{transform:none}
 .vtext.step .vtr-en[hidden]{display:none}
 .ven-hint{display:inline-block;margin-top:3px;font-size:10px;letter-spacing:.06em;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 6px;opacity:.8;-webkit-user-select:none;user-select:none}
 .ven-hint[hidden]{display:none}
+
+/* v13: cross-domain collocations */
+.vcol{margin-top:9px;border-top:1px dashed rgba(127,170,220,.18);padding-top:7px}
+.vcol-btn{display:inline-flex;align-items:center;gap:4px;background:rgba(95,184,255,.08);border:1px solid rgba(95,184,255,.28);color:#cfe6ff;border-radius:999px;padding:3px 11px;font-size:12px;cursor:pointer}
+.vcol-btn:hover,.vcol-btn.on{background:rgba(95,184,255,.16);border-color:rgba(127,200,255,.55)}
+.vcol-sign{font-weight:700;width:12px;text-align:center}
+.vcol-list[hidden]{display:none}
+.vcol-list{margin-top:7px;display:flex;flex-direction:column;gap:5px}
+.vcol-row{display:flex;align-items:flex-start;gap:8px;background:rgba(95,184,255,.05);border-radius:9px;padding:5px 7px}
+.vcol-main{flex:1;min-width:0;-webkit-user-select:text;user-select:text}
+.vcol-ph{font-size:13.5px;font-weight:600;color:#eef5ff;line-height:1.6;margin-right:6px}.vcol-ph b{color:#ffd166}
+.vcol-ph rt{font-size:.55em;color:#9fc3e6;font-weight:400;-webkit-user-select:none;user-select:none}
+.vcol-tag{display:inline-block;vertical-align:1px;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;padding:0 6px;border-radius:999px;border:1px solid var(--line);color:#9fb4cc;line-height:1.6}
+.vcol-tag.t-work{color:#8fd3ff;border-color:rgba(143,211,255,.4)}.vcol-tag.t-feeling{color:#ff9fc4;border-color:rgba(255,159,196,.4)}.vcol-tag.t-food{color:#ffc27a;border-color:rgba(255,194,122,.4)}.vcol-tag.t-travel{color:#7ee3b8;border-color:rgba(126,227,184,.4)}.vcol-tag.t-idiom{color:#c9a8ff;border-color:rgba(201,168,255,.4)}.vcol-tag.t-shop{color:#ffe17a;border-color:rgba(255,225,122,.4)}.vcol-tag.t-health{color:#ff9a9a;border-color:rgba(255,154,154,.4)}
+.vcol-en{font-size:12px;color:var(--mut);font-style:italic;line-height:1.35;margin-top:1px}
+.vcol-row .vcopy{position:static;flex:none;margin-top:1px}
