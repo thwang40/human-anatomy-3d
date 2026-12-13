@@ -8,6 +8,7 @@ import { systemInfo, systemText, organText } from "./narration.js";
 import { VOCAB, slug, UI4 } from "./vocab.js";
 import { vocabForTopic, vocabRegex } from "./vocabmatch.js";
 import { begFor, begByKey } from "./vocab_beg.js";
+import { visualFor, svgFor, VV_CUE, VV_UI } from "./vocab_visual.js";
 import { DigestSim } from "./digestsim.js";
 import { SIMT, STAGES, simStage, SIM_BTN } from "./digest_i18n.js";
 import { BM, BMT, bmSet, bmDel, bmClear, bmNewest, bmTime, bmOnChange, bmReplace } from "./bookmarks.js";
@@ -183,6 +184,7 @@ function setHighlight(organ, on) {
   }
 }
 function select(organ) {
+  vvStop();
   if (state.selected) setHighlight(state.selected, false);
   state.selected = organ;
   if (organ) { setHighlight(organ, true); state.panel = { type: "org", key: organ }; }
@@ -190,12 +192,13 @@ function select(organ) {
   renderInfo();
 }
 function openSystem(s) {
+  vvStop();
   if (state.selected) setHighlight(state.selected, false);
   state.selected = null;
   state.panel = { type: "sys", key: s };
   renderInfo();
 }
-function closePanel() { narrStop(); if (state.selected) setHighlight(state.selected, false); state.selected = null; state.panel = null; renderInfo(); }
+function closePanel() { vvStop(); narrStop(); if (state.selected) setHighlight(state.selected, false); state.selected = null; state.panel = null; renderInfo(); }
 
 // ---------- Raycasting ----------
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -251,6 +254,7 @@ function setSex(v) {
 function setLang(code) {
   if (!LANGS.some((l) => l.code === code)) return;
   lang = code; localStorage.setItem(LS_KEY, code); deckSession = null;
+  if (vvKey) setTimeout(() => { if (vvKey) vvRender(vocabEntry(vvKey), vvP); }, 0);
   $("#lang").value = code;
   renderTexts();
 }
@@ -373,13 +377,13 @@ function begCard(v) {
   const boldId = (h) => (v.deck === "id" ? h.replace(new RegExp("(^|[^\\p{L}])(" + v.word + ")(?![\\p{L}])", "giu"), "$1<b>$2</b>") : h);
   return '<div class="vcard beg ' + v.deck + '" id="vc-' + sl + '"><div class="vrow"><button class="vplay" data-play="' + sl + '-word" data-text="' + esc(v.word) + '" title="' + esc(t("playWord")) + '" aria-label="' + esc(t("playWord")) + '">🔊</button>' +
     '<span class="vmain"><b class="vword" lang="' + v.deck + '">' + v.html + '</b><span class="vipa">' + esc(v.sub) + '</span></span>' +
-    '<span class="vacts"><button class="vmean-btn" data-act="mean">' + esc(t(rv ? "hideMeaning" : "showMeaning")) + '</button><button class="bmbtn vbm" data-bm="voc:' + sl + '">🏷</button></span></div>' +
+    '<span class="vacts"><button class="vvis" data-vis="1" title="' + esc(vt("visual")) + '" aria-label="' + esc(vt("visual")) + '">🎬</button><button class="vmean-btn" data-act="mean">' + esc(t(rv ? "hideMeaning" : "showMeaning")) + '</button><button class="bmbtn vbm" data-bm="voc:' + sl + '">🏷</button></span></div>' +
     '<div class="vmean"' + (rv ? "" : " hidden") + ">" + esc(mean) + "</div>" +
     v.ex.map((e, i) => {
       const tr = zhUI ? esc(e[1]) : esc(e[2]) + '<span class="vtr-zh"> · ' + esc(e[1]) + "</span>";
       return '<div class="vex"><button class="vplay sm" data-play="' + sl + "-ex" + (i + 1) + '" data-text="' + esc(e[0]) + '" title="' + esc(t("playSentence")) + '" aria-label="' + esc(t("playSentence")) + '">🔊</button>' +
         '<div class="vex-body"><button class="vmask" data-act="reveal"' + (rv ? " hidden" : "") + ">" + esc(t("tapReveal")) + "</button>" +
-        '<div class="vtext"' + (rv ? "" : " hidden") + ' data-act="hide"><div class="ven" lang="' + v.deck + '">' + boldId(e[3]) + '</div><div class="vtr">' + tr + "</div></div></div></div>";
+        '<div class="vtext"' + (rv ? "" : " hidden") + ' data-act="hide"><button class="vcopy" data-copy="' + esc(e[0]) + '" title="' + esc(vt("copy")) + '" aria-label="' + esc(vt("copy")) + '">📋</button><div class="ven" lang="' + v.deck + '">' + boldId(e[3]) + '</div><div class="vtr">' + tr + "</div></div></div></div>";
     }).join("") + "</div>";
 }
 function renderVocab() {
@@ -390,20 +394,20 @@ function renderVocab() {
   const dk = curDeck();
   const pills = '<div class="vdeck" role="tablist">' + [["en", "EN", "B2"], ["id", "ID", t("begLevel")], ["ja", "JA", "N5"]].map(([d, a, lv]) => '<button class="vdk' + (d === dk ? " on" : "") + '" role="tab" aria-selected="' + (d === dk) + '" data-deck="' + d + '" title="' + esc(t("deck" + a)) + '"><b>' + a + "</b><span>" + esc(lv) + "</span></button>").join("") + "</div>";
   box.innerHTML = '<div class="vocab-head"><h4>' + esc(t("vocabTitle")) + '</h4><button class="btn sm ghost" id="vocab-all" data-act="all">' + esc(t(vocabRevealAll ? "hideAll" : "showAll")) + '</button></div>' + pills +
-    '<p class="vhint">🎧 ' + esc(t("hint")) + "</p>" +
+    '<p class="vhint">' + esc(vt("vhint")) + "</p>" +
     vocabList.map(({ v }) => {
       if (v.deck) return begCard(v);
       const sl = slug(v.word), rv = vocabRevealAll;
       return '<div class="vcard" id="vc-' + sl + '"><div class="vrow"><button class="vplay" data-play="' + sl + '-word" data-text="' + esc(v.word) + '" title="' + esc(t("playWord")) + '" aria-label="' + esc(t("playWord")) + '">🔊</button>' +
         '<span class="vmain"><b class="vword">' + esc(v.word) + '</b><span class="vipa">' + esc(v.ipa) + " · " + esc(v.pos) + '</span></span>' +
-        '<span class="vacts"><button class="vmean-btn" data-act="mean">' + esc(t(rv ? "hideMeaning" : "showMeaning")) + '</button><button class="bmbtn vbm" data-bm="voc:' + sl + '">🏷</button></span></div>' +
+        '<span class="vacts"><button class="vvis" data-vis="1" title="' + esc(vt("visual")) + '" aria-label="' + esc(vt("visual")) + '">🎬</button><button class="vmean-btn" data-act="mean">' + esc(t(rv ? "hideMeaning" : "showMeaning")) + '</button><button class="bmbtn vbm" data-bm="voc:' + sl + '">🏷</button></span></div>' +
         '<div class="vmean"' + (rv ? "" : " hidden") + ">" + esc(v.meaning[lang]) + "</div>" +
         v.ex.map((e, i) => {
           const en = esc(e[0]).replace(new RegExp("\\b(" + v.match + ")\\b", "gi"), "<b>$1</b>");
           const tr = lang === "en" ? "(" + esc(e[1]) + ")" : esc(e[trIdx]);
           return '<div class="vex"><button class="vplay sm" data-play="' + sl + "-ex" + (i + 1) + '" data-text="' + esc(e[0]) + '" title="' + esc(t("playSentence")) + '" aria-label="' + esc(t("playSentence")) + '">🔊</button>' +
             '<div class="vex-body"><button class="vmask" data-act="reveal"' + (rv ? " hidden" : "") + ">" + esc(t("tapReveal")) + "</button>" +
-            '<div class="vtext"' + (rv ? "" : " hidden") + ' data-act="hide"><div class="ven">' + en + '</div><div class="vtr">' + tr + "</div></div></div></div>";
+            '<div class="vtext"' + (rv ? "" : " hidden") + ' data-act="hide"><button class="vcopy" data-copy="' + esc(e[0]) + '" title="' + esc(vt("copy")) + '" aria-label="' + esc(vt("copy")) + '">📋</button><div class="ven">' + en + '</div><div class="vtr">' + tr + "</div></div></div></div>";
         }).join("") + "</div>";
     }).join("");
 }
@@ -493,15 +497,81 @@ function renderInfo() {
   bmPaint();
   updatePlayer();
 }
+// ---------- v11: vocab visual (3D focus + animated SVG card) and sentence copy ----------
+const vt = (k) => VV_UI[k][lang] || VV_UI[k].en;
+const vvAnim = new NarrAnim();
+let vvKey = null, vvP = null;
+function vocabEntry(key) {
+  const b = begByKey(key); if (b) return b;
+  const v = VOCAB.find((x) => slug(x.word) === key); if (!v) return null;
+  return { key, en: v.word, word: v.word, html: esc(v.word), sub: v.ipa + " · " + v.pos, enEntry: v, deck: "en", sys: [((v.topics || []).find((x) => x.startsWith("sys:")) || "sys:body").slice(4)] };
+}
+function vvShow(key, fromPlay) {
+  const v = vocabEntry(key); if (!v || !A) return;
+  const P = visualFor(v.en, v.sys[0]);
+  if (!audio.paused) audio.pause();
+  narrStop(); if (sim.active) stopSim();
+  let organ = P.organ;
+  if (organ && ORGANS[organ] && ORGANS[organ].sex && ORGANS[organ].sex !== sex) organ = ORGANS[organ].sex === "female" ? "testes" : "uterus";
+  if (organ && (!ORGANS[organ] || !A.organs[organ])) organ = null;
+  const sk = String(organ ? ORGANS[organ].system : P.sys).replace(/^reproductive_.*/, "reproductive");
+  if (vvAnim.active) { vvAnim.stop(); applyVisibility(); }
+  if (A.systems[sk]) A.systems[sk].visible = true;
+  for (const o of Object.keys(ORGANS)) if (ORGANS[o].system === sk && A.organs[o]) A.organs[o].visible = true;
+  if (sk === "heart" && A.systems.circulatory) { A.systems.circulatory.visible = true; for (const o of ["aorta", "venaCava"]) if (A.organs[o]) A.organs[o].visible = true; }
+  if (organ && A.organs[organ]) A.organs[organ].visible = true;
+  const organSys = Object.fromEntries(Object.keys(ORGANS).map((o) => [o, ORGANS[o].system]));
+  vvAnim.start(A, sk, organ, organSys, (SYSTEMS[sk] && SYSTEMS[sk].color) || "#7fd1ff");
+  if (P.view) setView(P.view, 1000); else if (organ) frameObjects([A.organs[organ]]); else setView("full", 1000);
+  vvKey = key; vvP = P; vvRender(v, P);
+  document.querySelectorAll("#info-vocab .vcard.vv-on").forEach((c) => c.classList.remove("vv-on"));
+  const card = document.getElementById("vc-" + key); if (card) card.classList.add("vv-on");
+  if (!fromPlay) playVocab(key + "-word", v.word);
+}
+function vvRender(v, P) {
+  if (!v || !P) return;
+  let c = document.getElementById("vv-card");
+  if (!c) {
+    c = document.createElement("div"); c.id = "vv-card"; c.setAttribute("role", "dialog"); document.body.appendChild(c);
+    c.addEventListener("click", (e) => { const b = e.target.closest("[data-vv]"); if (!b) return; if (b.dataset.vv === "close") vvStop(); else if (vvKey) { const x = vocabEntry(vvKey); playVocab(vvKey + "-word", x.word); } });
+  }
+  const mean = v.enEntry ? v.enEntry.meaning[lang] || v.enEntry.meaning.en : lang === "zh-TW" ? v.zh : v.en + " · " + v.zh;
+  c.innerHTML = '<div class="vv-art">' + svgFor(P.tpl, P.variant) + '</div><div class="vv-txt"><div class="vv-ttl">🎬 ' + esc(vt("title")) + '</div><div class="vv-word" lang="' + (v.deck || "en") + '">' + v.html + '</div><div class="vv-mean">' + esc(mean) + '</div><div class="vv-cue">' + esc((VV_CUE[P.tpl] && (VV_CUE[P.tpl][lang] || VV_CUE[P.tpl].en)) || "") + "</div></div>" +
+    '<div class="vv-btns"><button class="vv-x" data-vv="close" title="' + esc(vt("close")) + '" aria-label="' + esc(vt("close")) + '">×</button><button class="vv-play" data-vv="play" title="' + esc(vt("replay")) + '" aria-label="' + esc(vt("replay")) + '">🔊</button></div>';
+  c.dataset.key = v.key || ""; c.dataset.tpl = P.tpl; c.hidden = false;
+}
+function vvStop() {
+  const c = document.getElementById("vv-card"); if (c) c.hidden = true;
+  document.querySelectorAll(".vcard.vv-on").forEach((x) => x.classList.remove("vv-on"));
+  vvKey = null; vvP = null;
+  if (vvAnim.active) { vvAnim.stop(); applyVisibility(); if (state.selected) setHighlight(state.selected, true); }
+}
+function copyText(txt, btn) {
+  const done = () => { btn.textContent = "✓"; btn.classList.add("ok"); btn.title = vt("copied"); clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = "📋"; btn.classList.remove("ok"); btn.title = vt("copy"); }, 1500); };
+  const fb = () => { const ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (err) {} ta.remove(); done(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fb); else fb();
+}
+// copying a selection that contains furigana keeps only the base text
+document.addEventListener("copy", (e) => {
+  const sel = window.getSelection(); if (!sel || !sel.rangeCount) return;
+  const r = sel.getRangeAt(0), n = r.commonAncestorContainer, el = n.nodeType === 1 ? n : n.parentElement;
+  if (!el || !el.closest("#info-vocab, #vv-card")) return;
+  const frag = r.cloneContents(); if (!frag.querySelector("rt, .vcopy")) return;
+  frag.querySelectorAll("rt, rp, .vcopy").forEach((x) => x.remove());
+  e.clipboardData.setData("text/plain", frag.textContent.trim()); e.preventDefault();
+});
 $("#info-vocab").addEventListener("click", (e) => {
-  const pb = e.target.closest("[data-play]"); if (pb) { playVocab(pb.dataset.play, pb.dataset.text); return; }
+  const cp = e.target.closest("[data-copy]"); if (cp) { copyText(cp.dataset.copy, cp); return; }
+  const vb = e.target.closest("[data-vis]"); if (vb) { vvShow(vb.closest(".vcard").id.slice(3)); return; }
+  const pb = e.target.closest("[data-play]"); if (pb) { playVocab(pb.dataset.play, pb.dataset.text); const pc = pb.closest(".vcard"); if (pc && /-word$/.test(pb.dataset.play)) vvShow(pc.id.slice(3), true); return; }
+  const hd = e.target.closest(".vmain"); if (hd) { vvShow(hd.closest(".vcard").id.slice(3)); return; }
   const dkb = e.target.closest("[data-deck]"); if (dkb) { if (dkb.dataset.deck !== curDeck()) { vocabAudio.pause(); setDeck(dkb.dataset.deck); renderInfo(); } return; }
   const a = e.target.closest("[data-act]"); if (!a) return;
   const card = a.closest(".vcard");
   if (a.dataset.act === "all") { vocabRevealAll = !vocabRevealAll; const keep = vocabAudio.dataset.id; renderVocab(); bmPaint(); if (!vocabAudio.paused) markVocabPlaying(keep); }
   else if (a.dataset.act === "mean") { const m = card.querySelector(".vmean"); m.hidden = !m.hidden; a.textContent = t(m.hidden ? "showMeaning" : "hideMeaning"); }
   else if (a.dataset.act === "reveal") { a.hidden = true; a.nextElementSibling.hidden = false; }
-  else if (a.dataset.act === "hide") { a.hidden = true; a.previousElementSibling.hidden = false; }
+  else if (a.dataset.act === "hide") { if (String(window.getSelection ? getSelection() : "").trim()) return; a.hidden = true; a.previousElementSibling.hidden = false; }
 });
 $("#info").addEventListener("click", (e) => { const w = e.target.closest(".vw"); if (!w) return; const c = document.getElementById("vc-" + w.dataset.v); if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } });
 $("#info-sys").addEventListener("click", (e) => { const b = e.target.closest("[data-sysopen]"); if (b) openSystem(b.dataset.sysopen); });
@@ -551,6 +621,7 @@ function updateSimHud() {
   if (s !== simLastStage) { simLastStage = s; renderSimStage(); }
 }
 function startSim(mode = "food") {
+  vvStop();
   if (!audio.paused) audio.pause(); narrStop();
   if (typeof mode !== "string") mode = "food";
   const wasIso = sim.active && simIsIso();
@@ -753,6 +824,7 @@ $("#info").addEventListener("click", (e) => {
 $("#ap-follow").checked = followText;
 $("#ap-follow").onchange = (e) => { followText = e.target.checked; localStorage.setItem("ha3d.followText", String(followText)); narrIdx = -2; narrTick(); };
 function narrStart() {
+  vvStop();
   const pn = state.panel; if (!pn || !A) return;
   if (sim.active) stopSim();
   const sk = pn.type === "sys" ? pn.key : ORGANS[pn.key].system, organ = pn.type === "org" ? pn.key : null;
@@ -853,6 +925,7 @@ function frame() {
     for (const m of mats) if (!m.isShaderMaterial) m.emissiveIntensity = 0.22 + 0.18 * Math.sin(et * 4);
   }
   if (narr.active) narr.update(dts);
+  if (vvAnim.active) vvAnim.update(dts);
   narrTick();
   controls.update();
   renderer.render(scene, camera);
@@ -866,4 +939,4 @@ $("#loading").remove();
 frame();
 
 // Hooks for automated checks
-window.__anatomy = { deck: () => curDeck(), setDeck: (d) => { setDeck(d); renderInfo(); }, syncState, rewind: () => rewindSec, narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
+window.__anatomy = { vv: () => ({ key: vvKey, tpl: vvP && vvP.tpl, ...vvAnim.info(), cam: camera.position.toArray(), target: controls.target.toArray(), tween: !!tween }), vvShow, vvStop, deck: () => curDeck(), setDeck: (d) => { setDeck(d); renderInfo(); }, syncState, rewind: () => rewindSec, narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
