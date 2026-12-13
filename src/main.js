@@ -8,7 +8,7 @@ import { systemInfo, systemText, organText } from "./narration.js";
 import { VOCAB, slug, UI4 } from "./vocab.js";
 import { vocabForTopic, vocabRegex } from "./vocabmatch.js";
 import { DigestSim } from "./digestsim.js";
-import { SIMT, STAGES } from "./digest_i18n.js";
+import { SIMT, STAGES, simStage, SIM_BTN } from "./digest_i18n.js";
 import "./style.css";
 
 const LS_KEY = "ha3d.lang", SEX_KEY = "ha3d.sex";
@@ -211,7 +211,7 @@ function setSex(v) {
   const sel = state.selected; state.selected = null;
   buildBody(); applyVisibility(); buildSexToggle(); buildSidebar(); syncSidebar();
   if (sel) select(sel); else renderInfo();
-  if (sim.active) simView(); else setView(currentView, 700);
+  if (sim.active) { simView(); simLastStage = -1; renderSim(); } else setView(currentView, 700);
 }
 function setLang(code) {
   if (!LANGS.some((l) => l.code === code)) return;
@@ -414,8 +414,10 @@ function renderInfo() {
     loadAudio("org-" + pn.key, organText(pn.key, lang));
   }
   $("#info-h-facts").textContent = t("facts");
-  const dig = (pn.type === "sys" && pn.key === "digestive") || (pn.type === "org" && ORGANS[pn.key].system === "digestive");
-  $("#info-sim").hidden = !dig; $("#info-sim-l").textContent = t("simOpen");
+  const simModes = new Set();
+  if (pn.type === "sys") { if (pn.key === "digestive") ["food", "stool"].forEach((x) => simModes.add(x)); if (pn.key === "urinary") simModes.add("urine"); if (pn.key === "reproductive") ["urine", "stool"].forEach((x) => simModes.add(x)); }
+  else { const so = ORGANS[pn.key].system; if (so === "digestive") simModes.add("food"); if (["rectum", "largeIntestine"].includes(pn.key)) simModes.add("stool"); if (so === "urinary") simModes.add("urine"); if (["prostate", "uterus", "cervixVagina"].includes(pn.key)) ["urine", "stool"].forEach((x) => simModes.add(x)); }
+  $("#info-simbox").innerHTML = [...simModes].map((x) => '<button class="btn sim-cta ' + x + '" data-sim="' + x + '">' + SIM_BTN[x][0] + " " + esc(t(SIM_BTN[x][1])) + "</button>").join("");
   renderVocab();
   updatePlayer();
 }
@@ -431,22 +433,41 @@ $("#info-vocab").addEventListener("click", (e) => {
 $("#info").addEventListener("click", (e) => { const w = e.target.closest(".vw"); if (!w) return; const c = document.getElementById("vc-" + w.dataset.v); if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } });
 $("#info-sys").addEventListener("click", (e) => { const b = e.target.closest("[data-sysopen]"); if (b) openSystem(b.dataset.sysopen); });
 
-// ---------- v5 digestion simulation ----------
+// ---------- v5/v6 body simulations ----------
+const GI_ORG = ["esophagus", "stomach", "liver", "gallbladder", "pancreas", "smallIntestine", "largeIntestine", "rectum"];
+const PELVIC = ["bladder", "prostate", "seminalVesicles", "uterus", "cervixVagina"];
+const SIM_NEED = { food: GI_ORG, liquid: GI_ORG, urine: ["kidneys", "ureters", ...PELVIC], stool: ["largeIntestine", "rectum", ...PELVIC] };
+const SIM_ISO = { urine: [...SIM_NEED.urine, "pelvis"], stool: [...SIM_NEED.stool, "pelvis"] };
+const SIM_ISO_LABEL = { food: "simIsoGI", liquid: "simIsoGI", urine: "simIsoUrine", stool: "simIsoStool" };
 let simLastStage = -1;
+const simIsIso = () => (sim.isGI ? state.isolated?.k === "digestive" : state.isolated?.k === "sim-" + sim.mode);
+function simView() { const v = sim.framing(); if (v) flyTo(v.pos, v.target); }
+function simEnsure() { for (const k of SIM_NEED[sim.mode]) if (ORGANS[k]) { state.organ[k] = true; state.sys[ORGANS[k].system] = true; } applyVisibility(); }
+function isolateSet(keys, tag) {
+  for (const o of Object.keys(ORGANS)) state.organ[o] = keys.includes(o);
+  for (const s of Object.keys(SYSTEMS)) state.sys[s] = SYSTEM_ORGANS[s].some((o) => keys.includes(o));
+  state.isolated = { type: "set", k: tag }; applyVisibility();
+}
+function simIsolate() { if (sim.isGI) isolate("sys", "digestive"); else isolateSet(SIM_ISO[sim.mode], "sim-" + sim.mode); }
 function renderSimStage() {
-  const s = sim.info().s, st = STAGES[s], m = sim.mode;
-  $("#sim-stage").textContent = (s + 1) + ". " + st.name[lang];
-  $("#sim-time").textContent = "⏱ " + t("simTransit") + ": " + st.time[m][lang];
-  $("#sim-exp").textContent = st.exp[m][lang];
+  const { s } = sim.info(), st = simStage(sim.mode, s, sex, lang);
+  $("#sim-stage").textContent = (s + 1) + ". " + st.name;
+  $("#sim-time").textContent = (sim.isGI ? "⏱ " + t("simTransit") : "📏 " + t("simFacts")) + ": " + st.info;
+  $("#sim-exp").innerHTML = (st.sexed ? '<span class="sexb ' + sex + '">' + (sex === "male" ? "♂ " : "♀ ") + esc(t(sex)) + "</span> " : "") + esc(st.exp);
   document.querySelectorAll(".sim-dot").forEach((d, i) => { d.classList.toggle("active", i === s); d.classList.toggle("done", i < s); });
 }
 function renderSim() {
   if (!sim.active) return;
-  document.querySelectorAll(".sim-dot span").forEach((e, i) => (e.textContent = STAGES[i].name[lang]));
+  const n = sim.stageCount, dots = $("#sim-dots");
+  if (dots.dataset.mode !== sim.mode) {
+    dots.dataset.mode = sim.mode; dots.style.gridTemplateColumns = "repeat(" + n + ",1fr)";
+    dots.innerHTML = [...Array(n)].map((_, i) => '<button class="sim-dot" data-stage="' + i + '"><i></i><span></span></button>').join("");
+  }
+  dots.querySelectorAll(".sim-dot span").forEach((e, i) => (e.textContent = simStage(sim.mode, i, sex, lang).name));
   document.querySelectorAll("#sim .pill").forEach((b) => b.classList.toggle("active", b.dataset.mode === sim.mode));
   const pb = $("#sim-play"); pb.textContent = sim.playing ? "❚❚" : "▶"; pb.title = t(sim.playing ? "simPause" : "simPlay"); pb.setAttribute("aria-label", pb.title);
   $("#sim-speed").textContent = sim.speed + "×";
-  $("#sim-iso").textContent = state.isolated?.k === "digestive" ? t("simShowBody") : t("simIsoGI");
+  $("#sim-iso").textContent = simIsIso() ? t("simShowBody") : t(SIM_ISO_LABEL[sim.mode]);
   $("#sim").dataset.mode = sim.mode;
   renderSimStage();
 }
@@ -455,34 +476,31 @@ function updateSimHud() {
   $("#sim-fill").style.width = (frac * 100).toFixed(2) + "%";
   if (s !== simLastStage) { simLastStage = s; renderSimStage(); }
 }
-function startSim() {
-  state.sys.digestive = true; SYSTEM_ORGANS.digestive.forEach((k) => (state.organ[k] = true)); applyVisibility();
-  sim.start(A); $("#sim").hidden = false; document.body.classList.add("sim-on");
+function startSim(mode = "food") {
+  if (typeof mode !== "string") mode = "food";
+  const wasIso = sim.active && simIsIso();
+  if (!sim.active) sim.start(A, mode); else sim.setMode(mode);
+  $("#sim").hidden = false; document.body.classList.add("sim-on");
   if (window.innerWidth < 860) document.body.classList.remove("drawer-open");
+  simEnsure(); if (wasIso) simIsolate();
   simView(); simLastStage = -1; renderSim();
-}
-function simView() {
-  const box = new THREE.Box3(); ["stomach", "smallIntestine", "largeIntestine", "liver"].forEach((k) => box.expandByObject(A.organs[k]));
-  const c = box.getCenter(new THREE.Vector3()), h = box.getSize(new THREE.Vector3()).y, tgt = c.clone().add(new THREE.Vector3(0, -h * 0.3, 0));
-  flyTo(tgt.clone().add(new THREE.Vector3(0.1, 0.05, Math.max(0.6, h * 2.4))).toArray(), tgt.toArray());
 }
 function stopSim() { sim.stop(); $("#sim").hidden = true; document.body.classList.remove("sim-on"); }
 $("#sim").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.mode) { sim.setMode(b.dataset.mode); simLastStage = -1; renderSim(); }
+  if (b.dataset.mode) startSim(b.dataset.mode);
   else if (b.dataset.stage) { sim.setStage(+b.dataset.stage); simLastStage = -1; updateSimHud(); }
   else if (b.id === "sim-play") { sim.playing = !sim.playing; renderSim(); }
   else if (b.id === "sim-restart") { sim.restart(); sim.playing = true; simLastStage = -1; renderSim(); }
   else if (b.id === "sim-speed") { const sp = [0.5, 1, 2]; sim.speed = sp[(sp.indexOf(sim.speed) + 1) % 3]; renderSim(); }
-  else if (b.id === "sim-iso") { if (state.isolated?.k === "digestive") { showAll(true); } else isolate("sys", "digestive"); simView(); renderSim(); }
+  else if (b.id === "sim-iso") { if (simIsIso()) showAll(true); else simIsolate(); simView(); renderSim(); }
   else if (b.id === "sim-close") stopSim();
 });
 $("#sim-track").addEventListener("click", (e) => {
-  const r = e.currentTarget.getBoundingClientRect(), f = Math.max(0, Math.min(5.999, ((e.clientX - r.left) / r.width) * 6)), s = Math.floor(f);
+  const n = sim.stageCount, r = e.currentTarget.getBoundingClientRect(), f = Math.max(0, Math.min(n - 0.001, ((e.clientX - r.left) / r.width) * n)), s = Math.floor(f);
   sim.T = sim.starts()[s] + (f - s) * sim.dur[s]; sim.resetSparks(); simLastStage = -1; updateSimHud();
 });
-$("#sim-open").onclick = startSim;
-$("#info-sim").onclick = startSim;
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-sim]"); if (b) startSim(b.dataset.sim); });
 
 buildBody();
 // ---------- Resize / loop ----------
@@ -528,4 +546,4 @@ $("#loading").remove();
 frame();
 
 // Hooks for automated checks
-window.__anatomy = { sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
+window.__anatomy = { matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };

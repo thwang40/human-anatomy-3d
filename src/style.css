@@ -159,3 +159,18 @@ body.drawer-open #sidebar{transform:none}
   .sim-dot span{font-size:9.5px}
   .sim-tr{margin-left:0}
 }
+
+/* v6 urination + defecation */
+.sim-launch{display:grid;gap:6px;margin:10px 0 6px}.sim-launch .sim-cta{margin:0}
+.sim-cta.urine{background:linear-gradient(180deg,#d9b62b,#a8861a);border-color:rgba(255,230,120,.45)}
+.sim-cta.stool{background:linear-gradient(180deg,#9a6a3e,#704826);border-color:rgba(220,170,120,.45)}
+.simbox{display:flex;flex-direction:column;gap:6px;margin:4px 0 12px}.simbox:empty{display:none}#info .simbox .sim-cta{margin:0}
+#sim .sim-modes{flex-wrap:wrap}
+#sim[data-mode=urine] .pill.active{background:linear-gradient(180deg,#ffe066,#d9b62b);color:#1d1600}
+#sim[data-mode=stool] .pill.active{background:linear-gradient(180deg,#b9824e,#8a5a30);color:#fff}
+#sim[data-mode=urine] #sim-fill{background:linear-gradient(90deg,#ffd34d,#ffe066,#fff1a8)}
+#sim[data-mode=stool] #sim-fill{background:linear-gradient(90deg,#9a5b2a,#7a4a24,#5e3a1e)}
+#sim[data-mode=urine] #sim-time{color:#ffe066}#sim[data-mode=stool] #sim-time{color:#e0b07a}
+#sim[data-mode=urine] .sim-dot.active i{background:#ffe066}#sim[data-mode=stool] .sim-dot.active i{background:#c48a52}
+.sexb{display:inline-block;font-size:11px;font-weight:650;border-radius:999px;padding:1px 7px;margin-right:4px;background:rgba(95,184,255,.18);color:#9fd4ff}
+.sexb.female{background:rgba(255,130,200,.18);color:#ffb3dd}

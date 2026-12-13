@@ -27,7 +27,7 @@
     <h3 data-i18n="display">Display</h3>
     <label class="switch"><input type="checkbox" id="heartbeat" checked /><span class="slider"></span><span data-i18n="heartbeat">Heartbeat animation</span></label>
     <label class="switch"><input type="checkbox" id="autorotate" /><span class="slider"></span><span data-i18n="autoRotate">Auto-rotate</span></label>
-    <button id="sim-open" class="btn sim-cta">🍽️ <span data-i18n="simOpen">Digestion Simulation</span></button>
+    <div class="sim-launch"><button id="sim-open" class="btn sim-cta" data-sim="food">🍽️ <span data-i18n="simOpen">Digestion Simulation</span></button><button class="btn sim-cta urine" data-sim="urine">🚻 <span data-i18n="simOpenUrine">Urination Simulation</span></button><button class="btn sim-cta stool" data-sim="stool">🚽 <span data-i18n="simOpenStool">Defecation Simulation</span></button></div>
     <label class="range"><span data-i18n="shellOpacity">Body shell opacity</span><input type="range" id="shell" min="0" max="0.8" step="0.01" value="0.3" /></label>
   </div>
   <p class="disclaimer" data-i18n="disclaimer"></p>
@@ -59,7 +59,7 @@
   <p id="info-sysfn" class="muted"></p>
   <h4 id="info-h-facts"></h4>
   <ul id="info-facts"></ul>
-  <button id="info-sim" class="btn sim-cta" hidden>🍽️ <span id="info-sim-l">Digestion Simulation</span></button>
+  <div id="info-simbox" class="simbox"></div>
   <h4 id="info-h-parts" hidden></h4>
   <div id="info-parts" class="chips"></div>
   <div id="info-vocab" class="vocab" hidden></div>
@@ -67,12 +67,12 @@
 </section>
 <div id="sim" hidden>
   <div class="sim-top">
-    <b class="sim-title">🍽️ <span data-i18n="simOpen">Digestion Simulation</span></b>
-    <div class="sim-modes"><button class="pill" data-mode="food">🍙 <span data-i18n="simFood">Solid Food</span></button><button class="pill" data-mode="liquid">💧 <span data-i18n="simLiquid">Liquid</span></button></div>
+    <b class="sim-title">🧬 <span data-i18n="simTitle">Body Simulation</span></b>
+    <div class="sim-modes"><button class="pill" data-mode="food">🍙 <span data-i18n="simFood">Solid Food</span></button><button class="pill" data-mode="liquid">💧 <span data-i18n="simLiquid">Liquid</span></button><button class="pill" data-mode="urine">🚻 <span data-i18n="simUrine">Urination</span></button><button class="pill" data-mode="stool">🚽 <span data-i18n="simStool">Defecation</span></button></div>
     <div class="sim-tr"><button id="sim-play" class="ap-btn main">❚❚</button><button id="sim-restart" class="ap-btn" data-i18n-title="simRestart">↺</button><button id="sim-speed" class="ap-btn speed" data-i18n-title="simSpeed">1×</button><button id="sim-iso" class="ap-btn iso-gi"></button><button id="sim-close" class="ap-btn" data-i18n-title="simClose">✕</button></div>
   </div>
   <div class="sim-tl"><div id="sim-track" class="sim-track"><div id="sim-fill"></div></div>
-    <div class="sim-dots"><button class="sim-dot" data-stage="0"><i></i><span></span></button><button class="sim-dot" data-stage="1"><i></i><span></span></button><button class="sim-dot" data-stage="2"><i></i><span></span></button><button class="sim-dot" data-stage="3"><i></i><span></span></button><button class="sim-dot" data-stage="4"><i></i><span></span></button><button class="sim-dot" data-stage="5"><i></i><span></span></button></div></div>
+    <div class="sim-dots" id="sim-dots"></div></div>
   <div class="sim-read"><div class="sim-rh"><b id="sim-stage"></b><span id="sim-time"></span></div><p id="sim-exp"></p></div>
 </div>
 <p class="hint" data-i18n="hint"></p>
