@@ -1,0 +1,362 @@
+[
+ {
+  "file": "artery-word.mp3",
+  "text": "artery",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "artery-ex1.mp3",
+  "text": "My doctor said my arteries look pretty healthy for my age.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "artery-ex2.mp3",
+  "text": "You can feel the artery in your wrist when you check your pulse.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "vein-word.mp3",
+  "text": "vein",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "vein-ex1.mp3",
+  "text": "The nurse couldn’t find a vein, so she tried my other arm.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "vein-ex2.mp3",
+  "text": "Veins have little valves that stop blood from flowing backward.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "capillary-word.mp3",
+  "text": "capillary",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "capillary-ex1.mp3",
+  "text": "That red spot is just a broken capillary — it’s nothing serious.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "capillary-ex2.mp3",
+  "text": "Oxygen passes from the capillaries straight into your cells.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "blood-vessel-word.mp3",
+  "text": "blood vessel",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "blood-vessel-ex1.mp3",
+  "text": "Smoking really damages your blood vessels over time.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "blood-vessel-ex2.mp3",
+  "text": "Your blood vessels get wider when you’re hot, which is why your face turns red.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "valve-word.mp3",
+  "text": "valve",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "valve-ex1.mp3",
+  "text": "My uncle had surgery to replace a heart valve last year.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "valve-ex2.mp3",
+  "text": "That “lub-dub” sound is actually your heart valves closing.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "coronary-word.mp3",
+  "text": "coronary",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "coronary-ex1.mp3",
+  "text": "He needed a stent because one coronary artery was almost blocked.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "coronary-ex2.mp3",
+  "text": "The coronary arteries wrap around the heart like a crown.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "ventricle-word.mp3",
+  "text": "ventricle",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "ventricle-ex1.mp3",
+  "text": "The doctor said my left ventricle is pumping just fine.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "ventricle-ex2.mp3",
+  "text": "Each ventricle squeezes about seventy milliliters of blood with every beat.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "blockage-word.mp3",
+  "text": "blockage",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "blockage-ex1.mp3",
+  "text": "They found a small blockage, but it can be treated with medicine.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "blockage-ex2.mp3",
+  "text": "A blockage in a coronary artery can cause a heart attack.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "esophagus-word.mp3",
+  "text": "esophagus",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "esophagus-ex1.mp3",
+  "text": "Hot coffee always burns on the way down my esophagus.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "esophagus-ex2.mp3",
+  "text": "Muscles in the esophagus push food down, even if you’re upside down.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "diaphragm-word.mp3",
+  "text": "diaphragm",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "diaphragm-ex1.mp3",
+  "text": "My singing teacher keeps telling me to breathe from my diaphragm.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "diaphragm-ex2.mp3",
+  "text": "Hiccups happen when your diaphragm suddenly spasms.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "cartilage-word.mp3",
+  "text": "cartilage",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "cartilage-ex1.mp3",
+  "text": "Years of running wore down the cartilage in my knees.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "cartilage-ex2.mp3",
+  "text": "Your ears and the tip of your nose are made of cartilage, not bone.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "tendon-word.mp3",
+  "text": "tendon",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "tendon-ex1.mp3",
+  "text": "I think I strained a tendon in my ankle playing basketball.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "tendon-ex2.mp3",
+  "text": "The Achilles tendon connects your calf muscle to your heel.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "retina-word.mp3",
+  "text": "retina",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "retina-ex1.mp3",
+  "text": "People with diabetes should get their retinas checked every year.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "retina-ex2.mp3",
+  "text": "The retina turns light into signals your brain can understand.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "gland-word.mp3",
+  "text": "gland",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "gland-ex1.mp3",
+  "text": "My glands are swollen — I think I’m coming down with a cold.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "gland-ex2.mp3",
+  "text": "Sweat glands help cool you down when you exercise.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "tissue-word.mp3",
+  "text": "tissue",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "tissue-ex1.mp3",
+  "text": "The scar tissue on my knee still feels a bit tight.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "tissue-ex2.mp3",
+  "text": "Fat tissue doesn’t just store energy — it also makes hormones.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "insulin-word.mp3",
+  "text": "insulin",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "insulin-ex1.mp3",
+  "text": "After a big bowl of rice, your body releases more insulin.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "insulin-ex2.mp3",
+  "text": "Insulin helps sugar move from your blood into your cells.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "hormone-word.mp3",
+  "text": "hormone",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "hormone-ex1.mp3",
+  "text": "Stress hormones can make it really hard to fall asleep.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "hormone-ex2.mp3",
+  "text": "Hormones travel through your blood to reach organs all over the body.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "nutrient-word.mp3",
+  "text": "nutrient",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "nutrient-ex1.mp3",
+  "text": "Frozen vegetables keep most of their nutrients, so don’t feel bad buying them.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "nutrient-ex2.mp3",
+  "text": "Most nutrients are absorbed in the small intestine.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "immune-word.mp3",
+  "text": "immune",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "immune-ex1.mp3",
+  "text": "Getting enough sleep is the easiest way to boost your immune system.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "immune-ex2.mp3",
+  "text": "Immune cells in your lymph nodes trap and destroy germs.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "respiratory-word.mp3",
+  "text": "respiratory",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "respiratory-ex1.mp3",
+  "text": "Lots of people get respiratory infections when the weather changes.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "respiratory-ex2.mp3",
+  "text": "The respiratory system swaps oxygen for carbon dioxide in the lungs.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "urinary-word.mp3",
+  "text": "urinary",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "urinary-ex1.mp3",
+  "text": "Drinking more water can help prevent urinary tract infections.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "urinary-ex2.mp3",
+  "text": "The urinary system filters your blood and gets rid of waste.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "pelvis-word.mp3",
+  "text": "pelvis",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "pelvis-ex1.mp3",
+  "text": "My physical therapist said my pelvis is tilted a little to one side.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "pelvis-ex2.mp3",
+  "text": "A woman’s pelvis is usually wider to make childbirth possible.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "spine-word.mp3",
+  "text": "spine",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "spine-ex1.mp3",
+  "text": "Sitting at a desk all day isn’t great for your spine.",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "spine-ex2.mp3",
+  "text": "Your spine protects the spinal cord, the body’s main nerve highway.",
+  "voice": "en-US-GuyNeural"
+ },
+ {
+  "file": "reflex-word.mp3",
+  "text": "reflex",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "reflex-ex1.mp3",
+  "text": "Wow, you caught that cup fast — great reflexes!",
+  "voice": "en-US-AriaNeural"
+ },
+ {
+  "file": "reflex-ex2.mp3",
+  "text": "When the doctor taps your knee, your leg kicks — that’s a reflex.",
+  "voice": "en-US-GuyNeural"
+ }
+]

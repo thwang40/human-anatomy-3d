@@ -5,6 +5,8 @@ import { buildAnatomy } from "./anatomy.js";
 import { LANGS, UI, SYSTEMS, ORGANS, SYSTEM_ORGANS } from "./i18n.js";
 import { SYS_EXTRA, ORGAN_FACT, UI3 } from "./explain.js";
 import { systemInfo, systemText, organText } from "./narration.js";
+import { VOCAB, slug, UI4 } from "./vocab.js";
+import { vocabForTopic, vocabRegex } from "./vocabmatch.js";
 import "./style.css";
 
 const LS_KEY = "ha3d.lang", SEX_KEY = "ha3d.sex";
@@ -12,7 +14,7 @@ let sex = localStorage.getItem(SEX_KEY) === "female" ? "female" : "male";
 const $ = (s) => document.querySelector(s);
 let lang = localStorage.getItem(LS_KEY);
 if (!LANGS.some((l) => l.code === lang)) lang = "en";
-const t = (k) => UI[k]?.[lang] ?? UI3[k]?.[lang] ?? UI[k]?.en ?? k;
+const t = (k) => UI[k]?.[lang] ?? UI3[k]?.[lang] ?? UI4[k]?.[lang] ?? UI[k]?.en ?? k;
 
 // ---------- WebGL check ----------
 const canvas = $("#scene");
@@ -286,10 +288,56 @@ $("#info-focus").onclick = () => { const pn = state.panel; if (!pn) return; fram
 
 // ---------- Explanation panel + narration player ----------
 const audio = new Audio(); audio.preload = "metadata";
+const vocabAudio = new Audio(); vocabAudio.preload = "none";
+let vocabList = [], vocabRevealAll = false;
+function hl(text) {
+  let h = esc(text);
+  if (lang !== "en" || !vocabList.length) return h;
+  for (const { v } of vocabList) h = h.replace(new RegExp("\\b(" + v.match + ")\\b", "gi"), '<button class="vw" data-v="' + slug(v.word) + '">$1</button>');
+  return h;
+}
+function markVocabPlaying(id) { document.querySelectorAll("#info-vocab .vplay").forEach((b) => b.classList.toggle("playing", b.dataset.play === id)); }
+function playVocab(id, text) {
+  audio.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); player.tts = false; updatePlayer();
+  const src = import.meta.env.BASE_URL + "audio/vocab/" + id + ".mp3";
+  if (vocabAudio.dataset.id === id && !vocabAudio.paused) { vocabAudio.pause(); markVocabPlaying(null); return; }
+  vocabAudio.dataset.id = id; vocabAudio.src = src; vocabAudio.playbackRate = Math.min(player.speed, 1);
+  markVocabPlaying(id);
+  vocabAudio.play().catch(() => {
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = Math.min(player.speed, 1); u.onend = () => markVocabPlaying(null); speechSynthesis.speak(u);
+  });
+}
+vocabAudio.addEventListener("ended", () => markVocabPlaying(null));
+vocabAudio.addEventListener("pause", () => markVocabPlaying(null));
+audio.addEventListener("play", () => { vocabAudio.pause(); markVocabPlaying(null); });
+function renderVocab() {
+  const box = $("#info-vocab");
+  if (!vocabList.length) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  const trIdx = { en: 1, "zh-TW": 2, id: 3, ja: 4, fr: 5 }[lang];
+  box.innerHTML = '<div class="vocab-head"><h4>' + esc(t("vocabTitle")) + '</h4><button class="btn sm ghost" id="vocab-all" data-act="all">' + esc(t(vocabRevealAll ? "hideAll" : "showAll")) + '</button></div>' +
+    '<p class="vhint">🎧 ' + esc(t("hint")) + "</p>" +
+    vocabList.map(({ v }) => {
+      const sl = slug(v.word), rv = vocabRevealAll;
+      return '<div class="vcard" id="vc-' + sl + '"><div class="vrow"><button class="vplay" data-play="' + sl + '-word" data-text="' + esc(v.word) + '" title="' + esc(t("playWord")) + '" aria-label="' + esc(t("playWord")) + '">🔊</button>' +
+        '<b class="vword">' + esc(v.word) + '</b><span class="vipa">' + esc(v.ipa) + " · " + esc(v.pos) + '</span>' +
+        '<button class="vmean-btn" data-act="mean">' + esc(t(rv ? "hideMeaning" : "showMeaning")) + '</button></div>' +
+        '<div class="vmean"' + (rv ? "" : " hidden") + ">" + esc(v.meaning[lang]) + "</div>" +
+        v.ex.map((e, i) => {
+          const en = esc(e[0]).replace(new RegExp("\\b(" + v.match + ")\\b", "gi"), "<b>$1</b>");
+          const tr = lang === "en" ? "(" + esc(e[1]) + ")" : esc(e[trIdx]);
+          return '<div class="vex"><button class="vplay sm" data-play="' + sl + "-ex" + (i + 1) + '" data-text="' + esc(e[0]) + '" title="' + esc(t("playSentence")) + '" aria-label="' + esc(t("playSentence")) + '">🔊</button>' +
+            '<div class="vex-body"><button class="vmask" data-act="reveal"' + (rv ? " hidden" : "") + ">" + esc(t("tapReveal")) + "</button>" +
+            '<div class="vtext"' + (rv ? "" : " hidden") + ' data-act="hide"><div class="ven">' + en + '</div><div class="vtr">' + tr + "</div></div></div></div>";
+        }).join("") + "</div>";
+    }).join("");
+}
+
 const player = { id: null, src: null, speed: +(localStorage.getItem("ha3d.speed") || 1), tts: false, text: "", ttsLang: "en" };
 const SPEEDS = [0.85, 1, 1.25];
 const fmt = (x) => (isFinite(x) ? Math.floor(x / 60) + ":" + String(Math.floor(x % 60)).padStart(2, "0") : "0:00");
-function stopAudio() { audio.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); player.tts = false; updatePlayer(); }
+function stopAudio() { audio.pause(); vocabAudio.pause(); markVocabPlaying(null); if (window.speechSynthesis) speechSynthesis.cancel(); player.tts = false; updatePlayer(); }
 function loadAudio(id, text) {
   const src = import.meta.env.BASE_URL + "audio/" + lang + "/" + id + ".mp3";
   player.text = text; player.ttsLang = { en: "en-US", "zh-TW": "zh-TW", id: "id-ID", ja: "ja-JP", fr: "fr-FR" }[lang];
@@ -339,9 +387,10 @@ function renderInfo() {
     $("#info-name").textContent = i.name[lang];
     $("#info-sys").innerHTML = '<span class="dot" style="background:' + i.color + '"></span>' + esc(i.role[lang]);
     $("#info-h-overview").textContent = t("overview");
-    $("#info-fn").textContent = i.overview[lang];
-    $("#info-sysfn").textContent = i.fn[lang];
-    $("#info-facts").innerHTML = i.facts.map((f) => "<li>" + esc(f[lang]) + "</li>").join("");
+    vocabList = vocabForTopic("sys", id);
+    $("#info-fn").innerHTML = hl(i.overview[lang]);
+    $("#info-sysfn").innerHTML = hl(i.fn[lang]);
+    $("#info-facts").innerHTML = i.facts.map((f) => "<li>" + hl(f[lang]) + "</li>").join("");
     const parts = SYSTEM_ORGANS[pn.key].filter((o) => !ORGANS[o].sex || ORGANS[o].sex === sex);
     $("#info-h-parts").textContent = t("partsList"); $("#info-h-parts").hidden = false;
     $("#info-parts").innerHTML = parts.map((o) => '<button class="chip" data-org="' + o + '">' + esc(ORGANS[o].name[lang]) + "</button>").join("");
@@ -352,15 +401,27 @@ function renderInfo() {
     $("#info-name").textContent = o.name[lang];
     $("#info-sys").innerHTML = '<button class="badge" data-sysopen="' + o.system + '"><span class="dot" style="background:' + si.color + '"></span>' + esc(t("system")) + ": " + esc(si.name[lang]) + "</button>";
     $("#info-h-overview").textContent = t("fn");
-    $("#info-fn").textContent = o.fn[lang];
-    $("#info-sysfn").textContent = si.role[lang] + " — " + si.fn[lang];
-    $("#info-facts").innerHTML = [ORGAN_FACT[pn.key], si.facts[0], si.facts[1]].map((f) => "<li>" + esc(f[lang]) + "</li>").join("");
+    vocabList = vocabForTopic("org", pn.key);
+    $("#info-fn").innerHTML = hl(o.fn[lang]);
+    $("#info-sysfn").innerHTML = hl(si.role[lang] + " — " + si.fn[lang]);
+    $("#info-facts").innerHTML = [ORGAN_FACT[pn.key], si.facts[0], si.facts[1]].map((f) => "<li>" + hl(f[lang]) + "</li>").join("");
     $("#info-h-parts").hidden = true; $("#info-parts").innerHTML = "";
     loadAudio("org-" + pn.key, organText(pn.key, lang));
   }
   $("#info-h-facts").textContent = t("facts");
+  renderVocab();
   updatePlayer();
 }
+$("#info-vocab").addEventListener("click", (e) => {
+  const pb = e.target.closest("[data-play]"); if (pb) { playVocab(pb.dataset.play, pb.dataset.text); return; }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const card = a.closest(".vcard");
+  if (a.dataset.act === "all") { vocabRevealAll = !vocabRevealAll; const keep = vocabAudio.dataset.id; renderVocab(); if (!vocabAudio.paused) markVocabPlaying(keep); }
+  else if (a.dataset.act === "mean") { const m = card.querySelector(".vmean"); m.hidden = !m.hidden; a.textContent = t(m.hidden ? "showMeaning" : "hideMeaning"); }
+  else if (a.dataset.act === "reveal") { a.hidden = true; a.nextElementSibling.hidden = false; }
+  else if (a.dataset.act === "hide") { a.hidden = true; a.previousElementSibling.hidden = false; }
+});
+$("#info").addEventListener("click", (e) => { const w = e.target.closest(".vw"); if (!w) return; const c = document.getElementById("vc-" + w.dataset.v); if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } });
 $("#info-sys").addEventListener("click", (e) => { const b = e.target.closest("[data-sysopen]"); if (b) openSystem(b.dataset.sysopen); });
 
 buildBody();
@@ -404,4 +465,4 @@ $("#loading").remove();
 frame();
 
 // Hooks for automated checks
-window.__anatomy = { openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
+window.__anatomy = { vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
