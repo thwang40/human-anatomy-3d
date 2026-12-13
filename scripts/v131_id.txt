@@ -3,7 +3,7 @@
 03|cek pembuluh darah;health;check the blood vessels|pembuluh darah kecil;health;small blood vessels|pembuluh darah besar;health;large blood vessels|pembuluh darah sehat;health;healthy blood vessels
 04|cek tekanan darah;health;check blood pressure|tekanan darah tinggi;health;high blood pressure|tekanan darah rendah;health;low blood pressure|tekanan darah saya baik;health;my blood pressure is good
 05|jantung berdetak;health;the heart beats|jantung berdetak cepat;feeling;heart beats fast|jam berdetak;daily;the clock ticks|berdetak pelan;health;beats slowly
-06|air mengalir;daily;running water|air mengalir ke bawah;daily;water flows down|darah mengalir;health;blood flows|air mengalir pelan;daily;water flows slowly
+06|air mengalir;daily;running water|air mengalir ke bawah;daily;water flows down|darah mengalir;health;blood flows|air mengalir pelan;daily;water flows slowly|air nggak mengalir;daily;the water isn't running (from the tap)|sungai mengalir;nature;the river flows|listrik mengalir;daily;electricity flows|air mata mengalir;feeling;tears roll down|mengalir aja;feeling;just go with the flow
 07|hidung berdarah;health;nosebleed|jari berdarah;health;bleeding finger|kaki berdarah;health;bleeding leg|masih berdarah;health;still bleeding
 08|hidung besar;daily;big nose|hidung kecil;daily;small nose|hidung sakit;health;my nose hurts|hidung merah;health;red nose
 09|sakit tenggorokan;health;sore throat|tenggorokan sakit banget;health;my throat really hurts|cek tenggorokan;health;check the throat|tenggorokan panas;health;burning throat

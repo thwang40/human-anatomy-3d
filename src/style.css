@@ -417,3 +417,5 @@ body.drawer-open #sidebar{transform:none}
 .vcol-tag.t-work{color:#8fd3ff;border-color:rgba(143,211,255,.4)}.vcol-tag.t-feeling{color:#ff9fc4;border-color:rgba(255,159,196,.4)}.vcol-tag.t-food{color:#ffc27a;border-color:rgba(255,194,122,.4)}.vcol-tag.t-travel{color:#7ee3b8;border-color:rgba(126,227,184,.4)}.vcol-tag.t-idiom{color:#c9a8ff;border-color:rgba(201,168,255,.4)}.vcol-tag.t-shop{color:#ffe17a;border-color:rgba(255,225,122,.4)}.vcol-tag.t-health{color:#ff9a9a;border-color:rgba(255,154,154,.4)}
 .vcol-en{font-size:12px;color:var(--mut);font-style:italic;line-height:1.35;margin-top:1px}
 .vcol-row .vcopy{position:static;flex:none;margin-top:1px}
+
+.vcol-tag.t-nature{color:#9fe08f;border-color:rgba(159,224,143,.4)}

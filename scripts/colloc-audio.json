@@ -169,6 +169,41 @@
  },
  {
   "dir": "colloc-id",
+  "file": "vid-06-c5.mp3",
+  "text": "air nggak mengalir",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-06-c6.mp3",
+  "text": "sungai mengalir",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-06-c7.mp3",
+  "text": "listrik mengalir",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-06-c8.mp3",
+  "text": "air mata mengalir",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-06-c9.mp3",
+  "text": "mengalir aja",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
   "file": "vid-07-c1.mp3",
   "text": "hidung berdarah",
   "voice": "id-ID-GadisNeural",
