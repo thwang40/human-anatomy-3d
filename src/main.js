@@ -371,6 +371,7 @@ vocabAudio.addEventListener("pause", () => markVocabPlaying(null));
 audio.addEventListener("play", () => { vocabAudio.pause(); markVocabPlaying(null); narrStart(); });
 audio.addEventListener("pause", () => narrStop());
 audio.addEventListener("ended", () => narrStop());
+function begStep(x, st) { x.dataset.step = String(st); const tr = x.querySelector(".vtr-en"), h = x.querySelector(".ven-hint"); if (tr) tr.hidden = st !== 2; if (h) h.hidden = st === 2; }
 function begCard(v) {
   const sl = v.key, rv = vocabRevealAll, zhUI = lang === "zh-TW";
   const mean = zhUI ? v.zh : v.en + " · " + v.zh;
@@ -380,10 +381,10 @@ function begCard(v) {
     '<span class="vacts"><button class="vvis" data-vis="1" title="' + esc(vt("visual")) + '" aria-label="' + esc(vt("visual")) + '">🎬</button><button class="vmean-btn" data-act="mean">' + esc(t(rv ? "hideMeaning" : "showMeaning")) + '</button><button class="bmbtn vbm" data-bm="voc:' + sl + '">🏷</button></span></div>' +
     '<div class="vmean"' + (rv ? "" : " hidden") + ">" + esc(mean) + "</div>" +
     v.ex.map((e, i) => {
-      const tr = zhUI ? esc(e[1]) : esc(e[2]) + '<span class="vtr-zh"> · ' + esc(e[1]) + "</span>";
+      // v12.1: ID/JA sentences reveal in steps: 1st tap target language only, 2nd tap + English, 3rd tap hide. No Chinese on sentences.
       return '<div class="vex"><button class="vplay sm" data-play="' + sl + "-ex" + (i + 1) + '" data-text="' + esc(e[0]) + '" title="' + esc(t("playSentence")) + '" aria-label="' + esc(t("playSentence")) + '">🔊</button>' +
         '<div class="vex-body"><button class="vmask" data-act="reveal"' + (rv ? " hidden" : "") + ">" + esc(t("tapReveal")) + "</button>" +
-        '<div class="vtext"' + (rv ? "" : " hidden") + ' data-act="hide"><button class="vcopy" data-copy="' + esc(e[0]) + '" title="' + esc(vt("copy")) + '" aria-label="' + esc(vt("copy")) + '">📋</button><div class="ven" lang="' + v.deck + '">' + boldId(e[3]) + '</div><div class="vtr">' + tr + "</div></div></div></div>";
+        '<div class="vtext step"' + (rv ? "" : " hidden") + ' data-act="step" data-step="1"><button class="vcopy" data-copy="' + esc(e[0]) + '" title="' + esc(vt("copy")) + '" aria-label="' + esc(vt("copy")) + '">📋</button><div class="ven" lang="' + v.deck + '">' + boldId(e[3]) + '</div><div class="vtr vtr-en" lang="en" hidden>' + esc(e[2]) + '</div><span class="ven-hint" title="' + esc(vt("showEn")) + '">EN ▸</span></div></div></div>';
     }).join("") + "</div>";
 }
 function renderVocab() {
@@ -570,7 +571,8 @@ $("#info-vocab").addEventListener("click", (e) => {
   const card = a.closest(".vcard");
   if (a.dataset.act === "all") { vocabRevealAll = !vocabRevealAll; const keep = vocabAudio.dataset.id; renderVocab(); bmPaint(); if (!vocabAudio.paused) markVocabPlaying(keep); }
   else if (a.dataset.act === "mean") { const m = card.querySelector(".vmean"); m.hidden = !m.hidden; a.textContent = t(m.hidden ? "showMeaning" : "hideMeaning"); }
-  else if (a.dataset.act === "reveal") { a.hidden = true; a.nextElementSibling.hidden = false; }
+  else if (a.dataset.act === "reveal") { a.hidden = true; const x = a.nextElementSibling; x.hidden = false; if (x.dataset.step) begStep(x, 1); }
+  else if (a.dataset.act === "step") { if (String(window.getSelection ? getSelection() : "").trim()) return; const st = +a.dataset.step; if (st === 1) begStep(a, 2); else { a.hidden = true; a.previousElementSibling.hidden = false; begStep(a, 1); } }
   else if (a.dataset.act === "hide") { if (String(window.getSelection ? getSelection() : "").trim()) return; a.hidden = true; a.previousElementSibling.hidden = false; }
 });
 $("#info").addEventListener("click", (e) => { const w = e.target.closest(".vw"); if (!w) return; const c = document.getElementById("vc-" + w.dataset.v); if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } });

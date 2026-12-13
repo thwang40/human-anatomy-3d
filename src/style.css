@@ -388,3 +388,16 @@ body.drawer-open #sidebar{transform:none}
 .vv-scan{animation:vvScan 2.4s ease-in-out infinite alternate}
 @keyframes vvScan{to{transform:translateY(80px)}}
 @media (prefers-reduced-motion:reduce){.vv-svg *{animation-duration:3s!important}}
+
+/* v12.1: panel header — title gets full width beside ×; 🏷 bookmark sits on the subtitle row, right */
+.info-head{align-items:center;gap:8px}
+.info-head h2{flex:1;min-width:0;font-size:18px;line-height:1.3;white-space:nowrap;text-wrap:nowrap;letter-spacing:-.005em}
+.info-subrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin:6px 0 4px}
+.info-subrow .info-sys{flex:1 1 auto;min-width:0;margin:0;white-space:nowrap}
+#info-bm{margin-left:auto;margin-top:0;font-size:12.5px;padding:2px 7px}
+@media (max-width:428px){.info-head h2{font-size:17.5px}}
+/* v12.1: ID/JA sentence step reveal (target language -> + English), no Chinese */
+.vtext.step .vtr-en{color:#9fc3e6;font-style:italic;margin-top:2px}
+.vtext.step .vtr-en[hidden]{display:none}
+.ven-hint{display:inline-block;margin-top:3px;font-size:10px;letter-spacing:.06em;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 6px;opacity:.8;-webkit-user-select:none;user-select:none}
+.ven-hint[hidden]{display:none}
