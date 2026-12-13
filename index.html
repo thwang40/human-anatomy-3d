@@ -10,6 +10,7 @@
 </head>
 <body class="drawer-open">
 <canvas id="scene" aria-label="3D anatomy viewer"></canvas>
+<div id="narr-pill" role="status" hidden></div>
 <div id="loading">Loading anatomy…</div>
 <header class="topbar">
   <button id="menu-btn" class="icon-btn" data-i18n-title="menu">☰</button>
@@ -47,7 +48,7 @@
   <div class="info-head"><h2 id="info-name"></h2><button id="info-bm" class="bmbtn" data-bm="panel">🏷</button><button id="info-close" class="icon-btn" data-i18n-title="close">✕</button></div>
   <div id="info-sys" class="info-sys"></div>
   <div class="player" id="player">
-    <span class="ap-label" id="ap-label">Listen</span>
+    <div class="ap-head"><span class="ap-label" id="ap-label">Listen</span><label class="ap-follow" data-i18n-title="followTip"><input type="checkbox" id="ap-follow" checked /><span data-i18n="followText">Follow text</span></label></div>
     <div class="ap-row">
       <button id="ap-play" class="ap-btn main" aria-label="Play">▶</button>
       <button id="ap-replay" class="ap-btn" aria-label="Replay">↺</button>

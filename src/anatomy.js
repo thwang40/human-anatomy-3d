@@ -43,6 +43,7 @@ export function taper(points, radii, { segments = 64, radial = 12, caps = true, 
   g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
   g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(idx);
+  { const st = Math.max(1, Math.floor(segments / 120)), path = []; for (let i = 0; i <= segments; i += st) path.push(centers[i].clone()); if ((segments % st) !== 0) path.push(centers[segments].clone()); g.userData.path = path; }
   return g;
 }
 
@@ -112,7 +113,7 @@ export function buildAnatomy(body) {
   const female = body.sex === "female";
   const J = body.J, jv = (n) => V(...J[n]);
   const root = new THREE.Group();
-  const systems = {}, organs = {}, organMeshes = {}, gi = {};
+  const systems = {}, organs = {}, organMeshes = {}, gi = {}, paths = {};
   const matCache = new Map();
   const T = textures();
 
@@ -175,6 +176,7 @@ export function buildAnatomy(body) {
   // region: "c" canonical (warped), "w" world (already on the body), "h" heart group local
   const add = (organ, sys, geo, p, variant = "", renderOrder = 0, region = "c") => {
     SYS[organ] = sys;
+    if (geo.userData.path && region !== "h") (paths[organ] = paths[organ] || []).push(region === "c" ? geo.userData.path.map((v) => W(v)) : geo.userData.path);
     if (region === "c") warpGeo(geo);
     const g = organGroup(organ);
     const m = new THREE.Mesh(geo, p.isMaterial ? p : mat(organ, p, variant));
@@ -491,5 +493,5 @@ export function buildAnatomy(body) {
     }
   }
 
-  return { root, systems, organs, organMeshes, heartGroup, shellMat, gi, warp: W };
+  return { root, systems, organs, organMeshes, heartGroup, shellMat, gi, paths, warp: W };
 }

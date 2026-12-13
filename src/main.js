@@ -10,6 +10,9 @@ import { vocabForTopic, vocabRegex } from "./vocabmatch.js";
 import { DigestSim } from "./digestsim.js";
 import { SIMT, STAGES, simStage, SIM_BTN } from "./digest_i18n.js";
 import { BM, BMT, bmSet, bmDel, bmClear, bmNewest, bmTime } from "./bookmarks.js";
+import { NarrAnim, NT } from "./narranim.js";
+import { narrSlots } from "./narrseg.js";
+import CUES from "./narr_cues.json";
 import "./style.css";
 
 const LS_KEY = "ha3d.lang", SEX_KEY = "ha3d.sex";
@@ -17,7 +20,7 @@ let sex = localStorage.getItem(SEX_KEY) === "female" ? "female" : "male";
 const $ = (s) => document.querySelector(s);
 let lang = localStorage.getItem(LS_KEY);
 if (!LANGS.some((l) => l.code === lang)) lang = "en";
-const t = (k) => UI[k]?.[lang] ?? UI3[k]?.[lang] ?? UI4[k]?.[lang] ?? SIMT[k]?.[lang] ?? BMT[k]?.[lang] ?? UI[k]?.en ?? k;
+const t = (k) => UI[k]?.[lang] ?? UI3[k]?.[lang] ?? UI4[k]?.[lang] ?? SIMT[k]?.[lang] ?? BMT[k]?.[lang] ?? NT[k]?.[lang] ?? UI[k]?.en ?? k;
 
 // ---------- WebGL check ----------
 const canvas = $("#scene");
@@ -82,14 +85,17 @@ const BODIES = {
 };
 let A = null, allMeshes = [];
 const sim = new DigestSim();
+const narr = new NarrAnim();
 function disposeTree(o) { o.traverse((m) => { if (m.isMesh) { m.geometry.dispose(); } }); }
 function buildBody() {
+  const narrWas = narr.active; if (narr.active) narr.stop();
   if (A) { scene.remove(A.root); disposeTree(A.root); }
   A = buildAnatomy(BODIES[sex]);
   A.shellMat.uniforms.uOpacity.value = state.shell;
   scene.add(A.root);
   allMeshes = Object.values(A.organMeshes).flat();
   if (sim.active) sim.attach(A);
+  if (narrWas) setTimeout(() => { if (!audio.paused) narrStart(); else narrStop(); }, 0);
 }
 
 // ---------- State ----------
@@ -161,7 +167,7 @@ function openSystem(s) {
   state.panel = { type: "sys", key: s };
   renderInfo();
 }
-function closePanel() { if (state.selected) setHighlight(state.selected, false); state.selected = null; state.panel = null; renderInfo(); }
+function closePanel() { narrStop(); if (state.selected) setHighlight(state.selected, false); state.selected = null; state.panel = null; renderInfo(); }
 
 // ---------- Raycasting ----------
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -317,7 +323,9 @@ function playVocab(id, text) {
 }
 vocabAudio.addEventListener("ended", () => markVocabPlaying(null));
 vocabAudio.addEventListener("pause", () => markVocabPlaying(null));
-audio.addEventListener("play", () => { vocabAudio.pause(); markVocabPlaying(null); });
+audio.addEventListener("play", () => { vocabAudio.pause(); markVocabPlaying(null); narrStart(); });
+audio.addEventListener("pause", () => narrStop());
+audio.addEventListener("ended", () => narrStop());
 function renderVocab() {
   const box = $("#info-vocab");
   if (!vocabList.length) { box.hidden = true; box.innerHTML = ""; return; }
@@ -401,6 +409,7 @@ function renderInfo() {
     const parts = SYSTEM_ORGANS[pn.key].filter((o) => !ORGANS[o].sex || ORGANS[o].sex === sex);
     $("#info-h-parts").textContent = t("partsList"); $("#info-h-parts").hidden = false;
     $("#info-parts").innerHTML = parts.map((o) => '<button class="chip" data-org="' + o + '">' + esc(ORGANS[o].name[lang]) + "</button>").join("");
+    narrRender("sys", id, i.color);
     loadAudio("sys-" + id, systemText(id, lang));
   } else {
     const o = ORGANS[pn.key], sid = o.system === "reproductive" ? "reproductive_" + sex : o.system, si = systemInfo(sid);
@@ -413,6 +422,7 @@ function renderInfo() {
     $("#info-sysfn").innerHTML = hl(si.role[lang] + " — " + si.fn[lang]);
     $("#info-facts").innerHTML = [ORGAN_FACT[pn.key], si.facts[0], si.facts[1]].map((f) => "<li>" + hl(f[lang]) + "</li>").join("");
     $("#info-h-parts").hidden = true; $("#info-parts").innerHTML = "";
+    narrRender("org", pn.key);
     loadAudio("org-" + pn.key, organText(pn.key, lang));
   }
   $("#info-h-facts").textContent = t("facts");
@@ -481,6 +491,7 @@ function updateSimHud() {
   if (s !== simLastStage) { simLastStage = s; renderSimStage(); }
 }
 function startSim(mode = "food") {
+  if (!audio.paused) audio.pause(); narrStop();
   if (typeof mode !== "string") mode = "food";
   const wasIso = sim.active && simIsIso();
   if (!sim.active) sim.start(A, mode); else sim.setMode(mode);
@@ -634,6 +645,69 @@ function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
 }
+
+// ---------- v8: follow-the-text highlight + 3D narration visuals ----------
+let narrKey = null, narrCues = null, narrIdx = -1;
+let followText = localStorage.getItem("ha3d.followText") !== "false";
+const cjkLang = () => lang === "zh-TW" || lang === "ja";
+function narrRender(kind, key, color) {
+  const slots = narrSlots(kind, key, lang); let i = 0;
+  const wrap = (arr, f = hl) => arr.map((s) => '<span class="narr-seg" data-seg="' + i++ + '">' + f(s) + "</span>").join(cjkLang() ? "" : " ");
+  $("#info-name").innerHTML = wrap(slots.name, esc);
+  if (kind === "sys") $("#info-sys").innerHTML = '<span class="dot" style="background:' + color + '"></span>' + wrap(slots.role, esc);
+  $("#info-fn").innerHTML = wrap(slots.fn);
+  const lis = $("#info-facts").children;
+  for (let k = 0; slots["fact" + k]; k++) if (lis[k]) lis[k].innerHTML = wrap(slots["fact" + k]);
+  narrKey = lang + "/" + (kind === "sys" ? "sys-" : "org-") + key;
+  narrCues = CUES[narrKey] || null; narrIdx = -1;
+}
+function narrTimes() {
+  if (!narrCues) return [];
+  const [dur, ...st] = narrCues, k = isFinite(audio.duration) && audio.duration > 0 ? audio.duration / dur : 1;
+  return st.map((x, i) => [x * k, (st[i + 1] ?? dur) * k]);
+}
+function narrTick() {
+  let idx = -1;
+  if (followText && narrCues && !player.failed && !audio.paused && state.panel) {
+    const c = audio.currentTime, tm = narrTimes();
+    for (let i = 0; i < tm.length; i++) if (c >= tm[i][0] - 0.06) idx = i;
+  }
+  if (idx === narrIdx) return;
+  narrIdx = idx;
+  document.querySelectorAll("#info .narr-seg.active").forEach((e) => e.classList.remove("active"));
+  if (idx < 0) return;
+  const el = document.querySelector('#info .narr-seg[data-seg="' + idx + '"]'); if (!el) return;
+  el.classList.add("active");
+  const box = $("#info"), r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+  if (r.top < b.top + 8 || r.bottom > b.bottom - 8) box.scrollTo({ top: Math.max(0, box.scrollTop + (r.top - b.top) - b.height * 0.3), behavior: "smooth" });
+}
+$("#info").addEventListener("click", (e) => {
+  const sg = e.target.closest(".narr-seg"); if (!sg || e.target.closest("button, a, input")) return;
+  if (player.failed) return;
+  const tm = narrTimes()[+sg.dataset.seg]; if (!tm) return;
+  const go = () => { audio.currentTime = tm[0] + 0.01; narrIdx = -2; };
+  if (isFinite(audio.duration)) go(); else audio.addEventListener("loadedmetadata", go, { once: true });
+  if (audio.paused) { audio.playbackRate = player.speed; audio.play().catch(() => {}); }
+});
+$("#ap-follow").checked = followText;
+$("#ap-follow").onchange = (e) => { followText = e.target.checked; localStorage.setItem("ha3d.followText", String(followText)); narrIdx = -2; narrTick(); };
+function narrStart() {
+  const pn = state.panel; if (!pn || !A) return;
+  if (sim.active) stopSim();
+  const sk = pn.type === "sys" ? pn.key : ORGANS[pn.key].system, organ = pn.type === "org" ? pn.key : null;
+  if (A.systems[sk]) A.systems[sk].visible = true;
+  for (const o of Object.keys(ORGANS)) if (ORGANS[o].system === sk && A.organs[o]) A.organs[o].visible = true;
+  if (sk === "heart" && A.systems.circulatory) { A.systems.circulatory.visible = true; for (const o of ["aorta", "venaCava"]) if (A.organs[o]) A.organs[o].visible = true; }
+  const organSys = Object.fromEntries(Object.keys(ORGANS).map((o) => [o, ORGANS[o].system]));
+  narr.start(A, sk, organ, organSys, SYSTEMS[sk].color);
+  const pill = $("#narr-pill"); pill.innerHTML = '<span class="np-dot"></span>▶ ' + esc(t("narrAnim")) + " · " + esc(SYSTEMS[sk].name[lang]); pill.hidden = false;
+}
+function narrStop() {
+  $("#narr-pill").hidden = true;
+  if (!narr.active) return;
+  narr.stop(); applyVisibility();
+  if (state.selected) setHighlight(state.selected, true);
+}
 window.addEventListener("resize", resize);
 resize();
 const v0 = views().full; camera.position.set(...v0.pos); controls.target.set(...v0.target);
@@ -660,6 +734,8 @@ function frame() {
     const mats = new Set(A.organMeshes[state.selected].map((m) => m.material));
     for (const m of mats) if (!m.isShaderMaterial) m.emissiveIntensity = 0.22 + 0.18 * Math.sin(et * 4);
   }
+  if (narr.active) narr.update(dts);
+  narrTick();
   controls.update();
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
@@ -672,4 +748,4 @@ $("#loading").remove();
 frame();
 
 // Hooks for automated checks
-window.__anatomy = { bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
+window.__anatomy = { narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
