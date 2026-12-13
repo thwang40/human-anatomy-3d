@@ -9,21 +9,21 @@
  {
   "dir": "colloc-id",
   "file": "vid-01-c2.mp3",
-  "text": "serangan jantung",
+  "text": "sakit jantung",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-01-c3.mp3",
-  "text": "jantung berdebar",
+  "text": "cek jantung",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-01-c4.mp3",
-  "text": "jantung hati",
+  "text": "jantung sehat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -37,21 +37,21 @@
  {
   "dir": "colloc-id",
   "file": "vid-02-c2.mp3",
-  "text": "naik darah",
+  "text": "tes darah",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-02-c3.mp3",
-  "text": "darah daging",
+  "text": "darah merah",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-02-c4.mp3",
-  "text": "donor darah",
+  "text": "banyak darah",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -65,14 +65,21 @@
  {
   "dir": "colloc-id",
   "file": "vid-03-c2.mp3",
-  "text": "pembuluh darah pecah",
+  "text": "pembuluh darah kecil",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-03-c3.mp3",
-  "text": "pembuluh darah tersumbat",
+  "text": "pembuluh darah besar",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-03-c4.mp3",
+  "text": "pembuluh darah sehat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -86,42 +93,49 @@
  {
   "dir": "colloc-id",
   "file": "vid-04-c2.mp3",
-  "text": "tekanan darah rendah",
+  "text": "tekanan darah tinggi",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-04-c3.mp3",
-  "text": "tekanan kerja",
+  "text": "tekanan darah rendah",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-04-c4.mp3",
-  "text": "di bawah tekanan",
+  "text": "tekanan darah saya baik",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-05-c1.mp3",
-  "text": "jam berdetak",
+  "text": "jantung berdetak",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-05-c2.mp3",
-  "text": "berdetak kencang",
+  "text": "jantung berdetak cepat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-05-c3.mp3",
-  "text": "detak jantung",
+  "text": "jam berdetak",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-05-c4.mp3",
+  "text": "berdetak pelan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -135,77 +149,77 @@
  {
   "dir": "colloc-id",
   "file": "vid-06-c2.mp3",
-  "text": "uang mengalir terus",
+  "text": "air mengalir ke bawah",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-06-c3.mp3",
-  "text": "ide mengalir",
+  "text": "darah mengalir",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-06-c4.mp3",
-  "text": "mengalir begitu saja",
+  "text": "air mengalir pelan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-07-c1.mp3",
-  "text": "berdarah dingin",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-07-c2.mp3",
-  "text": "berdarah campuran",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-07-c3.mp3",
   "text": "hidung berdarah",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
+  "file": "vid-07-c2.mp3",
+  "text": "jari berdarah",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-07-c3.mp3",
+  "text": "kaki berdarah",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
   "file": "vid-07-c4.mp3",
-  "text": "berdarah-darah",
+  "text": "masih berdarah",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-08-c1.mp3",
-  "text": "hidung mancung",
+  "text": "hidung besar",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-08-c2.mp3",
-  "text": "hidung belang",
+  "text": "hidung kecil",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-08-c3.mp3",
-  "text": "hidung meler",
+  "text": "hidung sakit",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-08-c4.mp3",
-  "text": "di depan hidung",
+  "text": "hidung merah",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -219,35 +233,42 @@
  {
   "dir": "colloc-id",
   "file": "vid-09-c2.mp3",
-  "text": "tenggorokan kering",
+  "text": "tenggorokan sakit banget",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-09-c3.mp3",
-  "text": "basahi tenggorokan",
+  "text": "cek tenggorokan",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-09-c4.mp3",
+  "text": "tenggorokan panas",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-10-c1.mp3",
-  "text": "paru-paru kota",
+  "text": "sakit paru-paru",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-10-c2.mp3",
-  "text": "paru-paru dunia",
+  "text": "cek paru-paru",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-10-c3.mp3",
-  "text": "radang paru-paru",
+  "text": "paru-paru sehat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -261,28 +282,28 @@
  {
   "dir": "colloc-id",
   "file": "vid-11-c2.mp3",
-  "text": "napas lega",
+  "text": "tahan napas",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-11-c3.mp3",
-  "text": "sesak napas",
+  "text": "napas cepat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-11-c4.mp3",
-  "text": "dalam satu napas",
+  "text": "napas bau",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-12-c1.mp3",
-  "text": "bernapas lega",
+  "text": "bernapas pelan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -296,84 +317,105 @@
  {
   "dir": "colloc-id",
   "file": "vid-12-c3.mp3",
-  "text": "bernapas dalam-dalam",
+  "text": "bernapas lewat hidung",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-12-c4.mp3",
+  "text": "bernapas lewat mulut",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-13-c1.mp3",
-  "text": "menghirup udara segar",
+  "text": "menghirup udara",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-13-c2.mp3",
-  "text": "menghirup aroma kopi",
+  "text": "menghirup udara pagi",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-13-c3.mp3",
-  "text": "menghirup asap",
+  "text": "menghirup udara dingin",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-13-c4.mp3",
+  "text": "menghirup bau kopi",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-14-c1.mp3",
-  "text": "mengembuskan napas panjang",
+  "text": "mengembuskan napas",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-14-c2.mp3",
-  "text": "mengembuskan napas terakhir",
+  "text": "mengembuskan napas pelan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-14-c3.mp3",
-  "text": "mengembuskan kabar",
+  "text": "mengembuskan napas lewat mulut",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-14-c4.mp3",
+  "text": "mengembuskan napas panjang",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-15-c1.mp3",
-  "text": "batuk pilek",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-15-c2.mp3",
   "text": "obat batuk",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
+  "file": "vid-15-c2.mp3",
+  "text": "batuk malam hari",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
   "file": "vid-15-c3.mp3",
-  "text": "batuk kering",
+  "text": "batuk terus",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-15-c4.mp3",
-  "text": "batuk-batuk",
+  "text": "batuk dan demam",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-16-c1.mp3",
-  "text": "mulut manis",
+  "text": "buka mulut",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -387,14 +429,7 @@
  {
   "dir": "colloc-id",
   "file": "vid-16-c3.mp3",
-  "text": "dari mulut ke mulut",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-16-c4.mp3",
-  "text": "mulut ember",
+  "text": "bau mulut",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -408,21 +443,21 @@
  {
   "dir": "colloc-id",
   "file": "vid-17-c2.mp3",
-  "text": "dokter gigi",
+  "text": "sakit gigi",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-17-c3.mp3",
-  "text": "gigi palsu",
+  "text": "dokter gigi",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-17-c4.mp3",
-  "text": "masuk gigi satu",
+  "text": "gigi putih",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -436,63 +471,70 @@
  {
   "dir": "colloc-id",
   "file": "vid-18-c2.mp3",
-  "text": "perut kembung",
+  "text": "perut besar",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-18-c3.mp3",
-  "text": "perut buncit",
+  "text": "perut lapar",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-18-c4.mp3",
-  "text": "isi perut",
+  "text": "perut kenyang",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-19-c1.mp3",
-  "text": "asam lambung",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-19-c2.mp3",
   "text": "sakit lambung",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
+  "file": "vid-19-c2.mp3",
+  "text": "cek lambung",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
   "file": "vid-19-c3.mp3",
-  "text": "lambung kapal",
+  "text": "lambung sehat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-20-c1.mp3",
-  "text": "usus buntu",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-20-c2.mp3",
   "text": "usus besar",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
+  "file": "vid-20-c2.mp3",
+  "text": "usus kecil",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
   "file": "vid-20-c3.mp3",
-  "text": "usus halus",
+  "text": "sakit usus",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-20-c4.mp3",
+  "text": "cek usus",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -506,21 +548,21 @@
  {
   "dir": "colloc-id",
   "file": "vid-21-c2.mp3",
-  "text": "makan angin",
+  "text": "makan malam",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-21-c3.mp3",
-  "text": "makan waktu",
+  "text": "makan di rumah",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-21-c4.mp3",
-  "text": "makan hati",
+  "text": "makan bareng teman",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -534,14 +576,14 @@
  {
   "dir": "colloc-id",
   "file": "vid-22-c2.mp3",
-  "text": "minuman dingin",
+  "text": "minum teh",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-22-c3.mp3",
-  "text": "minum-minum",
+  "text": "minum air",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -555,49 +597,49 @@
  {
   "dir": "colloc-id",
   "file": "vid-23-c1.mp3",
-  "text": "mengunyah permen karet",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-23-c2.mp3",
   "text": "mengunyah pelan-pelan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
+  "file": "vid-23-c2.mp3",
+  "text": "mengunyah makanan",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
   "file": "vid-23-c3.mp3",
-  "text": "mengunyah informasi",
+  "text": "mengunyah nasi",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-24-c1.mp3",
-  "text": "menelan ludah",
+  "text": "menelan obat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-24-c2.mp3",
-  "text": "menelan biaya",
+  "text": "menelan air",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-24-c3.mp3",
-  "text": "menelan mentah-mentah",
+  "text": "sakit menelan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-24-c4.mp3",
-  "text": "menelan obat",
+  "text": "susah menelan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -611,14 +653,21 @@
  {
   "dir": "colloc-id",
   "file": "vid-25-c2.mp3",
-  "text": "lapar mata",
+  "text": "sudah lapar",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-25-c3.mp3",
-  "text": "kelaparan",
+  "text": "lapar malam-malam",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-25-c4.mp3",
+  "text": "lapar di jalan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -639,175 +688,161 @@
  {
   "dir": "colloc-id",
   "file": "vid-26-c3.mp3",
-  "text": "kenyang pengalaman",
+  "text": "belum kenyang",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-27-c1.mp3",
-  "text": "kepala sekolah",
+  "text": "kepala besar",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-27-c2.mp3",
-  "text": "kepala batu",
+  "text": "kepala sekolah",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-27-c3.mp3",
-  "text": "kepala bagian",
+  "text": "kepala kantor",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-27-c4.mp3",
-  "text": "kepala dingin",
+  "text": "kepala panas",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-28-c1.mp3",
-  "text": "otak udang",
+  "text": "otak kanan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-28-c2.mp3",
-  "text": "cuci otak",
+  "text": "otak kiri",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-28-c3.mp3",
-  "text": "peras otak",
+  "text": "otak sehat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-28-c4.mp3",
-  "text": "otak bisnis",
+  "text": "pakai otak",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-29-c1.mp3",
-  "text": "saraf kejepit",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-29-c2.mp3",
   "text": "dokter saraf",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
-  "file": "vid-29-c3.mp3",
-  "text": "urat saraf",
+  "file": "vid-29-c2.mp3",
+  "text": "sakit saraf",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
-  "file": "vid-29-c4.mp3",
-  "text": "saraf tegang",
+  "file": "vid-29-c3.mp3",
+  "text": "cek saraf",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-30-c1.mp3",
-  "text": "berpikir positif",
+  "text": "berpikir baik-baik",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-30-c2.mp3",
-  "text": "berpikir dua kali",
+  "text": "berpikir cepat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-30-c3.mp3",
-  "text": "berpikir keras",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-30-c4.mp3",
-  "text": "cara berpikir",
+  "text": "berpikir dulu",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-31-c1.mp3",
-  "text": "ingat-ingat",
+  "text": "ingat nama",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-31-c2.mp3",
-  "text": "kalau nggak salah ingat",
+  "text": "ingat jalan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-31-c3.mp3",
-  "text": "ingat umur",
+  "text": "masih ingat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-31-c4.mp3",
-  "text": "tanda ingat",
+  "text": "tidak ingat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-32-c1.mp3",
-  "text": "lupa diri",
+  "text": "lupa nama",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-32-c2.mp3",
-  "text": "lupa waktu",
+  "text": "lupa jalan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-32-c3.mp3",
-  "text": "lupa password",
+  "text": "lupa bawa",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-32-c4.mp3",
-  "text": "pelupa",
+  "text": "lupa waktu",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -821,7 +856,7 @@
  {
   "dir": "colloc-id",
   "file": "vid-33-c2.mp3",
-  "text": "jam tidur",
+  "text": "tidur cepat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -835,28 +870,35 @@
  {
   "dir": "colloc-id",
   "file": "vid-33-c4.mp3",
-  "text": "ketiduran",
+  "text": "tidur lagi",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-34-c1.mp3",
-  "text": "pusing tujuh keliling",
+  "text": "pusing banget",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-34-c2.mp3",
-  "text": "bikin pusing",
+  "text": "kepala pusing",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-34-c3.mp3",
-  "text": "pusing mikirin kerjaan",
+  "text": "agak pusing",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-34-c4.mp3",
+  "text": "pusing di kantor",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -870,126 +912,133 @@
  {
   "dir": "colloc-id",
   "file": "vid-35-c2.mp3",
-  "text": "bikin sakit kepala",
+  "text": "sakit kepala hari ini",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-35-c3.mp3",
-  "text": "sakit kepala sebelah",
+  "text": "sakit kepala lagi",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-36-c1.mp3",
-  "text": "tulang punggung",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-36-c2.mp3",
-  "text": "banting tulang",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-36-c3.mp3",
   "text": "tulang ikan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
+  "file": "vid-36-c2.mp3",
+  "text": "tulang ayam",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-36-c3.mp3",
+  "text": "tulang kecil",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
   "file": "vid-36-c4.mp3",
-  "text": "patah tulang",
+  "text": "sakit tulang",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-37-c1.mp3",
-  "text": "nyeri sendi",
+  "text": "sakit sendi",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-37-c2.mp3",
-  "text": "sendi lutut",
+  "text": "sendi kaki",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-37-c3.mp3",
-  "text": "sendi kehidupan",
+  "text": "sendi tangan",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-37-c4.mp3",
+  "text": "cek sendi",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-38-c1.mp3",
-  "text": "leher baju",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-38-c2.mp3",
   "text": "sakit leher",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
+  "file": "vid-38-c2.mp3",
+  "text": "leher panjang",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
   "file": "vid-38-c3.mp3",
-  "text": "utang sampai leher",
+  "text": "leher baju",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-39-c1.mp3",
-  "text": "bahu-membahu",
+  "text": "sakit bahu",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-39-c2.mp3",
-  "text": "bahu jalan",
+  "text": "bahu kanan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-39-c3.mp3",
-  "text": "angkat bahu",
+  "text": "bahu kiri",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-39-c4.mp3",
-  "text": "bahu pegal",
+  "text": "tas di bahu",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-40-c1.mp3",
-  "text": "tas punggung",
+  "text": "sakit punggung",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-40-c2.mp3",
-  "text": "sakit punggung",
+  "text": "tas punggung",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1010,91 +1059,105 @@
  {
   "dir": "colloc-id",
   "file": "vid-41-c2.mp3",
-  "text": "ukuran pinggang",
+  "text": "pinggang kecil",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-41-c3.mp3",
-  "text": "tolak pinggang",
+  "text": "pinggang kanan",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-41-c4.mp3",
+  "text": "pinggang capek",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-42-c1.mp3",
-  "text": "bertekuk lutut",
+  "text": "sakit lutut",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-42-c2.mp3",
-  "text": "lutut lemas",
+  "text": "lutut kanan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-42-c3.mp3",
-  "text": "sampai lutut",
+  "text": "lutut kiri",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-42-c4.mp3",
+  "text": "lutut capek",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-43-c1.mp3",
-  "text": "berdiri sendiri",
+  "text": "berdiri di depan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-43-c2.mp3",
-  "text": "berdiri tegak",
+  "text": "berdiri di belakang",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-43-c3.mp3",
-  "text": "bulu kuduk berdiri",
+  "text": "berdiri lama",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-43-c4.mp3",
-  "text": "berdiri antre",
+  "text": "berdiri di sini",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-44-c1.mp3",
-  "text": "tempat duduk",
+  "text": "duduk di sini",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-44-c2.mp3",
-  "text": "duduk manis",
+  "text": "tempat duduk",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-44-c3.mp3",
-  "text": "duduk bareng",
+  "text": "duduk di depan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-44-c4.mp3",
-  "text": "duduk santai",
+  "text": "duduk dulu",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1108,21 +1171,21 @@
  {
   "dir": "colloc-id",
   "file": "vid-45-c2.mp3",
-  "text": "berjalan lancar",
+  "text": "berjalan pelan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-45-c3.mp3",
-  "text": "berjalan-jalan",
+  "text": "berjalan cepat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-45-c4.mp3",
-  "text": "sambil berjalan",
+  "text": "berjalan ke toko",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1136,70 +1199,70 @@
  {
   "dir": "colloc-id",
   "file": "vid-46-c2.mp3",
-  "text": "berlari dari masalah",
+  "text": "berlari cepat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-46-c3.mp3",
-  "text": "berlari kencang",
+  "text": "berlari ke kantor",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-47-c1.mp3",
-  "text": "patah hati",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-47-c2.mp3",
-  "text": "patah semangat",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-47-c3.mp3",
-  "text": "patah-patah",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-47-c4.mp3",
   "text": "patah tulang",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
+  "file": "vid-47-c2.mp3",
+  "text": "kaki patah",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-47-c3.mp3",
+  "text": "tangan patah",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-47-c4.mp3",
+  "text": "patah hati",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
   "file": "vid-48-c1.mp3",
-  "text": "mata uang",
+  "text": "sakit mata",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-48-c2.mp3",
-  "text": "mata pelajaran",
+  "text": "mata merah",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-48-c3.mp3",
-  "text": "mata-mata",
+  "text": "mata besar",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-48-c4.mp3",
-  "text": "mata duitan",
+  "text": "mata kanan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1213,35 +1276,49 @@
  {
   "dir": "colloc-id",
   "file": "vid-49-c2.mp3",
-  "text": "kurang cahaya",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-49-c3.mp3",
   "text": "cahaya lampu",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
+  "file": "vid-49-c3.mp3",
+  "text": "banyak cahaya",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-49-c4.mp3",
+  "text": "cahaya pagi",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
   "file": "vid-50-c1.mp3",
-  "text": "air mata buaya",
+  "text": "air mata keluar",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-50-c2.mp3",
-  "text": "air mata bahagia",
+  "text": "banyak air mata",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-50-c3.mp3",
-  "text": "menahan air mata",
+  "text": "air mata di wajah",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-50-c4.mp3",
+  "text": "air mata panas",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1255,14 +1332,21 @@
  {
   "dir": "colloc-id",
   "file": "vid-51-c2.mp3",
-  "text": "melihat pemandangan",
+  "text": "melihat ke depan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-51-c3.mp3",
-  "text": "melihat sisi positif",
+  "text": "melihat teman",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-51-c4.mp3",
+  "text": "melihat dokter",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1276,97 +1360,90 @@
  {
   "dir": "colloc-id",
   "file": "vid-52-c2.mp3",
-  "text": "menonton film di bioskop",
+  "text": "menonton film",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-52-c3.mp3",
-  "text": "menonton konser",
+  "text": "menonton bola",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-52-c4.mp3",
-  "text": "penonton",
+  "text": "menonton di rumah",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-53-c1.mp3",
-  "text": "membaca berita",
+  "text": "membaca buku",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-53-c2.mp3",
-  "text": "membaca situasi",
+  "text": "membaca di malam hari",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-53-c3.mp3",
-  "text": "membaca pikiran",
+  "text": "membaca pelan-pelan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-53-c4.mp3",
-  "text": "suka membaca",
+  "text": "membaca lagi",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-54-c1.mp3",
-  "text": "tanpa berkedip",
+  "text": "berkedip cepat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-54-c2.mp3",
-  "text": "lampu berkedip",
+  "text": "mata berkedip",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-54-c3.mp3",
-  "text": "kedip mata",
+  "text": "lampu berkedip",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-55-c1.mp3",
-  "text": "terang-terangan",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-55-c2.mp3",
-  "text": "terang bulan",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-55-c3.mp3",
   "text": "lampu terang",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
-  "file": "vid-55-c4.mp3",
+  "file": "vid-55-c2.mp3",
+  "text": "kamar terang",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-55-c3.mp3",
   "text": "sudah terang",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
@@ -1374,49 +1451,56 @@
  {
   "dir": "colloc-id",
   "file": "vid-56-c1.mp3",
-  "text": "gelap gulita",
+  "text": "sudah gelap",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-56-c2.mp3",
-  "text": "warna gelap",
+  "text": "kamar gelap",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-56-c3.mp3",
-  "text": "pasar gelap",
+  "text": "warna gelap",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-56-c4.mp3",
-  "text": "mati lampu, gelap",
+  "text": "malam gelap",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-57-c1.mp3",
-  "text": "batu ginjal",
+  "text": "sakit ginjal",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-57-c2.mp3",
-  "text": "gagal ginjal",
+  "text": "ginjal sehat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-57-c3.mp3",
-  "text": "ginjal sehat",
+  "text": "cek ginjal",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-57-c4.mp3",
+  "text": "dokter ginjal",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1437,42 +1521,42 @@
  {
   "dir": "colloc-id",
   "file": "vid-58-c3.mp3",
-  "text": "mati air",
+  "text": "air dingin",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-58-c4.mp3",
-  "text": "air terjun",
+  "text": "air minum",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-59-c1.mp3",
-  "text": "toilet umum",
+  "text": "toilet di mana",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-59-c2.mp3",
-  "text": "kertas toilet",
+  "text": "toilet laki-laki",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-59-c3.mp3",
-  "text": "toilet duduk",
+  "text": "toilet perempuan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-59-c4.mp3",
-  "text": "toilet jongkok",
+  "text": "toilet bersih",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1486,7 +1570,7 @@
  {
   "dir": "colloc-id",
   "file": "vid-60-c2.mp3",
-  "text": "buang air besar",
+  "text": "sakit buang air kecil",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1500,21 +1584,28 @@
  {
   "dir": "colloc-id",
   "file": "vid-61-c1.mp3",
-  "text": "kencing manis",
+  "text": "mau kencing",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-61-c2.mp3",
-  "text": "tahan kencing",
+  "text": "sakit kencing",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-61-c3.mp3",
-  "text": "kencing di celana",
+  "text": "kencing di toilet",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-61-c4.mp3",
+  "text": "kencing malam hari",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1528,21 +1619,21 @@
  {
   "dir": "colloc-id",
   "file": "vid-62-c2.mp3",
-  "text": "haus ilmu",
+  "text": "sudah haus",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-62-c3.mp3",
-  "text": "haus perhatian",
+  "text": "haus, mau minum",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-62-c4.mp3",
-  "text": "pelepas haus",
+  "text": "haus di jalan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1556,14 +1647,21 @@
  {
   "dir": "colloc-id",
   "file": "vid-63-c2.mp3",
-  "text": "bebas kuman",
+  "text": "kuman di tangan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-63-c3.mp3",
-  "text": "kuman penyakit",
+  "text": "kuman di air",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-63-c4.mp3",
+  "text": "tidak ada kuman",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1577,98 +1675,98 @@
  {
   "dir": "colloc-id",
   "file": "vid-64-c2.mp3",
-  "text": "demam panggung",
+  "text": "demam dan batuk",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-64-c3.mp3",
-  "text": "demam K-pop",
+  "text": "obat demam",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-64-c4.mp3",
-  "text": "demam berdarah",
+  "text": "anak demam",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-65-c1.mp3",
-  "text": "pilek berat",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-65-c2.mp3",
   "text": "obat pilek",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
+  "file": "vid-65-c2.mp3",
+  "text": "pilek lagi",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
   "file": "vid-65-c3.mp3",
-  "text": "batuk pilek",
+  "text": "pilek dan batuk",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-66-c1.mp3",
-  "text": "obat nyamuk",
+  "text": "beli obat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-66-c2.mp3",
-  "text": "obat kangen",
+  "text": "toko obat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-66-c3.mp3",
-  "text": "obat batuk",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-66-c4.mp3",
   "text": "minum obat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
-  "file": "vid-67-c1.mp3",
-  "text": "sakit hati",
+  "file": "vid-66-c4.mp3",
+  "text": "obat dari dokter",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
-  "file": "vid-67-c2.mp3",
+  "file": "vid-67-c1.mp3",
   "text": "rumah sakit",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
+  "file": "vid-67-c2.mp3",
+  "text": "sakit lagi",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
   "file": "vid-67-c3.mp3",
-  "text": "izin sakit",
+  "text": "sakit banget",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-67-c4.mp3",
-  "text": "sakit-sakitan",
+  "text": "sakit hati",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1696,7 +1794,7 @@
  {
   "dir": "colloc-id",
   "file": "vid-68-c4.mp3",
-  "text": "kurang sehat",
+  "text": "badan sehat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1717,7 +1815,14 @@
  {
   "dir": "colloc-id",
   "file": "vid-69-c3.mp3",
-  "text": "sembuh total",
+  "text": "belum sembuh",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-69-c4.mp3",
+  "text": "sembuh dari sakit",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1738,14 +1843,14 @@
  {
   "dir": "colloc-id",
   "file": "vid-70-c3.mp3",
-  "text": "tempat istirahat",
+  "text": "istirahat dulu",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-70-c4.mp3",
-  "text": "istirahat dulu",
+  "text": "istirahat di rumah",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1759,14 +1864,21 @@
  {
   "dir": "colloc-id",
   "file": "vid-71-c2.mp3",
-  "text": "waktunya minum obat",
+  "text": "sudah minum obat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-71-c3.mp3",
-  "text": "minum obat teratur",
+  "text": "minum obat pagi",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-71-c4.mp3",
+  "text": "minum obat malam",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1780,14 +1892,21 @@
  {
   "dir": "colloc-id",
   "file": "vid-72-c2.mp3",
-  "text": "toilet laki-laki",
+  "text": "teman laki-laki",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-72-c3.mp3",
-  "text": "laki-laki sejati",
+  "text": "toilet laki-laki",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-72-c4.mp3",
+  "text": "baju laki-laki",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1814,6 +1933,13 @@
  },
  {
   "dir": "colloc-id",
+  "file": "vid-73-c4.mp3",
+  "text": "baju perempuan",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
   "file": "vid-74-c1.mp3",
   "text": "bayi laki-laki",
   "voice": "id-ID-GadisNeural",
@@ -1822,14 +1948,21 @@
  {
   "dir": "colloc-id",
   "file": "vid-74-c2.mp3",
-  "text": "popok bayi",
+  "text": "bayi perempuan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-74-c3.mp3",
-  "text": "kulit bayi",
+  "text": "bayi kecil",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-74-c4.mp3",
+  "text": "bayi tidur",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1850,56 +1983,63 @@
  {
   "dir": "colloc-id",
   "file": "vid-75-c3.mp3",
-  "text": "hamil muda",
+  "text": "hamil dua bulan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-75-c4.mp3",
-  "text": "hamil tua",
+  "text": "istri hamil",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-76-c1.mp3",
-  "text": "tanggal lahir",
+  "text": "lahir di Taiwan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-76-c2.mp3",
-  "text": "lahir dan besar di sini",
+  "text": "lahir di sini",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-76-c3.mp3",
-  "text": "mohon maaf lahir dan batin",
+  "text": "tanggal lahir",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-76-c4.mp3",
+  "text": "lahir tahun berapa",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-77-c1.mp3",
-  "text": "cuti melahirkan",
+  "text": "melahirkan anak",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-77-c2.mp3",
-  "text": "melahirkan ide",
+  "text": "melahirkan di rumah sakit",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-77-c3.mp3",
-  "text": "melahirkan normal",
+  "text": "sudah melahirkan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1913,70 +2053,77 @@
  {
   "dir": "colloc-id",
   "file": "vid-78-c2.mp3",
-  "text": "tumbuh gigi",
+  "text": "tumbuh cepat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-78-c3.mp3",
-  "text": "bisnis tumbuh",
+  "text": "tumbuh tinggi",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-78-c4.mp3",
-  "text": "tumbuh kembang",
+  "text": "tumbuh gigi",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-79-c1.mp3",
-  "text": "bahasa tubuh",
+  "text": "tubuh sehat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-79-c2.mp3",
-  "text": "seluruh tubuh",
+  "text": "tubuh besar",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-79-c3.mp3",
-  "text": "jaga tubuh",
+  "text": "tubuh kecil",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-79-c4.mp3",
+  "text": "tubuh panas",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-80-c1.mp3",
-  "text": "kulit kering",
+  "text": "kulit putih",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-80-c2.mp3",
-  "text": "tas kulit",
+  "text": "kulit merah",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-80-c3.mp3",
-  "text": "kulit pisang",
+  "text": "sakit kulit",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-80-c4.mp3",
-  "text": "warna kulit",
+  "text": "kulit ayam",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -1990,49 +2137,49 @@
  {
   "dir": "colloc-id",
   "file": "vid-81-c2.mp3",
-  "text": "wajah baru",
+  "text": "wajah merah",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-81-c3.mp3",
-  "text": "wajah cemberut",
+  "text": "wajah bayi",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-81-c4.mp3",
-  "text": "masker wajah",
+  "text": "wajah baru",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-82-c1.mp3",
-  "text": "tipis telinga",
+  "text": "sakit telinga",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-82-c2.mp3",
-  "text": "pasang telinga",
+  "text": "telinga kanan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-82-c3.mp3",
-  "text": "korek telinga",
+  "text": "telinga kiri",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-82-c4.mp3",
-  "text": "sakit telinga",
+  "text": "telinga besar",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -2046,175 +2193,182 @@
  {
   "dir": "colloc-id",
   "file": "vid-83-c2.mp3",
-  "text": "buah tangan",
+  "text": "tangan kiri",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-83-c3.mp3",
-  "text": "angkat tangan",
+  "text": "cuci tangan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-83-c4.mp3",
-  "text": "campur tangan",
+  "text": "sakit tangan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-84-c1.mp3",
-  "text": "jari manis",
+  "text": "jari kecil",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-84-c2.mp3",
-  "text": "jari telunjuk",
+  "text": "jari kaki",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-84-c3.mp3",
-  "text": "ibu jari",
+  "text": "jari tangan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-84-c4.mp3",
-  "text": "sidik jari",
+  "text": "sakit jari",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-85-c1.mp3",
-  "text": "kaki lima",
+  "text": "kaki kanan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-85-c2.mp3",
-  "text": "jalan kaki",
+  "text": "kaki kiri",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-85-c3.mp3",
-  "text": "kaki gunung",
+  "text": "jalan kaki",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-85-c4.mp3",
-  "text": "kaki tangan",
+  "text": "sakit kaki",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-86-c1.mp3",
-  "text": "menyentuh hati",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-86-c2.mp3",
   "text": "jangan menyentuh",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
+  "file": "vid-86-c2.mp3",
+  "text": "menyentuh HP",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
   "file": "vid-86-c3.mp3",
-  "text": "menyentuh layar",
+  "text": "menyentuh air",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-86-c4.mp3",
+  "text": "menyentuh tangan",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-87-c1.mp3",
-  "text": "merasa bersalah",
+  "text": "merasa sehat",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-87-c2.mp3",
-  "text": "merasa nyaman",
+  "text": "merasa capek",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-87-c3.mp3",
-  "text": "merasa kangen",
+  "text": "merasa senang",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-87-c4.mp3",
-  "text": "merasa nggak enak",
+  "text": "merasa dingin",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-88-c1.mp3",
-  "text": "cuaca panas",
+  "text": "hari panas",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-88-c2.mp3",
-  "text": "panas dalam",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-88-c3.mp3",
-  "text": "panas hati",
-  "voice": "id-ID-GadisNeural",
-  "alt": "id-ID-ArdiNeural"
- },
- {
-  "dir": "colloc-id",
-  "file": "vid-88-c4.mp3",
   "text": "air panas",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
+  "file": "vid-88-c3.mp3",
+  "text": "kopi panas",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
+  "file": "vid-88-c4.mp3",
+  "text": "badan panas",
+  "voice": "id-ID-GadisNeural",
+  "alt": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "colloc-id",
   "file": "vid-89-c1.mp3",
-  "text": "minuman dingin",
+  "text": "air dingin",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-89-c2.mp3",
-  "text": "kepala dingin",
+  "text": "minuman dingin",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
  {
   "dir": "colloc-id",
   "file": "vid-89-c3.mp3",
-  "text": "sikap dingin",
+  "text": "kamar dingin",
   "voice": "id-ID-GadisNeural",
   "alt": "id-ID-ArdiNeural"
  },
@@ -2228,70 +2382,77 @@
  {
   "dir": "colloc-ja",
   "file": "vja-01-c1.mp3",
-  "text": "心臓が強い",
+  "text": "心臓が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-01-c2.mp3",
-  "text": "心臓に悪い",
+  "text": "心臓の病気",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-01-c3.mp3",
-  "text": "心臓がドキドキする",
+  "text": "心臓を見てもらう",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-01-c4.mp3",
-  "text": "心臓の手術",
+  "text": "心臓にいい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-02-c1.mp3",
-  "text": "血がつながる",
+  "text": "血が出る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-02-c2.mp3",
-  "text": "血の気が多い",
+  "text": "赤い血",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-02-c3.mp3",
-  "text": "血の検査",
+  "text": "血が多い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-03-c1.mp3",
-  "text": "血管が切れそう",
+  "text": "血管が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-03-c2.mp3",
-  "text": "血管年齢",
+  "text": "血管が大きい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-03-c3.mp3",
-  "text": "細い血管",
+  "text": "血管が見える",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-03-c4.mp3",
+  "text": "血管の病気",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -2305,209 +2466,244 @@
  {
   "dir": "colloc-ja",
   "file": "vja-04-c2.mp3",
-  "text": "血圧を測る",
+  "text": "血圧を見る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-04-c3.mp3",
-  "text": "血圧が上がる",
+  "text": "血圧の薬",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-04-c4.mp3",
+  "text": "朝、血圧を見る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-05-c1.mp3",
-  "text": "時間が流れる",
+  "text": "水が流れる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-05-c2.mp3",
-  "text": "噂が流れる",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-05-c3.mp3",
   "text": "音楽が流れる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-05-c3.mp3",
+  "text": "時間が流れる",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-05-c4.mp3",
-  "text": "汗が流れる",
+  "text": "川が流れる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-06-c1.mp3",
-  "text": "鼻血が出る",
+  "text": "鼻から血が出る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-06-c2.mp3",
-  "text": "ちょっと血が出る",
+  "text": "指から血が出る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-06-c3.mp3",
-  "text": "歯ぐきから血が出る",
+  "text": "足から血が出る",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-06-c4.mp3",
+  "text": "ちょっと血が出る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-07-c1.mp3",
-  "text": "胸がドキドキする",
+  "text": "心臓がドキドキする",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-07-c2.mp3",
-  "text": "面接でドキドキする",
+  "text": "テストでドキドキする",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-07-c3.mp3",
-  "text": "ドキドキワクワク",
+  "text": "デートでドキドキする",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-07-c4.mp3",
+  "text": "朝からドキドキする",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-08-c1.mp3",
-  "text": "鼻が高い",
+  "text": "鼻が大きい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-08-c2.mp3",
-  "text": "鼻につく",
+  "text": "鼻が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-08-c3.mp3",
-  "text": "目と鼻の先",
+  "text": "鼻が赤い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-08-c4.mp3",
-  "text": "鼻水",
+  "text": "鼻水が出る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-09-c1.mp3",
-  "text": "のどが渇く",
+  "text": "のどが痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-09-c2.mp3",
-  "text": "のど飴",
+  "text": "のどにいいお茶",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-09-c3.mp3",
-  "text": "のど自慢",
+  "text": "のどを見てもらう",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-09-c4.mp3",
-  "text": "のどから手が出るほど",
+  "text": "のどが痛くて、薬を飲む",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-10-c1.mp3",
-  "text": "肺活量",
+  "text": "肺が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-10-c2.mp3",
-  "text": "肺炎",
+  "text": "肺の病気",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-10-c3.mp3",
-  "text": "肺に悪い",
+  "text": "肺にいい",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-10-c4.mp3",
+  "text": "肺を見てもらう",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-11-c1.mp3",
-  "text": "息抜き",
+  "text": "息が白い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-11-c2.mp3",
-  "text": "息が合う",
+  "text": "息を止める",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-11-c3.mp3",
-  "text": "ため息をつく",
+  "text": "大きい息",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-11-c4.mp3",
-  "text": "息が苦しい",
+  "text": "息が長い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-12-c1.mp3",
-  "text": "たばこを吸う",
+  "text": "空気を吸う",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-12-c2.mp3",
-  "text": "外の空気を吸う",
+  "text": "たばこを吸う",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-12-c3.mp3",
+  "text": "外で空気を吸う",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-12-c4.mp3",
   "text": "ストローで吸う",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
@@ -2515,84 +2711,98 @@
  {
   "dir": "colloc-ja",
   "file": "vja-13-c1.mp3",
-  "text": "弱音を吐く",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-13-c2.mp3",
-  "text": "吐き気がする",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-13-c3.mp3",
   "text": "息を吐く",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-13-c2.mp3",
+  "text": "ゆっくり吐く",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-13-c3.mp3",
+  "text": "食べたあとに吐く",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-13-c4.mp3",
+  "text": "朝、吐く",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-14-c1.mp3",
-  "text": "せき止め",
+  "text": "夜、せきが出る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-14-c2.mp3",
-  "text": "せきが止まらない",
+  "text": "朝、せきが出る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-14-c3.mp3",
-  "text": "せきばらい",
+  "text": "せきが出て、熱がある",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-14-c4.mp3",
+  "text": "ずっとせきが出る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-15-c1.mp3",
-  "text": "口が軽い",
+  "text": "口を開ける",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-15-c2.mp3",
-  "text": "口に合う",
+  "text": "口を閉める",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-15-c3.mp3",
-  "text": "口が悪い",
+  "text": "口が大きい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-15-c4.mp3",
-  "text": "口コミ",
+  "text": "口が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-16-c1.mp3",
-  "text": "歯を磨く",
+  "text": "歯みがき",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-16-c2.mp3",
-  "text": "歯ブラシ",
+  "text": "歯が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -2606,105 +2816,112 @@
  {
   "dir": "colloc-ja",
   "file": "vja-16-c4.mp3",
-  "text": "歯が立たない",
+  "text": "歯が白い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-17-c1.mp3",
-  "text": "おなかがすく",
+  "text": "おなかが痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-17-c2.mp3",
-  "text": "おなかを壊す",
+  "text": "おなかが大きい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-17-c3.mp3",
-  "text": "おなかが出る",
+  "text": "おなかにいい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-17-c4.mp3",
-  "text": "おなかの調子",
+  "text": "おなかの薬",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-18-c1.mp3",
-  "text": "胃薬",
+  "text": "胃が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-18-c2.mp3",
-  "text": "胃にやさしい",
+  "text": "胃の薬",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-18-c3.mp3",
-  "text": "胃がもたれる",
+  "text": "胃の病気",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-18-c4.mp3",
+  "text": "胃にいい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-19-c1.mp3",
-  "text": "食べ放題",
+  "text": "ご飯を食べる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-19-c2.mp3",
-  "text": "食べすぎる",
+  "text": "友達と食べる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-19-c3.mp3",
-  "text": "食べ歩き",
+  "text": "家で食べる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-19-c4.mp3",
-  "text": "食べてみる",
+  "text": "外で食べる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-20-c1.mp3",
-  "text": "飲み会",
+  "text": "お茶を飲む",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-20-c2.mp3",
-  "text": "飲み物",
+  "text": "水を飲む",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-20-c3.mp3",
-  "text": "飲み放題",
+  "text": "コーヒーを飲む",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -2725,42 +2942,49 @@
  {
   "dir": "colloc-ja",
   "file": "vja-21-c2.mp3",
-  "text": "よくかんで食べる",
+  "text": "よくかむ",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-21-c3.mp3",
-  "text": "鼻をかむ",
+  "text": "ゆっくりかんで食べる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-21-c4.mp3",
-  "text": "舌をかむ",
+  "text": "鼻をかむ",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-22-c1.mp3",
-  "text": "ちょっとおなかがすいた",
+  "text": "おなかがすいた",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-22-c2.mp3",
-  "text": "おなかがすいて死にそう",
+  "text": "朝、おなかがすく",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-22-c3.mp3",
-  "text": "おなかがすくころ",
+  "text": "夜、おなかがすく",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-22-c4.mp3",
+  "text": "おなかがすいて、ご飯を食べる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -2774,14 +2998,14 @@
  {
   "dir": "colloc-ja",
   "file": "vja-23-c2.mp3",
-  "text": "胸がいっぱい",
+  "text": "ご飯でおなかがいっぱい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-23-c3.mp3",
-  "text": "頭がいっぱい",
+  "text": "おなかがいっぱいで、眠い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -2795,70 +3019,70 @@
  {
   "dir": "colloc-ja",
   "file": "vja-24-c2.mp3",
-  "text": "頭に来る",
+  "text": "頭が大きい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-24-c3.mp3",
-  "text": "頭を下げる",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-24-c4.mp3",
   "text": "頭を使う",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-24-c4.mp3",
+  "text": "頭を洗う",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-25-c1.mp3",
-  "text": "脳トレ",
+  "text": "脳の病気",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-25-c2.mp3",
-  "text": "脳みそ",
+  "text": "脳にいい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-25-c3.mp3",
-  "text": "脳を休める",
+  "text": "脳を使う",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-26-c1.mp3",
-  "text": "考え方",
+  "text": "よく考える",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-26-c2.mp3",
-  "text": "考えておく",
+  "text": "もう少し考える",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-26-c3.mp3",
-  "text": "考えすぎ",
+  "text": "仕事のことを考える",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-26-c4.mp3",
-  "text": "よく考える",
+  "text": "家族のことを考える",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -2872,7 +3096,7 @@
  {
   "dir": "colloc-ja",
   "file": "vja-27-c2.mp3",
-  "text": "単語を覚える",
+  "text": "漢字を覚える",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -2886,364 +3110,392 @@
  {
   "dir": "colloc-ja",
   "file": "vja-27-c4.mp3",
-  "text": "覚えていますか",
+  "text": "道を覚える",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-28-c1.mp3",
-  "text": "忘れ物",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-28-c2.mp3",
-  "text": "時間を忘れる",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-28-c3.mp3",
-  "text": "忘れっぽい",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-28-c4.mp3",
   "text": "傘を忘れる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-28-c2.mp3",
+  "text": "名前を忘れる",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-28-c3.mp3",
+  "text": "宿題を忘れる",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-28-c4.mp3",
+  "text": "時間を忘れる",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-29-c1.mp3",
-  "text": "寝坊する",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-29-c2.mp3",
-  "text": "寝不足",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-29-c3.mp3",
-  "text": "昼寝",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-29-c4.mp3",
   "text": "早く寝る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-29-c2.mp3",
+  "text": "もう寝る",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-29-c3.mp3",
+  "text": "十時に寝る",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-29-c4.mp3",
+  "text": "昼まで寝る",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-30-c1.mp3",
-  "text": "眠くなる",
+  "text": "とても眠い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-30-c2.mp3",
-  "text": "眠そう",
+  "text": "朝は眠い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-30-c3.mp3",
-  "text": "眠気覚まし",
+  "text": "眠くなる",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-30-c4.mp3",
+  "text": "仕事中、眠い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-31-c1.mp3",
-  "text": "頭が痛い問題",
+  "text": "朝から頭が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-31-c2.mp3",
-  "text": "考えると頭が痛い",
+  "text": "頭が痛くて、薬を飲む",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-31-c3.mp3",
-  "text": "頭痛薬",
+  "text": "頭が痛くて、会社を休む",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-31-c4.mp3",
+  "text": "今日は頭が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-32-c1.mp3",
-  "text": "骨が折れる",
+  "text": "骨が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-32-c2.mp3",
-  "text": "骨を折る",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-32-c3.mp3",
-  "text": "骨のある人",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-32-c4.mp3",
   "text": "魚の骨",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-32-c3.mp3",
+  "text": "犬の骨",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-32-c4.mp3",
+  "text": "骨の病気",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-33-c1.mp3",
-  "text": "首になる",
+  "text": "首が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-33-c2.mp3",
-  "text": "首をかしげる",
+  "text": "首が長い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-33-c3.mp3",
-  "text": "首を長くして待つ",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-33-c4.mp3",
-  "text": "手首",
+  "text": "首が寒い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-34-c1.mp3",
-  "text": "肩がこる",
+  "text": "肩が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-34-c2.mp3",
-  "text": "肩を持つ",
+  "text": "肩が大きい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-34-c3.mp3",
-  "text": "肩書き",
+  "text": "右の肩",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-34-c4.mp3",
-  "text": "肩の荷が下りる",
+  "text": "左の肩",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-35-c1.mp3",
-  "text": "背中を押す",
+  "text": "背中が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-35-c2.mp3",
-  "text": "背中を向ける",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-35-c3.mp3",
   "text": "背中がかゆい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-35-c3.mp3",
+  "text": "背中が大きい",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-36-c1.mp3",
-  "text": "腰が低い",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-36-c2.mp3",
-  "text": "腰を下ろす",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-36-c3.mp3",
-  "text": "本腰を入れる",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-36-c4.mp3",
   "text": "腰が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-36-c2.mp3",
+  "text": "腰が痛くて、仕事を休む",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-36-c3.mp3",
+  "text": "腰を見てもらう",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-37-c1.mp3",
-  "text": "ひざまくら",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-37-c2.mp3",
-  "text": "ひざを打つ",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-37-c3.mp3",
   "text": "ひざが痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-37-c2.mp3",
+  "text": "右のひざ",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-37-c3.mp3",
+  "text": "左のひざ",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-37-c4.mp3",
+  "text": "ひざにけがをする",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-38-c1.mp3",
-  "text": "役に立つ",
+  "text": "駅の前に立つ",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-38-c2.mp3",
-  "text": "腹が立つ",
+  "text": "ここに立つ",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-38-c3.mp3",
-  "text": "目立つ",
+  "text": "電車で立つ",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-38-c4.mp3",
-  "text": "立ち寄る",
+  "text": "一時間立っている",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-39-c1.mp3",
-  "text": "座り心地",
+  "text": "ここに座る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-39-c2.mp3",
-  "text": "席に座る",
+  "text": "いすに座る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-39-c3.mp3",
-  "text": "座りっぱなし",
+  "text": "前に座る",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-39-c4.mp3",
+  "text": "電車で座る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-40-c1.mp3",
-  "text": "歩いて行く",
+  "text": "毎日歩く",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-40-c2.mp3",
-  "text": "歩きスマホ",
+  "text": "駅まで歩く",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-40-c3.mp3",
-  "text": "食べ歩き",
+  "text": "ゆっくり歩く",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-40-c4.mp3",
+  "text": "友達と歩く",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-41-c1.mp3",
-  "text": "走って行く",
+  "text": "毎朝走る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-41-c2.mp3",
-  "text": "電車が走る",
+  "text": "公園を走る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-41-c3.mp3",
-  "text": "痛みが走る",
+  "text": "電車が走る",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-41-c4.mp3",
+  "text": "車が走る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-42-c1.mp3",
-  "text": "心が折れる",
+  "text": "骨が折れる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-42-c2.mp3",
-  "text": "骨が折れる仕事",
+  "text": "足の骨が折れる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -3256,155 +3508,183 @@
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-42-c4.mp3",
+  "text": "左に折れる",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-43-c1.mp3",
-  "text": "目が覚める",
+  "text": "目がいい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-43-c2.mp3",
-  "text": "目が回る",
+  "text": "目が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-43-c3.mp3",
-  "text": "目がない",
+  "text": "目が大きい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-43-c4.mp3",
-  "text": "目を通す",
+  "text": "目が覚める",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-44-c1.mp3",
-  "text": "光が差す",
+  "text": "光が入る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-44-c2.mp3",
-  "text": "希望の光",
+  "text": "朝の光",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-44-c3.mp3",
-  "text": "光の速さ",
+  "text": "月の光",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-44-c4.mp3",
+  "text": "光が見える",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-45-c1.mp3",
-  "text": "涙もろい",
+  "text": "涙が出る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-45-c2.mp3",
-  "text": "うれし涙",
+  "text": "涙が止まらない",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-45-c3.mp3",
-  "text": "涙が出るほど笑う",
+  "text": "うれし涙",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-45-c4.mp3",
+  "text": "目から涙が出る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-46-c1.mp3",
-  "text": "様子を見る",
+  "text": "テレビを見る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-46-c2.mp3",
-  "text": "夢を見る",
+  "text": "映画を見る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-46-c3.mp3",
-  "text": "面倒を見る",
+  "text": "写真を見る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-46-c4.mp3",
-  "text": "ちょっと見てみる",
+  "text": "ちょっと見る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-47-c1.mp3",
-  "text": "若く見える",
+  "text": "山が見える",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-47-c2.mp3",
-  "text": "よく見える",
+  "text": "海が見える",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-47-c3.mp3",
-  "text": "窓から海が見える",
+  "text": "よく見える",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-47-c4.mp3",
+  "text": "何も見えない",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-48-c1.mp3",
-  "text": "空気を読む",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-48-c2.mp3",
-  "text": "読み方",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-48-c3.mp3",
-  "text": "先を読む",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-48-c4.mp3",
   "text": "本を読む",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-48-c2.mp3",
+  "text": "新聞を読む",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-48-c3.mp3",
+  "text": "メールを読む",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-48-c4.mp3",
+  "text": "手紙を読む",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-49-c1.mp3",
-  "text": "明るい性格",
+  "text": "明るい部屋",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -3418,6 +3698,13 @@
  {
   "dir": "colloc-ja",
   "file": "vja-49-c3.mp3",
+  "text": "明るい人",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-49-c4.mp3",
   "text": "明るくなる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
@@ -3425,7 +3712,7 @@
  {
   "dir": "colloc-ja",
   "file": "vja-50-c1.mp3",
-  "text": "暗い性格",
+  "text": "暗い部屋",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -3439,21 +3726,28 @@
  {
   "dir": "colloc-ja",
   "file": "vja-50-c3.mp3",
-  "text": "気分が暗い",
+  "text": "暗い道",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-50-c4.mp3",
+  "text": "暗い色",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-51-c1.mp3",
-  "text": "腎臓の検査",
+  "text": "腎臓が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-51-c2.mp3",
-  "text": "腎臓が悪い",
+  "text": "腎臓の病気",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -3467,98 +3761,112 @@
  {
   "dir": "colloc-ja",
   "file": "vja-52-c1.mp3",
-  "text": "水を差す",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-52-c2.mp3",
-  "text": "水に流す",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-52-c3.mp3",
   "text": "お水ください",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-52-c2.mp3",
+  "text": "冷たい水",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-52-c3.mp3",
+  "text": "水を買う",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-52-c4.mp3",
-  "text": "水着",
+  "text": "水が出る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-53-c1.mp3",
-  "text": "トイレを借りる",
+  "text": "トイレはどこですか",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-53-c2.mp3",
-  "text": "トイレットペーパー",
+  "text": "トイレを借りる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-53-c3.mp3",
-  "text": "トイレ休憩",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-53-c4.mp3",
   "text": "駅のトイレ",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
-  "file": "vja-54-c1.mp3",
-  "text": "トイレに行ってきます",
+  "file": "vja-53-c4.mp3",
+  "text": "きれいなトイレ",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
-  "file": "vja-54-c2.mp3",
+  "file": "vja-54-c1.mp3",
   "text": "トイレに行きたい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-54-c2.mp3",
+  "text": "トイレに行ってきます",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-54-c3.mp3",
-  "text": "夜中にトイレに行く",
+  "text": "夜トイレに行く",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-54-c4.mp3",
+  "text": "ちょっとトイレに行く",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-55-c1.mp3",
-  "text": "のどがからから",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-55-c2.mp3",
   "text": "のどが渇いた",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-55-c2.mp3",
+  "text": "のどが渇いて、水を飲む",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-55-c3.mp3",
-  "text": "のどが渇きやすい",
+  "text": "暑くて、のどが渇く",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-55-c4.mp3",
+  "text": "運動のあと、のどが渇く",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -3572,14 +3880,14 @@
  {
   "dir": "colloc-ja",
   "file": "vja-56-c2.mp3",
-  "text": "病気がち",
+  "text": "病気で休む",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-56-c3.mp3",
-  "text": "病気で休む",
+  "text": "病気の子供",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -3593,21 +3901,21 @@
  {
   "dir": "colloc-ja",
   "file": "vja-57-c2.mp3",
-  "text": "熱が下がる",
+  "text": "熱が出る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-57-c3.mp3",
-  "text": "熱心",
+  "text": "熱が高い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-57-c4.mp3",
-  "text": "熱中する",
+  "text": "熱が下がる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -3628,91 +3936,91 @@
  {
   "dir": "colloc-ja",
   "file": "vja-58-c3.mp3",
-  "text": "風邪気味",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-58-c4.mp3",
-  "text": "夏風邪",
+  "text": "風邪で休む",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-59-c1.mp3",
-  "text": "薬局",
+  "text": "薬を買う",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-59-c2.mp3",
-  "text": "薬が効く",
+  "text": "薬を飲む",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-59-c3.mp3",
-  "text": "いい薬になる",
+  "text": "毎日の薬",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-59-c4.mp3",
-  "text": "目薬",
+  "text": "薬を忘れる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-60-c1.mp3",
-  "text": "痛い目にあう",
+  "text": "どこが痛いですか",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-60-c2.mp3",
-  "text": "痛いところをつく",
+  "text": "少し痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-60-c3.mp3",
-  "text": "痛い出費",
+  "text": "とても痛い",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-60-c4.mp3",
+  "text": "足が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-61-c1.mp3",
-  "text": "元気を出して",
+  "text": "お元気ですか",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-61-c2.mp3",
-  "text": "元気がない",
+  "text": "元気になる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-61-c3.mp3",
-  "text": "お元気で",
+  "text": "元気がない",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-61-c4.mp3",
-  "text": "元気いっぱい",
+  "text": "元気な人",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -3733,7 +4041,14 @@
  {
   "dir": "colloc-ja",
   "file": "vja-62-c3.mp3",
-  "text": "機嫌が治る",
+  "text": "早く治る",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-62-c4.mp3",
+  "text": "もう治った",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -3747,35 +4062,35 @@
  {
   "dir": "colloc-ja",
   "file": "vja-63-c2.mp3",
-  "text": "一休み",
+  "text": "学校を休む",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-63-c3.mp3",
-  "text": "お休みなさい",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-63-c4.mp3",
   "text": "ゆっくり休む",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-63-c4.mp3",
+  "text": "少し休む",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-64-c1.mp3",
-  "text": "食後に薬を飲む",
+  "text": "朝、薬を飲む",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-64-c2.mp3",
-  "text": "薬を飲み忘れる",
+  "text": "夜、薬を飲む",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -3783,6 +4098,13 @@
   "dir": "colloc-ja",
   "file": "vja-64-c3.mp3",
   "text": "水で薬を飲む",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-64-c4.mp3",
+  "text": "食べたあとに薬を飲む",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -3803,14 +4125,14 @@
  {
   "dir": "colloc-ja",
   "file": "vja-65-c3.mp3",
-  "text": "男らしい",
+  "text": "男の友達",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-65-c4.mp3",
-  "text": "男前",
+  "text": "男の先生",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -3831,77 +4153,91 @@
  {
   "dir": "colloc-ja",
   "file": "vja-66-c3.mp3",
-  "text": "女らしい",
+  "text": "女の友達",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-66-c4.mp3",
+  "text": "女の先生",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-67-c1.mp3",
-  "text": "赤ちゃん連れ",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-67-c2.mp3",
-  "text": "赤ちゃん言葉",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-67-c3.mp3",
   "text": "赤ちゃんが生まれる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-67-c2.mp3",
+  "text": "赤ちゃんが寝る",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-67-c3.mp3",
+  "text": "赤ちゃんの服",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-67-c4.mp3",
+  "text": "赤ちゃんが大きくなる",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-68-c1.mp3",
-  "text": "生まれも育ちも",
+  "text": "台湾で生まれる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-68-c2.mp3",
-  "text": "生まれ変わる",
+  "text": "日本で生まれる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-68-c3.mp3",
-  "text": "生まれつき",
+  "text": "この町で生まれる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-68-c4.mp3",
-  "text": "生まれ故郷",
+  "text": "何年に生まれましたか",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-69-c1.mp3",
-  "text": "すくすく育つ",
+  "text": "大きく育つ",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-69-c2.mp3",
-  "text": "田舎育ち",
+  "text": "この町で育つ",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-69-c3.mp3",
-  "text": "育ち盛り",
+  "text": "日本で育つ",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -3915,77 +4251,84 @@
  {
   "dir": "colloc-ja",
   "file": "vja-70-c1.mp3",
-  "text": "体に気をつけて",
-  "voice": "ja-JP-NanamiNeural",
-  "alt": "ja-JP-KeitaNeural"
- },
- {
-  "dir": "colloc-ja",
-  "file": "vja-70-c2.mp3",
   "text": "体にいい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
+  "file": "vja-70-c2.mp3",
+  "text": "体が元気",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
   "file": "vja-70-c3.mp3",
-  "text": "体を動かす",
+  "text": "体が痛い",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-70-c4.mp3",
+  "text": "体を洗う",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-71-c1.mp3",
-  "text": "肌に合う",
+  "text": "肌がきれい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-71-c2.mp3",
-  "text": "肌寒い",
+  "text": "肌が赤い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-71-c3.mp3",
-  "text": "鳥肌",
+  "text": "肌にいい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-71-c4.mp3",
-  "text": "肌荒れ",
+  "text": "肌が白い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-72-c1.mp3",
-  "text": "顔が広い",
+  "text": "顔を洗う",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-72-c2.mp3",
-  "text": "顔を出す",
+  "text": "顔が赤い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-72-c3.mp3",
-  "text": "顔色が悪い",
+  "text": "顔が大きい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-72-c4.mp3",
-  "text": "顔に出る",
+  "text": "顔が小さい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -3999,105 +4342,105 @@
  {
   "dir": "colloc-ja",
   "file": "vja-73-c2.mp3",
-  "text": "耳にする",
+  "text": "耳がいい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-73-c3.mp3",
-  "text": "耳が早い",
+  "text": "耳が大きい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-73-c4.mp3",
-  "text": "初耳",
+  "text": "右の耳",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-74-c1.mp3",
-  "text": "手を貸す",
+  "text": "手を洗う",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-74-c2.mp3",
-  "text": "手が空く",
+  "text": "手を貸す",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-74-c3.mp3",
-  "text": "手に入れる",
+  "text": "手が大きい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-74-c4.mp3",
-  "text": "手をつなぐ",
+  "text": "手が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-75-c1.mp3",
-  "text": "指を差す",
+  "text": "指が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-75-c2.mp3",
-  "text": "指輪",
+  "text": "指が長い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-75-c3.mp3",
-  "text": "親指",
+  "text": "指を切る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-75-c4.mp3",
-  "text": "指をくわえて見る",
+  "text": "指が冷たい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-76-c1.mp3",
-  "text": "足が出る",
+  "text": "足が痛い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-76-c2.mp3",
-  "text": "足を運ぶ",
+  "text": "足が長い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-76-c3.mp3",
-  "text": "足を引っ張る",
+  "text": "足が速い",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-76-c4.mp3",
-  "text": "足が速い",
+  "text": "足が大きい",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -4111,42 +4454,49 @@
  {
   "dir": "colloc-ja",
   "file": "vja-77-c2.mp3",
-  "text": "スマホを触る",
+  "text": "手で触る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-77-c3.mp3",
-  "text": "髪を触る",
+  "text": "スマホを触る",
+  "voice": "ja-JP-NanamiNeural",
+  "alt": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "colloc-ja",
+  "file": "vja-77-c4.mp3",
+  "text": "犬を触る",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-78-c1.mp3",
-  "text": "責任を感じる",
+  "text": "寒さを感じる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-78-c2.mp3",
-  "text": "感じがいい",
+  "text": "暑さを感じる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-78-c3.mp3",
-  "text": "季節を感じる",
+  "text": "痛みを感じる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-78-c4.mp3",
-  "text": "寒さを感じる",
+  "text": "春を感じる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
@@ -4160,49 +4510,49 @@
  {
   "dir": "colloc-ja",
   "file": "vja-79-c2.mp3",
-  "text": "熱いうちに食べる",
+  "text": "熱いお風呂",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-79-c3.mp3",
-  "text": "胸が熱くなる",
+  "text": "熱いうちに食べる",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-79-c4.mp3",
-  "text": "熱い試合",
+  "text": "熱いコーヒー",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-80-c1.mp3",
-  "text": "冷たい飲み物",
+  "text": "冷たい水",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-80-c2.mp3",
-  "text": "冷たい人",
+  "text": "冷たい飲み物",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-80-c3.mp3",
-  "text": "冷たい態度",
+  "text": "冷たい手",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  },
  {
   "dir": "colloc-ja",
   "file": "vja-80-c4.mp3",
-  "text": "手が冷たい",
+  "text": "冷たいお茶",
   "voice": "ja-JP-NanamiNeural",
   "alt": "ja-JP-KeitaNeural"
  }

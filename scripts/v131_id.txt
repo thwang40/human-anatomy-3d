@@ -1,0 +1,89 @@
+01|jantung kota;travel;city center, downtown|sakit jantung;health;heart disease|cek jantung;health;get your heart checked|jantung sehat;health;healthy heart
+02|darah tinggi;health;high blood pressure|tes darah;health;blood test|darah merah;daily;red blood|banyak darah;health;a lot of blood
+03|cek pembuluh darah;health;check the blood vessels|pembuluh darah kecil;health;small blood vessels|pembuluh darah besar;health;large blood vessels|pembuluh darah sehat;health;healthy blood vessels
+04|cek tekanan darah;health;check blood pressure|tekanan darah tinggi;health;high blood pressure|tekanan darah rendah;health;low blood pressure|tekanan darah saya baik;health;my blood pressure is good
+05|jantung berdetak;health;the heart beats|jantung berdetak cepat;feeling;heart beats fast|jam berdetak;daily;the clock ticks|berdetak pelan;health;beats slowly
+06|air mengalir;daily;running water|air mengalir ke bawah;daily;water flows down|darah mengalir;health;blood flows|air mengalir pelan;daily;water flows slowly
+07|hidung berdarah;health;nosebleed|jari berdarah;health;bleeding finger|kaki berdarah;health;bleeding leg|masih berdarah;health;still bleeding
+08|hidung besar;daily;big nose|hidung kecil;daily;small nose|hidung sakit;health;my nose hurts|hidung merah;health;red nose
+09|sakit tenggorokan;health;sore throat|tenggorokan sakit banget;health;my throat really hurts|cek tenggorokan;health;check the throat|tenggorokan panas;health;burning throat
+10|sakit paru-paru;health;lung disease|cek paru-paru;health;get your lungs checked|paru-paru sehat;health;healthy lungs
+11|tarik napas;daily;take a breath|tahan napas;daily;hold your breath|napas cepat;health;fast breathing|napas bau;health;bad breath
+12|bernapas pelan;daily;breathe slowly|susah bernapas;health;hard to breathe|bernapas lewat hidung;health;breathe through the nose|bernapas lewat mulut;health;breathe through the mouth
+13|menghirup udara;daily;breathe in air|menghirup udara pagi;daily;breathe in the morning air|menghirup udara dingin;daily;breathe in cold air|menghirup bau kopi;food;smell the coffee
+14|mengembuskan napas;daily;breathe out|mengembuskan napas pelan;daily;breathe out slowly|mengembuskan napas lewat mulut;health;breathe out through the mouth|mengembuskan napas panjang;feeling;let out a long breath
+15|obat batuk;shop;cough medicine|batuk malam hari;health;coughing at night|batuk terus;health;keep coughing|batuk dan demam;health;cough and fever
+16|buka mulut;daily;open your mouth|tutup mulut;daily;close your mouth|bau mulut;health;bad breath
+17|sikat gigi;daily;toothbrush, brush your teeth|sakit gigi;health;toothache|dokter gigi;health;dentist|gigi putih;daily;white teeth
+18|sakit perut;health;stomach ache|perut besar;daily;big belly|perut lapar;food;hungry stomach|perut kenyang;food;full stomach
+19|sakit lambung;health;stomach problems|cek lambung;health;get your stomach checked|lambung sehat;health;healthy stomach
+20|usus besar;health;large intestine|usus kecil;health;small intestine|sakit usus;health;intestine pain|cek usus;health;get your intestines checked
+21|makan siang;food;have lunch|makan malam;food;have dinner|makan di rumah;home;eat at home|makan bareng teman;social;eat with friends
+22|minum kopi;food;drink coffee|minum teh;food;drink tea|minum air;food;drink water|minum obat;health;take medicine
+23|mengunyah pelan-pelan;food;chew slowly|mengunyah makanan;food;chew food|mengunyah nasi;food;chew rice
+24|menelan obat;health;swallow a pill|menelan air;food;swallow water|sakit menelan;health;painful to swallow|susah menelan;health;hard to swallow
+25|lapar banget;daily;starving|sudah lapar;daily;already hungry|lapar malam-malam;daily;hungry late at night|lapar di jalan;travel;hungry on the road
+26|sudah kenyang;food;I'm full|kenyang banget;food;stuffed|belum kenyang;food;not full yet
+27|kepala besar;daily;big head|kepala sekolah;school;principal|kepala kantor;work;head of the office|kepala panas;health;hot head
+28|otak kanan;daily;right brain|otak kiri;daily;left brain|otak sehat;health;healthy brain|pakai otak;work;use your brain
+29|dokter saraf;health;nerve doctor|sakit saraf;health;nerve pain|cek saraf;health;get your nerves checked
+30|berpikir baik-baik;daily;think it over carefully|berpikir cepat;work;think fast|berpikir dulu;daily;think first
+31|ingat nama;social;remember names|ingat jalan;travel;remember the way|masih ingat;daily;still remember|tidak ingat;daily;don't remember
+32|lupa nama;social;forget a name|lupa jalan;travel;forget the way|lupa bawa;daily;forget to bring it|lupa waktu;daily;lose track of time
+33|tidur siang;daily;take a nap|tidur cepat;daily;go to bed early|tempat tidur;home;bed|tidur lagi;daily;go back to sleep
+34|pusing banget;health;really dizzy|kepala pusing;health;dizzy head|agak pusing;health;a bit dizzy|pusing di kantor;work;dizzy at the office
+35|obat sakit kepala;shop;headache medicine|sakit kepala hari ini;health;a headache today|sakit kepala lagi;health;a headache again
+36|tulang ikan;food;fish bone|tulang ayam;food;chicken bone|tulang kecil;daily;small bone|sakit tulang;health;bone pain
+37|sakit sendi;health;joint pain|sendi kaki;health;foot joint|sendi tangan;health;hand joint|cek sendi;health;get your joints checked
+38|sakit leher;health;neck pain|leher panjang;daily;long neck|leher baju;shop;shirt collar
+39|sakit bahu;health;shoulder pain|bahu kanan;daily;right shoulder|bahu kiri;daily;left shoulder|tas di bahu;travel;a bag on your shoulder
+40|sakit punggung;health;back pain|tas punggung;travel;backpack|punggung tangan;daily;back of the hand
+41|sakit pinggang;health;lower back pain|pinggang kecil;daily;slim waist|pinggang kanan;health;right side of the lower back|pinggang capek;health;tired lower back
+42|sakit lutut;health;knee pain|lutut kanan;daily;right knee|lutut kiri;daily;left knee|lutut capek;health;tired knees
+43|berdiri di depan;daily;stand in front|berdiri di belakang;daily;stand in back|berdiri lama;daily;stand for a long time|berdiri di sini;daily;stand here
+44|duduk di sini;travel;sit here|tempat duduk;travel;seat|duduk di depan;travel;sit in front|duduk dulu;social;have a seat first
+45|berjalan kaki;daily;go on foot|berjalan pelan;daily;walk slowly|berjalan cepat;daily;walk fast|berjalan ke toko;shop;walk to the store
+46|berlari pagi;daily;morning run|berlari cepat;daily;run fast|berlari ke kantor;work;run to the office
+47|patah tulang;health;broken bone|kaki patah;health;broken leg|tangan patah;health;broken arm|patah hati;feeling;heartbroken
+48|sakit mata;health;eye pain|mata merah;health;red eyes|mata besar;daily;big eyes|mata kanan;daily;right eye
+49|cahaya matahari;daily;sunlight|cahaya lampu;home;lamplight|banyak cahaya;home;a lot of light|cahaya pagi;daily;morning light
+50|air mata keluar;feeling;tears come out|banyak air mata;feeling;lots of tears|air mata di wajah;feeling;tears on the face|air mata panas;feeling;hot tears
+51|melihat-lihat;shop;just looking around|melihat ke depan;daily;look ahead|melihat teman;social;see a friend|melihat dokter;health;see a doctor
+52|menonton TV;daily;watch TV|menonton film;daily;watch a movie|menonton bola;daily;watch a soccer game|menonton di rumah;home;watch at home
+53|membaca buku;daily;read a book|membaca di malam hari;daily;read at night|membaca pelan-pelan;school;read slowly|membaca lagi;school;read again
+54|berkedip cepat;daily;blink fast|mata berkedip;health;eyes blink|lampu berkedip;home;the light blinks
+55|lampu terang;home;bright light|kamar terang;home;bright room|sudah terang;daily;it's already light out
+56|sudah gelap;daily;it's already dark|kamar gelap;home;dark room|warna gelap;shop;dark color|malam gelap;daily;a dark night
+57|sakit ginjal;health;kidney disease|ginjal sehat;health;healthy kidneys|cek ginjal;health;get your kidneys checked|dokter ginjal;health;kidney doctor
+58|air putih;food;plain water|air panas;home;hot water|air dingin;food;cold water|air minum;food;drinking water
+59|toilet di mana;travel;where is the toilet?|toilet laki-laki;travel;men's toilet|toilet perempuan;travel;women's toilet|toilet bersih;travel;clean toilet
+60|mau buang air kecil;daily;need to pee|sakit buang air kecil;health;pain when peeing|sering buang air kecil;health;pee often
+61|mau kencing;daily;need to pee|sakit kencing;health;pain when peeing|kencing di toilet;daily;pee in the toilet|kencing malam hari;health;peeing at night
+62|haus banget;daily;really thirsty|sudah haus;daily;already thirsty|haus, mau minum;food;thirsty, want a drink|haus di jalan;travel;thirsty on the road
+63|banyak kuman;daily;full of germs|kuman di tangan;health;germs on the hands|kuman di air;health;germs in the water|tidak ada kuman;shop;no germs
+64|demam tinggi;health;high fever|demam dan batuk;health;fever and cough|obat demam;shop;fever medicine|anak demam;health;the child has a fever
+65|obat pilek;shop;cold medicine|pilek lagi;health;a cold again|pilek dan batuk;health;a cold and cough
+66|beli obat;shop;buy medicine|toko obat;shop;pharmacy|minum obat;health;take medicine|obat dari dokter;health;medicine from the doctor
+67|rumah sakit;health;hospital|sakit lagi;health;sick again|sakit banget;health;really painful|sakit hati;feeling;hurt feelings
+68|sehat selalu;social;stay healthy|makanan sehat;food;healthy food|hidup sehat;daily;healthy lifestyle|badan sehat;health;healthy body
+69|cepat sembuh;social;get well soon|sudah sembuh;health;already better|belum sembuh;health;not better yet|sembuh dari sakit;health;recover from an illness
+70|jam istirahat;work;break time|istirahat makan siang;work;lunch break|istirahat dulu;daily;take a break first|istirahat di rumah;home;rest at home
+71|lupa minum obat;health;forget to take your medicine|sudah minum obat;health;already took your medicine|minum obat pagi;health;take medicine in the morning|minum obat malam;health;take medicine at night
+72|anak laki-laki;daily;son, boy|teman laki-laki;social;male friend|toilet laki-laki;travel;men's toilet|baju laki-laki;shop;men's clothes
+73|anak perempuan;daily;daughter, girl|teman perempuan;social;female friend|toilet perempuan;travel;women's toilet|baju perempuan;shop;women's clothes
+74|bayi laki-laki;daily;baby boy|bayi perempuan;daily;baby girl|bayi kecil;daily;small baby|bayi tidur;home;the baby is sleeping
+75|ibu hamil;travel;pregnant woman|tes hamil;shop;pregnancy test|hamil dua bulan;health;two months pregnant|istri hamil;social;my wife is pregnant
+76|lahir di Taiwan;daily;born in Taiwan|lahir di sini;daily;born here|tanggal lahir;daily;date of birth|lahir tahun berapa;social;what year were you born?
+77|melahirkan anak;daily;give birth to a child|melahirkan di rumah sakit;health;give birth at the hospital|sudah melahirkan;health;has given birth
+78|tumbuh besar;daily;grow up|tumbuh cepat;daily;grow fast|tumbuh tinggi;daily;grow tall|tumbuh gigi;health;teething
+79|tubuh sehat;health;healthy body|tubuh besar;daily;large body|tubuh kecil;daily;small body|tubuh panas;health;body feels hot
+80|kulit putih;daily;fair skin|kulit merah;health;red skin|sakit kulit;health;skin problem|kulit ayam;food;chicken skin
+81|cuci wajah;daily;wash your face|wajah merah;feeling;red face|wajah bayi;daily;baby face|wajah baru;work;new face
+82|sakit telinga;health;earache|telinga kanan;daily;right ear|telinga kiri;daily;left ear|telinga besar;daily;big ears
+83|tangan kanan;daily;right hand|tangan kiri;daily;left hand|cuci tangan;daily;wash your hands|sakit tangan;health;my hand hurts
+84|jari kecil;daily;pinky|jari kaki;daily;toe|jari tangan;daily;finger|sakit jari;health;my finger hurts
+85|kaki kanan;daily;right foot|kaki kiri;daily;left foot|jalan kaki;daily;on foot|sakit kaki;health;my leg hurts
+86|jangan menyentuh;shop;do not touch|menyentuh HP;daily;touch the phone|menyentuh air;daily;touch the water|menyentuh tangan;social;touch someone's hand
+87|merasa sehat;health;feel healthy|merasa capek;health;feel tired|merasa senang;feeling;feel happy|merasa dingin;health;feel cold
+88|hari panas;daily;a hot day|air panas;home;hot water|kopi panas;food;hot coffee|badan panas;health;feverish body
+89|air dingin;food;cold water|minuman dingin;food;cold drink|kamar dingin;home;cold room|dingin banget;daily;freezing

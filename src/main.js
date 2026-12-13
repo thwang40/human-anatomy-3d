@@ -359,7 +359,7 @@ function markVocabPlaying(id) { document.querySelectorAll("#info-vocab .vplay").
 function playVocab(id, text) {
   audio.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); player.tts = false; updatePlayer();
   const dir = /^v(id|ja)-\d+-c\d+$/.test(id) ? (id.startsWith("vid-") ? "colloc-id/" : "colloc-ja/") : id.startsWith("vid-") ? "vocab-id/" : id.startsWith("vja-") ? "vocab-ja/" : "vocab/";
-  const src = import.meta.env.BASE_URL + "audio/" + dir + id + ".mp3" + (dir === "vocab/" ? "" : "?v=12");
+  const src = import.meta.env.BASE_URL + "audio/" + dir + id + ".mp3" + (dir === "vocab/" ? "" : dir.startsWith("colloc-") ? "?v=131" : "?v=12");
   if (vocabAudio.dataset.id === id && !vocabAudio.paused) { vocabAudio.pause(); markVocabPlaying(null); return; }
   vocabAudio.dataset.id = id; vocabAudio.src = src; vocabAudio.playbackRate = Math.min(player.speed, 1);
   markVocabPlaying(id);
