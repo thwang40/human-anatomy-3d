@@ -9,6 +9,7 @@ import { VOCAB, slug, UI4 } from "./vocab.js";
 import { vocabForTopic, vocabRegex } from "./vocabmatch.js";
 import { DigestSim } from "./digestsim.js";
 import { SIMT, STAGES, simStage, SIM_BTN } from "./digest_i18n.js";
+import { BM, BMT, bmSet, bmDel, bmClear, bmNewest, bmTime } from "./bookmarks.js";
 import "./style.css";
 
 const LS_KEY = "ha3d.lang", SEX_KEY = "ha3d.sex";
@@ -16,7 +17,7 @@ let sex = localStorage.getItem(SEX_KEY) === "female" ? "female" : "male";
 const $ = (s) => document.querySelector(s);
 let lang = localStorage.getItem(LS_KEY);
 if (!LANGS.some((l) => l.code === lang)) lang = "en";
-const t = (k) => UI[k]?.[lang] ?? UI3[k]?.[lang] ?? UI4[k]?.[lang] ?? SIMT[k]?.[lang] ?? UI[k]?.en ?? k;
+const t = (k) => UI[k]?.[lang] ?? UI3[k]?.[lang] ?? UI4[k]?.[lang] ?? SIMT[k]?.[lang] ?? BMT[k]?.[lang] ?? UI[k]?.en ?? k;
 
 // ---------- WebGL check ----------
 const canvas = $("#scene");
@@ -227,6 +228,7 @@ function renderTexts() {
   buildSidebar();
   renderInfo();
   renderSim();
+  bmPaint();
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function buildSidebar() {
@@ -327,7 +329,7 @@ function renderVocab() {
       const sl = slug(v.word), rv = vocabRevealAll;
       return '<div class="vcard" id="vc-' + sl + '"><div class="vrow"><button class="vplay" data-play="' + sl + '-word" data-text="' + esc(v.word) + '" title="' + esc(t("playWord")) + '" aria-label="' + esc(t("playWord")) + '">🔊</button>' +
         '<b class="vword">' + esc(v.word) + '</b><span class="vipa">' + esc(v.ipa) + " · " + esc(v.pos) + '</span>' +
-        '<button class="vmean-btn" data-act="mean">' + esc(t(rv ? "hideMeaning" : "showMeaning")) + '</button></div>' +
+        '<button class="vmean-btn" data-act="mean">' + esc(t(rv ? "hideMeaning" : "showMeaning")) + '</button><button class="bmbtn vbm" data-bm="voc:' + sl + '">🏷</button></div>' +
         '<div class="vmean"' + (rv ? "" : " hidden") + ">" + esc(v.meaning[lang]) + "</div>" +
         v.ex.map((e, i) => {
           const en = esc(e[0]).replace(new RegExp("\\b(" + v.match + ")\\b", "gi"), "<b>$1</b>");
@@ -419,13 +421,14 @@ function renderInfo() {
   else { const so = ORGANS[pn.key].system; if (so === "digestive") simModes.add("food"); if (["rectum", "largeIntestine"].includes(pn.key)) simModes.add("stool"); if (so === "urinary") simModes.add("urine"); if (["prostate", "uterus", "cervixVagina"].includes(pn.key)) ["urine", "stool"].forEach((x) => simModes.add(x)); }
   $("#info-simbox").innerHTML = [...simModes].map((x) => '<button class="btn sim-cta ' + x + '" data-sim="' + x + '">' + SIM_BTN[x][0] + " " + esc(t(SIM_BTN[x][1])) + "</button>").join("");
   renderVocab();
+  bmPaint();
   updatePlayer();
 }
 $("#info-vocab").addEventListener("click", (e) => {
   const pb = e.target.closest("[data-play]"); if (pb) { playVocab(pb.dataset.play, pb.dataset.text); return; }
   const a = e.target.closest("[data-act]"); if (!a) return;
   const card = a.closest(".vcard");
-  if (a.dataset.act === "all") { vocabRevealAll = !vocabRevealAll; const keep = vocabAudio.dataset.id; renderVocab(); if (!vocabAudio.paused) markVocabPlaying(keep); }
+  if (a.dataset.act === "all") { vocabRevealAll = !vocabRevealAll; const keep = vocabAudio.dataset.id; renderVocab(); bmPaint(); if (!vocabAudio.paused) markVocabPlaying(keep); }
   else if (a.dataset.act === "mean") { const m = card.querySelector(".vmean"); m.hidden = !m.hidden; a.textContent = t(m.hidden ? "showMeaning" : "hideMeaning"); }
   else if (a.dataset.act === "reveal") { a.hidden = true; a.nextElementSibling.hidden = false; }
   else if (a.dataset.act === "hide") { a.hidden = true; a.previousElementSibling.hidden = false; }
@@ -455,6 +458,7 @@ function renderSimStage() {
   $("#sim-time").textContent = (sim.isGI ? "⏱ " + t("simTransit") : "📏 " + t("simFacts")) + ": " + st.info;
   $("#sim-exp").innerHTML = (st.sexed ? '<span class="sexb ' + sex + '">' + (sex === "male" ? "♂ " : "♀ ") + esc(t(sex)) + "</span> " : "") + esc(st.exp);
   document.querySelectorAll(".sim-dot").forEach((d, i) => { d.classList.toggle("active", i === s); d.classList.toggle("done", i < s); });
+  bmBtnPaint($("#sim-bm"), simBmKey());
 }
 function renderSim() {
   if (!sim.active) return;
@@ -502,6 +506,128 @@ $("#sim-track").addEventListener("click", (e) => {
 });
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-sim]"); if (b) startSim(b.dataset.sim); });
 
+// ---------- v7 time bookmarks (時間註記, same workflow as 撿角日語) ----------
+const toastEl = document.createElement("div"); toastEl.id = "toast"; toastEl.setAttribute("role", "status"); document.body.appendChild(toastEl);
+let toastTimer = 0;
+function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200); }
+let bmAskKey = null, bmClearArm = false;
+const bmP = () => (lang === "zh-TW" || lang === "ja" ? ["（", "）"] : [" (", ")"]);
+const SIM_NAME = { food: "simFood", liquid: "simLiquid", urine: "simUrine", stool: "simStool" };
+function bmTopic(type, k, sx) {
+  if (type === "sys") return systemInfo(k === "reproductive" ? "reproductive_" + sx : k).name[lang];
+  const o = ORGANS[k]; if (!o) return k;
+  return systemInfo(o.system === "reproductive" ? "reproductive_" + (o.sex || sx) : o.system).name[lang] + "・" + o.name[lang];
+}
+function bmLabel(key) {
+  const it = BM.items[key]; if (!it) return key;
+  if (it.kind === "sys" || it.kind === "org") return bmTopic(it.kind, it.k, it.sex);
+  if (it.kind === "voc") return bmTopic(it.ctx, it.ck, it.sex) + "・" + it.word;
+  if (it.kind === "sim") return t(SIM_NAME[it.mode]) + "・" + simStage(it.mode, it.s, it.sex || sex, lang).name;
+  return key;
+}
+function bmSexed(it) {
+  const rep = (type, k) => (type === "sys" ? k === "reproductive" : !!ORGANS[k] && (ORGANS[k].system === "reproductive" || !!ORGANS[k].sex));
+  if (it.kind === "sim") return it.mode === "urine" || it.mode === "stool";
+  if (it.kind === "voc") return rep(it.ctx, it.ck);
+  return rep(it.kind, it.k);
+}
+const bmBadge = (it) => (bmSexed(it) ? '<span class="sexb ' + it.sex + '">' + (it.sex === "male" ? "♂ " : "♀ ") + esc(t(it.sex)) + "</span>" : "");
+function panelBmKey() { const pn = state.panel; if (!pn) return null; return pn.type === "sys" ? "sys:" + pn.key + (pn.key === "reproductive" ? "@" + sex : "") : "org:" + pn.key; }
+function simBmKey() { if (!sim.active) return null; const { s } = sim.info(); return "sim:" + sim.mode + ":" + s + (sim.isGI ? "" : "@" + sex); }
+function bmData(key) {
+  const kind = key.slice(0, 3), rest = key.slice(4).split("@")[0];
+  if (kind === "sys") return { kind, k: rest, sex };
+  if (kind === "org") return { kind, k: rest, sex };
+  if (kind === "voc") { const v = VOCAB.find((x) => slug(x.word) === rest), pn = state.panel || { type: "sys", key: "body" }; return { kind, word: v ? v.word : rest, ctx: pn.type, ck: pn.key, sex }; }
+  const [mode, s] = rest.split(":"); return { kind: "sim", mode, s: +s, sex };
+}
+function bmStamp(key) { const old = bmSet(key, bmData(key)); toast(t(old ? "bmUpdated" : "bmAdded") + "・" + bmTime(BM.items[key].t)); bmPaint(); }
+function bmBtnPaint(b, key) {
+  const it = key && BM.items[key];
+  b.classList.toggle("on", !!it); b.setAttribute("aria-pressed", it ? "true" : "false");
+  b.innerHTML = "🏷" + (it ? '<span class="bmt">' + bmTime(it.t) + "</span>" : "");
+  b.title = it ? t("bmEdit") + " · " + bmTime(it.t) : t("bmAdd"); b.setAttribute("aria-label", b.title);
+}
+function bmPaint() {
+  const pb = $("#info-bm"); if (pb && state.panel) bmBtnPaint(pb, panelBmKey());
+  document.querySelectorAll("#info-vocab [data-bm]").forEach((b) => { bmBtnPaint(b, b.dataset.bm); b.closest(".vcard")?.classList.toggle("bm-on", !!BM.items[b.dataset.bm]); });
+  if (sim.active) bmBtnPaint($("#sim-bm"), simBmKey());
+  const keys = bmNewest(), n = keys.length;
+  $("#bm-count").textContent = n ? String(n) : "";
+  const ban = $("#bm-banner");
+  if (!n) { ban.hidden = true; ban.innerHTML = ""; }
+  else {
+    const k = keys[0], it = BM.items[k], tm = bmTime(it.t);
+    ban.hidden = false;
+    ban.innerHTML = '<div class="bmb-lab">🏷 ' + esc(t("bmLatestHere")) + bmP()[0] + esc(tm) + " · " + esc(t("bmTotal").replace("{n}", n)) + bmP()[1] + "</div>" +
+      '<button class="bmb-link" data-bma="go" data-k="' + esc(k) + '"><b>' + esc(bmLabel(k)) + "</b>" + (bmSexed(it) ? " " + bmBadge(it) : "") + '<span class="bmb-t">・' + esc(tm) + " ›</span></button>" +
+      '<div class="bmb-acts"><button class="btn sm" data-bma="go" data-k="' + esc(k) + '">' + esc(t("bmContinue")) + '</button><button class="btn sm ghost" data-bma="all">' + esc(t("bmViewAll")) + "</button></div>";
+  }
+  if (!$("#bm-modal").hidden) renderBmModal();
+}
+function renderBmModal() {
+  const keys = bmNewest();
+  $("#bm-mtitle").textContent = "🏷 " + t("bmAll") + (keys.length ? bmP()[0] + keys.length + bmP()[1] : "");
+  $("#bm-list").innerHTML = keys.length ? keys.map((k, i) => { const it = BM.items[k];
+    return '<div class="bm-row' + (i ? "" : " latest") + '"><button class="bm-go" data-bma="go" data-k="' + esc(k) + '"><span class="tm">🏷 ' + esc(bmTime(it.t)) + "</span>" + esc(bmLabel(k)) + (bmSexed(it) ? " " + bmBadge(it) : "") + ' <span class="bm-arrow">›</span></button><button class="bm-x" data-bma="x" data-k="' + esc(k) + '" title="' + esc(t("bmRemove")) + '" aria-label="' + esc(t("bmRemove")) + '">×</button></div>'; }).join("")
+    : '<div class="bm-empty"><div>🏷 ' + esc(t("bmEmpty")) + '</div><div class="bm-hint">' + esc(t("bmEmptyHint")) + "</div></div>";
+  $("#bm-foot").innerHTML = !keys.length ? '<button class="btn sm ghost" data-bma="close">' + esc(t("bmClose")) + "</button>"
+    : bmClearArm ? '<span class="bm-confirm">' + esc(t("bmConfirmClear")) + '</span><button class="btn sm danger" data-bma="clearyes">' + esc(t("bmYes")) + '</button><button class="btn sm ghost" data-bma="clearno">' + esc(t("bmCancel")) + "</button>"
+    : '<button class="btn sm ghost" data-bma="clear">' + esc(t("bmClearAll")) + '</button><button class="btn sm" data-bma="close">' + esc(t("bmClose")) + "</button>";
+}
+function openBmModal() { closeBmAsk(); bmClearArm = false; $("#bm-modal").hidden = false; renderBmModal(); }
+function closeBmModal() { $("#bm-modal").hidden = true; bmClearArm = false; }
+function closeBmAsk() { document.getElementById("bm-ask")?.remove(); bmAskKey = null; }
+function openBmAsk(btn, key) {
+  closeBmAsk(); const it = BM.items[key]; if (!it) return;
+  const el = document.createElement("div"); el.id = "bm-ask";
+  el.innerHTML = '<div>🏷 ' + esc(t("bmMarked")) + "・" + esc(bmTime(it.t)) + '</div><div class="acts"><button class="btn sm" data-bma="upd" data-k="' + esc(key) + '">' + esc(t("bmUpdate")) + '</button><button class="btn sm ghost danger-t" data-bma="del" data-k="' + esc(key) + '">' + esc(t("bmDelete")) + '</button><button class="btn sm ghost" data-bma="cancel">' + esc(t("bmCancel")) + "</button></div>";
+  document.body.appendChild(el); bmAskKey = key;
+  const r = btn.getBoundingClientRect(), h = el.offsetHeight, w = el.offsetWidth;
+  el.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + "px";
+  el.style.top = (r.bottom + h + 12 > innerHeight ? r.top - h - 6 : r.bottom + 6) + "px";
+}
+function bmOpenTopic(type, k) {
+  if (type === "sys") { if (!state.sys[k]) { state.sys[k] = true; SYSTEM_ORGANS[k].forEach((o) => (state.organ[o] = true)); applyVisibility(); } openSystem(k); frameObjects([A.systems[k]]); }
+  else { const o = ORGANS[k]; if (!o) return; if (!state.organ[k] || !state.sys[o.system]) { state.organ[k] = true; state.sys[o.system] = true; applyVisibility(); } select(k); frameObjects([A.organs[k]]); }
+}
+function bmGo(key) {
+  const it = BM.items[key]; if (!it) return;
+  if (bmSexed(it) && it.sex && it.sex !== sex) setSex(it.sex);
+  if (window.innerWidth < 860) document.body.classList.remove("drawer-open");
+  if (it.kind === "sim") { startSim(it.mode); sim.setStage(it.s); simLastStage = -1; updateSimHud(); bmPaint(); return; }
+  const type = it.kind === "voc" ? it.ctx : it.kind, k = it.kind === "voc" ? it.ck : it.k;
+  bmOpenTopic(type, k);
+  if (it.kind === "voc") requestAnimationFrame(() => { const c = document.getElementById("vc-" + slug(it.word)); if (c) { c.scrollIntoView({ block: "center" }); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } });
+  else $("#info").scrollTop = 0;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-bm]");
+  if (b) {
+    const key = b.dataset.bm === "panel" ? panelBmKey() : b.dataset.bm === "sim" ? simBmKey() : b.dataset.bm; if (!key) return;
+    if (BM.items[key]) { if (bmAskKey === key) closeBmAsk(); else openBmAsk(b, key); } else { closeBmAsk(); bmStamp(key); }
+    return;
+  }
+  const a = e.target.closest("[data-bma]");
+  if (a) {
+    const act = a.dataset.bma, key = a.dataset.k;
+    if (act === "upd") { closeBmAsk(); bmStamp(key); }
+    else if (act === "del") { closeBmAsk(); bmDel(key); toast(t("bmDeleted")); bmPaint(); }
+    else if (act === "cancel") closeBmAsk();
+    else if (act === "go") { closeBmModal(); closeBmAsk(); bmGo(key); }
+    else if (act === "x") { bmDel(key); toast(t("bmDeleted")); bmPaint(); }
+    else if (act === "all") openBmModal();
+    else if (act === "close") closeBmModal();
+    else if (act === "clear") { bmClearArm = true; renderBmModal(); }
+    else if (act === "clearno") { bmClearArm = false; renderBmModal(); }
+    else if (act === "clearyes") { bmClearArm = false; bmClear(); toast(t("bmCleared")); bmPaint(); }
+    return;
+  }
+  if (bmAskKey && !e.target.closest("#bm-ask")) closeBmAsk();
+  if (e.target.id === "bm-modal") closeBmModal();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeBmAsk(); if (!$("#bm-modal").hidden) closeBmModal(); } });
+
 buildBody();
 // ---------- Resize / loop ----------
 function resize() {
@@ -546,4 +672,4 @@ $("#loading").remove();
 frame();
 
 // Hooks for automated checks
-window.__anatomy = { matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
+window.__anatomy = { bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };

@@ -14,10 +14,12 @@
 <header class="topbar">
   <button id="menu-btn" class="icon-btn" data-i18n-title="menu">☰</button>
   <div class="brand"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg><div><h1 data-i18n="title">3D Human Anatomy</h1><p data-i18n="subtitle">Interactive anatomy atlas</p></div></div>
+  <button id="bm-top" class="icon-btn bm-top" data-bma="all" data-i18n-title="bmAll">🏷<span id="bm-count"></span></button>
   <div class="sex" role="group" data-i18n-title="sex"><button class="sex-btn" data-sex="male"><span class="sym">♂</span><span data-i18n="male">Male</span></button><button class="sex-btn" data-sex="female"><span class="sym">♀</span><span data-i18n="female">Female</span></button></div>
   <label class="lang"><span data-i18n="language">Language</span><select id="lang"></select></label>
 </header>
 <aside id="sidebar">
+  <div id="bm-banner" role="region" hidden></div>
   <div class="panel-head"><h2 data-i18n="systems">Systems &amp; Organs</h2>
     <div class="row-btns"><button id="show-all" class="btn" data-i18n="showAll">Show All</button><button id="hide-all" class="btn ghost" data-i18n="hideAll">Hide All</button></div>
   </div>
@@ -42,7 +44,7 @@
   <button class="view-btn" data-view="abdomen" data-i18n="view_abdomen">Abdomen &amp; GI</button>
 </nav>
 <section id="info" hidden>
-  <div class="info-head"><h2 id="info-name"></h2><button id="info-close" class="icon-btn" data-i18n-title="close">✕</button></div>
+  <div class="info-head"><h2 id="info-name"></h2><button id="info-bm" class="bmbtn" data-bm="panel">🏷</button><button id="info-close" class="icon-btn" data-i18n-title="close">✕</button></div>
   <div id="info-sys" class="info-sys"></div>
   <div class="player" id="player">
     <span class="ap-label" id="ap-label">Listen</span>
@@ -69,12 +71,13 @@
   <div class="sim-top">
     <b class="sim-title">🧬 <span data-i18n="simTitle">Body Simulation</span></b>
     <div class="sim-modes"><button class="pill" data-mode="food">🍙 <span data-i18n="simFood">Solid Food</span></button><button class="pill" data-mode="liquid">💧 <span data-i18n="simLiquid">Liquid</span></button><button class="pill" data-mode="urine">🚻 <span data-i18n="simUrine">Urination</span></button><button class="pill" data-mode="stool">🚽 <span data-i18n="simStool">Defecation</span></button></div>
-    <div class="sim-tr"><button id="sim-play" class="ap-btn main">❚❚</button><button id="sim-restart" class="ap-btn" data-i18n-title="simRestart">↺</button><button id="sim-speed" class="ap-btn speed" data-i18n-title="simSpeed">1×</button><button id="sim-iso" class="ap-btn iso-gi"></button><button id="sim-close" class="ap-btn" data-i18n-title="simClose">✕</button></div>
+    <div class="sim-tr"><button id="sim-bm" class="bmbtn" data-bm="sim">🏷</button><button id="sim-play" class="ap-btn main">❚❚</button><button id="sim-restart" class="ap-btn" data-i18n-title="simRestart">↺</button><button id="sim-speed" class="ap-btn speed" data-i18n-title="simSpeed">1×</button><button id="sim-iso" class="ap-btn iso-gi"></button><button id="sim-close" class="ap-btn" data-i18n-title="simClose">✕</button></div>
   </div>
   <div class="sim-tl"><div id="sim-track" class="sim-track"><div id="sim-fill"></div></div>
     <div class="sim-dots" id="sim-dots"></div></div>
   <div class="sim-read"><div class="sim-rh"><b id="sim-stage"></b><span id="sim-time"></span></div><p id="sim-exp"></p></div>
 </div>
+<div id="bm-modal" hidden><div class="bm-dlg" role="dialog" aria-modal="true" aria-labelledby="bm-mtitle"><div class="bm-head"><h3 id="bm-mtitle"></h3><button class="icon-btn" data-bma="close" data-i18n-title="bmClose">✕</button></div><div id="bm-list"></div><div class="bm-foot" id="bm-foot"></div></div></div>
 <p class="hint" data-i18n="hint"></p>
 <div id="tooltip" hidden></div>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="logo" viewBox="0 0 64 64"><circle cx="32" cy="12" r="8" fill="none" stroke="#7cc4ff" stroke-width="3"/><path d="M32 22v24M18 28l14 4 14-4M24 60l8-14 8 14" fill="none" stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"/><path d="M33 31c3-4 9-2 8 3-1 4-8 8-8 8s-7-4-8-8c-1-5 5-7 8-3z" fill="#ff4d5e"/></symbol></defs></svg>
