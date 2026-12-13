@@ -293,3 +293,14 @@ body.drawer-open #sidebar{transform:none}
   .brand{min-width:0;overflow:hidden;flex:1 1 auto}
   .brand h1{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 }
+
+/* v10: vocabulary deck pills + beginner ID / JA cards */
+.vdeck{display:flex;gap:6px;margin:2px 0 8px}
+.vdk{display:inline-flex;align-items:baseline;gap:5px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;color:#cfe1f5;cursor:pointer;padding:4px 11px;font-size:12px;line-height:1.2}
+.vdk b{font-size:12.5px;letter-spacing:.04em}.vdk span{font-size:11px;color:var(--mut)}
+.vdk.on{background:linear-gradient(180deg,#2a74c9,#1d5aa6);border-color:rgba(120,180,255,.6);color:#fff}.vdk.on span{color:#d9ecff}
+.vcard.beg .vword{font-size:17px}
+.vcard.beg.ja .vword{font-size:18px;line-height:1.5}
+.vcard ruby rt{font-size:.55em;color:#9fc3e6;letter-spacing:0}
+.vcard.beg .ven{line-height:1.9}
+.vcard.beg .vtr .vtr-zh{color:var(--mut)}

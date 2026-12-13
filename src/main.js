@@ -7,6 +7,7 @@ import { SYS_EXTRA, ORGAN_FACT, UI3 } from "./explain.js";
 import { systemInfo, systemText, organText } from "./narration.js";
 import { VOCAB, slug, UI4 } from "./vocab.js";
 import { vocabForTopic, vocabRegex } from "./vocabmatch.js";
+import { begFor, begByKey } from "./vocab_beg.js";
 import { DigestSim } from "./digestsim.js";
 import { SIMT, STAGES, simStage, SIM_BTN } from "./digest_i18n.js";
 import { BM, BMT, bmSet, bmDel, bmClear, bmNewest, bmTime, bmOnChange, bmReplace } from "./bookmarks.js";
@@ -36,6 +37,10 @@ const ST = {
   syncWelcome: L5("Signed in · bookmarks syncing", "已登入，時間註記開始同步", "Sudah masuk · penanda disinkronkan", "ログインしました・記録を同期します", "Connecté · repères synchronisés"),
   syncNotReady: L5("Sync is loading — tap again", "同步服務準備中，請再按一次", "Sinkron sedang dimuat — ketuk lagi", "同期を準備中です。もう一度押してください", "Synchro en chargement — réessayez"),
   rwBack: L5("Back {n} s", "後退 {n} 秒", "Mundur {n} dtk", "{n} 秒戻る", "Reculer de {n} s"),
+  deckEN: L5("English · B2–C1 words", "英文 · B2–C1 單字", "Bahasa Inggris · kata B2–C1", "英語 · B2〜C1 単語", "Anglais · mots B2–C1"),
+  deckID: L5("Indonesian · beginner words", "印尼文 · 初階單字", "Bahasa Indonesia · kata pemula", "インドネシア語 · 初級単語", "Indonésien · mots débutant"),
+  deckJA: L5("Japanese · N5 words", "日文 · N5 單字", "Bahasa Jepang · kata N5", "日本語 · N5 単語", "Japonais · mots N5"),
+  begLevel: L5("Beginner", "初階", "Pemula", "初級", "Débutant"),
   rwSet: L5("Rewind seconds", "後退秒數", "Detik mundur", "戻る秒数", "Secondes de recul"),
 };
 const LS_KEY = "ha3d.lang", SEX_KEY = "ha3d.sex";
@@ -245,7 +250,7 @@ function setSex(v) {
 }
 function setLang(code) {
   if (!LANGS.some((l) => l.code === code)) return;
-  lang = code; localStorage.setItem(LS_KEY, code);
+  lang = code; localStorage.setItem(LS_KEY, code); deckSession = null;
   $("#lang").value = code;
   renderTexts();
 }
@@ -327,22 +332,34 @@ $("#info-focus").onclick = () => { const pn = state.panel; if (!pn) return; fram
 const audio = new Audio(); audio.preload = "metadata";
 const vocabAudio = new Audio(); vocabAudio.preload = "none";
 let vocabList = [], vocabRevealAll = false;
+// v10: vocabulary deck (EN B2–C1 / ID beginner / JA N5). UI language id/ja picks that deck; other languages keep the user's pick.
+let deckPick = localStorage.getItem("ha3d.deckPick"); if (!["en", "id", "ja"].includes(deckPick)) deckPick = "en";
+let deckSession = null;
+function curDeck() { return deckSession || (lang === "id" ? "id" : lang === "ja" ? "ja" : deckPick); }
+function setDeck(d) { if (!["en", "id", "ja"].includes(d)) return; if (lang === "id" || lang === "ja") deckSession = d; else { deckPick = d; deckSession = null; localStorage.setItem("ha3d.deckPick", d); } }
+function vocabFor(type, key) {
+  const d = curDeck();
+  if (d === "en") return vocabForTopic(type, key);
+  const sk = type === "sys" ? key : ORGANS[key]?.system;
+  return begFor(d, String(sk || "").replace(/^reproductive_.*/, "reproductive")).map((v) => ({ v }));
+}
 function hl(text) {
   let h = esc(text);
-  if (lang !== "en" || !vocabList.length) return h;
+  if (lang !== "en" || curDeck() !== "en" || !vocabList.length) return h;
   for (const { v } of vocabList) h = h.replace(new RegExp("\\b(" + v.match + ")\\b", "gi"), '<button class="vw" data-v="' + slug(v.word) + '">$1</button>');
   return h;
 }
 function markVocabPlaying(id) { document.querySelectorAll("#info-vocab .vplay").forEach((b) => b.classList.toggle("playing", b.dataset.play === id)); }
 function playVocab(id, text) {
   audio.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); player.tts = false; updatePlayer();
-  const src = import.meta.env.BASE_URL + "audio/vocab/" + id + ".mp3";
+  const dir = id.startsWith("vid-") ? "vocab-id/" : id.startsWith("vja-") ? "vocab-ja/" : "vocab/";
+  const src = import.meta.env.BASE_URL + "audio/" + dir + id + ".mp3";
   if (vocabAudio.dataset.id === id && !vocabAudio.paused) { vocabAudio.pause(); markVocabPlaying(null); return; }
   vocabAudio.dataset.id = id; vocabAudio.src = src; vocabAudio.playbackRate = Math.min(player.speed, 1);
   markVocabPlaying(id);
   vocabAudio.play().catch(() => {
     if (!window.speechSynthesis) return;
-    const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = Math.min(player.speed, 1); u.onend = () => markVocabPlaying(null); speechSynthesis.speak(u);
+    const u = new SpeechSynthesisUtterance(text); u.lang = id.startsWith("vid-") ? "id-ID" : id.startsWith("vja-") ? "ja-JP" : "en-US"; u.rate = Math.min(player.speed, 1); u.onend = () => markVocabPlaying(null); speechSynthesis.speak(u);
   });
 }
 vocabAudio.addEventListener("ended", () => markVocabPlaying(null));
@@ -350,14 +367,32 @@ vocabAudio.addEventListener("pause", () => markVocabPlaying(null));
 audio.addEventListener("play", () => { vocabAudio.pause(); markVocabPlaying(null); narrStart(); });
 audio.addEventListener("pause", () => narrStop());
 audio.addEventListener("ended", () => narrStop());
+function begCard(v) {
+  const sl = v.key, rv = vocabRevealAll, zhUI = lang === "zh-TW";
+  const mean = zhUI ? v.zh : v.en + " · " + v.zh;
+  const boldId = (h) => (v.deck === "id" ? h.replace(new RegExp("(^|[^\\p{L}])(" + v.word + ")(?![\\p{L}])", "giu"), "$1<b>$2</b>") : h);
+  return '<div class="vcard beg ' + v.deck + '" id="vc-' + sl + '"><div class="vrow"><button class="vplay" data-play="' + sl + '-word" data-text="' + esc(v.word) + '" title="' + esc(t("playWord")) + '" aria-label="' + esc(t("playWord")) + '">🔊</button>' +
+    '<span class="vmain"><b class="vword" lang="' + v.deck + '">' + v.html + '</b><span class="vipa">' + esc(v.sub) + '</span></span>' +
+    '<span class="vacts"><button class="vmean-btn" data-act="mean">' + esc(t(rv ? "hideMeaning" : "showMeaning")) + '</button><button class="bmbtn vbm" data-bm="voc:' + sl + '">🏷</button></span></div>' +
+    '<div class="vmean"' + (rv ? "" : " hidden") + ">" + esc(mean) + "</div>" +
+    v.ex.map((e, i) => {
+      const tr = zhUI ? esc(e[1]) : esc(e[2]) + '<span class="vtr-zh"> · ' + esc(e[1]) + "</span>";
+      return '<div class="vex"><button class="vplay sm" data-play="' + sl + "-ex" + (i + 1) + '" data-text="' + esc(e[0]) + '" title="' + esc(t("playSentence")) + '" aria-label="' + esc(t("playSentence")) + '">🔊</button>' +
+        '<div class="vex-body"><button class="vmask" data-act="reveal"' + (rv ? " hidden" : "") + ">" + esc(t("tapReveal")) + "</button>" +
+        '<div class="vtext"' + (rv ? "" : " hidden") + ' data-act="hide"><div class="ven" lang="' + v.deck + '">' + boldId(e[3]) + '</div><div class="vtr">' + tr + "</div></div></div></div>";
+    }).join("") + "</div>";
+}
 function renderVocab() {
   const box = $("#info-vocab");
-  if (!vocabList.length) { box.hidden = true; box.innerHTML = ""; return; }
+  if (!vocabList.length && !state.panel) { box.hidden = true; box.innerHTML = ""; return; }
   box.hidden = false;
   const trIdx = { en: 1, "zh-TW": 2, id: 3, ja: 4, fr: 5 }[lang];
-  box.innerHTML = '<div class="vocab-head"><h4>' + esc(t("vocabTitle")) + '</h4><button class="btn sm ghost" id="vocab-all" data-act="all">' + esc(t(vocabRevealAll ? "hideAll" : "showAll")) + '</button></div>' +
+  const dk = curDeck();
+  const pills = '<div class="vdeck" role="tablist">' + [["en", "EN", "B2"], ["id", "ID", t("begLevel")], ["ja", "JA", "N5"]].map(([d, a, lv]) => '<button class="vdk' + (d === dk ? " on" : "") + '" role="tab" aria-selected="' + (d === dk) + '" data-deck="' + d + '" title="' + esc(t("deck" + a)) + '"><b>' + a + "</b><span>" + esc(lv) + "</span></button>").join("") + "</div>";
+  box.innerHTML = '<div class="vocab-head"><h4>' + esc(t("vocabTitle")) + '</h4><button class="btn sm ghost" id="vocab-all" data-act="all">' + esc(t(vocabRevealAll ? "hideAll" : "showAll")) + '</button></div>' + pills +
     '<p class="vhint">🎧 ' + esc(t("hint")) + "</p>" +
     vocabList.map(({ v }) => {
+      if (v.deck) return begCard(v);
       const sl = slug(v.word), rv = vocabRevealAll;
       return '<div class="vcard" id="vc-' + sl + '"><div class="vrow"><button class="vplay" data-play="' + sl + '-word" data-text="' + esc(v.word) + '" title="' + esc(t("playWord")) + '" aria-label="' + esc(t("playWord")) + '">🔊</button>' +
         '<span class="vmain"><b class="vword">' + esc(v.word) + '</b><span class="vipa">' + esc(v.ipa) + " · " + esc(v.pos) + '</span></span>' +
@@ -426,7 +461,7 @@ function renderInfo() {
     $("#info-name").textContent = i.name[lang];
     $("#info-sys").innerHTML = '<span class="dot" style="background:' + i.color + '"></span>' + esc(i.role[lang]);
     $("#info-h-overview").textContent = t("overview");
-    vocabList = vocabForTopic("sys", id);
+    vocabList = vocabFor("sys", id);
     $("#info-fn").innerHTML = hl(i.overview[lang]);
     $("#info-sysfn").innerHTML = hl(i.fn[lang]);
     $("#info-facts").innerHTML = i.facts.map((f) => "<li>" + hl(f[lang]) + "</li>").join("");
@@ -441,7 +476,7 @@ function renderInfo() {
     $("#info-name").textContent = o.name[lang];
     $("#info-sys").innerHTML = '<button class="badge" data-sysopen="' + o.system + '"><span class="dot" style="background:' + si.color + '"></span>' + esc(t("system")) + ": " + esc(si.name[lang]) + "</button>";
     $("#info-h-overview").textContent = t("fn");
-    vocabList = vocabForTopic("org", pn.key);
+    vocabList = vocabFor("org", pn.key);
     $("#info-fn").innerHTML = hl(o.fn[lang]);
     $("#info-sysfn").innerHTML = hl(si.role[lang] + " — " + si.fn[lang]);
     $("#info-facts").innerHTML = [ORGAN_FACT[pn.key], si.facts[0], si.facts[1]].map((f) => "<li>" + hl(f[lang]) + "</li>").join("");
@@ -460,6 +495,7 @@ function renderInfo() {
 }
 $("#info-vocab").addEventListener("click", (e) => {
   const pb = e.target.closest("[data-play]"); if (pb) { playVocab(pb.dataset.play, pb.dataset.text); return; }
+  const dkb = e.target.closest("[data-deck]"); if (dkb) { if (dkb.dataset.deck !== curDeck()) { vocabAudio.pause(); setDeck(dkb.dataset.deck); renderInfo(); } return; }
   const a = e.target.closest("[data-act]"); if (!a) return;
   const card = a.closest(".vcard");
   if (a.dataset.act === "all") { vocabRevealAll = !vocabRevealAll; const keep = vocabAudio.dataset.id; renderVocab(); bmPaint(); if (!vocabAudio.paused) markVocabPlaying(keep); }
@@ -556,7 +592,7 @@ function bmTopic(type, k, sx) {
 function bmLabel(key) {
   const it = BM.items[key]; if (!it) return key;
   if (it.kind === "sys" || it.kind === "org") return bmTopic(it.kind, it.k, it.sex);
-  if (it.kind === "voc") return bmTopic(it.ctx, it.ck, it.sex) + "・" + it.word;
+  if (it.kind === "voc") return bmTopic(it.ctx, it.ck, it.sex) + "・" + it.word + (it.deck && it.deck !== "en" ? " [" + it.deck.toUpperCase() + "]" : "");
   if (it.kind === "sim") return t(SIM_NAME[it.mode]) + "・" + simStage(it.mode, it.s, it.sex || sex, lang).name;
   return key;
 }
@@ -573,7 +609,7 @@ function bmData(key) {
   const kind = key.slice(0, 3), rest = key.slice(4).split("@")[0];
   if (kind === "sys") return { kind, k: rest, sex };
   if (kind === "org") return { kind, k: rest, sex };
-  if (kind === "voc") { const v = VOCAB.find((x) => slug(x.word) === rest), pn = state.panel || { type: "sys", key: "body" }; return { kind, word: v ? v.word : rest, ctx: pn.type, ck: pn.key, sex }; }
+  if (kind === "voc") { const pn = state.panel || { type: "sys", key: "body" }, b = begByKey(rest); if (b) return { kind, word: b.word, deck: b.deck, vk: b.key, ctx: pn.type, ck: pn.key, sex }; const v = VOCAB.find((x) => slug(x.word) === rest); return { kind, word: v ? v.word : rest, deck: "en", ctx: pn.type, ck: pn.key, sex }; }
   const [mode, s] = rest.split(":"); return { kind: "sim", mode, s: +s, sex };
 }
 function bmStamp(key) { const old = bmSet(key, bmData(key)); toast(t(old ? "bmUpdated" : "bmAdded") + "・" + bmTime(BM.items[key].t)); bmPaint(); }
@@ -632,8 +668,9 @@ function bmGo(key) {
   if (window.innerWidth < 860) document.body.classList.remove("drawer-open");
   if (it.kind === "sim") { startSim(it.mode); sim.setStage(it.s); simLastStage = -1; updateSimHud(); bmPaint(); return; }
   const type = it.kind === "voc" ? it.ctx : it.kind, k = it.kind === "voc" ? it.ck : it.k;
+  if (it.kind === "voc") { const d = it.deck || (key.startsWith("voc:vid-") ? "id" : key.startsWith("voc:vja-") ? "ja" : "en"); if (d !== curDeck()) setDeck(d); }
   bmOpenTopic(type, k);
-  if (it.kind === "voc") requestAnimationFrame(() => { const c = document.getElementById("vc-" + slug(it.word)); if (c) { c.scrollIntoView({ block: "center" }); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } });
+  if (it.kind === "voc") requestAnimationFrame(() => { const c = document.getElementById("vc-" + (it.vk || key.slice(4))); if (c) { c.scrollIntoView({ block: "center" }); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } });
   else $("#info").scrollTop = 0;
 }
 document.addEventListener("click", (e) => {
@@ -829,4 +866,4 @@ $("#loading").remove();
 frame();
 
 // Hooks for automated checks
-window.__anatomy = { syncState, rewind: () => rewindSec, narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
+window.__anatomy = { deck: () => curDeck(), setDeck: (d) => { setDeck(d); renderInfo(); }, syncState, rewind: () => rewindSec, narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };

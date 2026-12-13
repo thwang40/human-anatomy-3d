@@ -1,0 +1,3044 @@
+[
+ {
+  "dir": "vocab-id",
+  "file": "vid-01-word.mp3",
+  "text": "jantung",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-01-ex1.mp3",
+  "text": "Jantung saya berdetak cepat setelah berlari.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-01-ex2.mp3",
+  "text": "Dokter mendengarkan jantung saya.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-02-word.mp3",
+  "text": "darah",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-02-ex1.mp3",
+  "text": "Saya mau tes darah besok pagi.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-02-ex2.mp3",
+  "text": "Golongan darah saya O.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-03-word.mp3",
+  "text": "pembuluh darah",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-03-ex1.mp3",
+  "text": "Pembuluh darah membawa darah ke seluruh tubuh.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-03-ex2.mp3",
+  "text": "Olahraga baik untuk pembuluh darah.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-04-word.mp3",
+  "text": "tekanan darah",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-04-ex1.mp3",
+  "text": "Tekanan darah saya agak tinggi hari ini.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-04-ex2.mp3",
+  "text": "Suster, tolong ukur tekanan darah saya.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-05-word.mp3",
+  "text": "berdetak",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-05-ex1.mp3",
+  "text": "Jantung saya berdetak kencang waktu saya gugup.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-05-ex2.mp3",
+  "text": "Jantung bayi berdetak lebih cepat.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-06-word.mp3",
+  "text": "mengalir",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-06-ex1.mp3",
+  "text": "Darah mengalir ke seluruh tubuh.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-06-ex2.mp3",
+  "text": "Air mengalir dari keran.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-07-word.mp3",
+  "text": "berdarah",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-07-ex1.mp3",
+  "text": "Jari saya berdarah karena kena pisau.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-07-ex2.mp3",
+  "text": "Gusi saya berdarah waktu sikat gigi.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-08-word.mp3",
+  "text": "hidung",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-08-ex1.mp3",
+  "text": "Hidung saya mampet karena pilek.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-08-ex2.mp3",
+  "text": "Tolong tutup hidung dan mulut saat batuk.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-09-word.mp3",
+  "text": "tenggorokan",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-09-ex1.mp3",
+  "text": "Tenggorokan saya sakit sejak kemarin.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-09-ex2.mp3",
+  "text": "Minum air hangat baik untuk tenggorokan.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-10-word.mp3",
+  "text": "paru-paru",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-10-ex1.mp3",
+  "text": "Merokok tidak baik untuk paru-paru.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-10-ex2.mp3",
+  "text": "Dokter memeriksa paru-paru saya dengan stetoskop.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-11-word.mp3",
+  "text": "napas",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-11-ex1.mp3",
+  "text": "Tarik napas dalam-dalam.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-11-ex2.mp3",
+  "text": "Saya sesak napas setelah naik tangga.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-12-word.mp3",
+  "text": "bernapas",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-12-ex1.mp3",
+  "text": "Bernapas pelan-pelan, ya.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-12-ex2.mp3",
+  "text": "Saya susah bernapas di ruangan ini.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-13-word.mp3",
+  "text": "menghirup",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-13-ex1.mp3",
+  "text": "Saya suka menghirup udara segar di pagi hari.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-13-ex2.mp3",
+  "text": "Jangan menghirup asap rokok.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-14-word.mp3",
+  "text": "mengembuskan",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-14-ex1.mp3",
+  "text": "Silakan mengembuskan napas pelan-pelan.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-14-ex2.mp3",
+  "text": "Dia mengembuskan napas panjang karena lelah.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-15-word.mp3",
+  "text": "batuk",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-15-ex1.mp3",
+  "text": "Saya batuk dan pilek sudah tiga hari.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-15-ex2.mp3",
+  "text": "Ini obat batuk, diminum tiga kali sehari.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-16-word.mp3",
+  "text": "mulut",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-16-ex1.mp3",
+  "text": "Tolong buka mulut Anda.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-16-ex2.mp3",
+  "text": "Jangan bicara dengan mulut penuh.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-17-word.mp3",
+  "text": "gigi",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-17-ex1.mp3",
+  "text": "Gigi saya sakit, saya mau ke dokter gigi.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-17-ex2.mp3",
+  "text": "Sikat gigi dua kali sehari.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-18-word.mp3",
+  "text": "perut",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-18-ex1.mp3",
+  "text": "Perut saya sakit setelah makan pedas.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-18-ex2.mp3",
+  "text": "Perut saya bunyi, saya lapar.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-19-word.mp3",
+  "text": "lambung",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-19-ex1.mp3",
+  "text": "Lambung saya perih kalau telat makan.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-19-ex2.mp3",
+  "text": "Kopi bisa membuat lambung tidak nyaman.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-20-word.mp3",
+  "text": "usus",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-20-ex1.mp3",
+  "text": "Makanan dicerna di usus.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-20-ex2.mp3",
+  "text": "Sayur dan buah baik untuk usus.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-21-word.mp3",
+  "text": "makan",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-21-ex1.mp3",
+  "text": "Ayo makan siang bersama.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-21-ex2.mp3",
+  "text": "Obat ini diminum sesudah makan.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-22-word.mp3",
+  "text": "minum",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-22-ex1.mp3",
+  "text": "Saya mau minum air putih.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-22-ex2.mp3",
+  "text": "Jangan lupa minum banyak air.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-23-word.mp3",
+  "text": "mengunyah",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-23-ex1.mp3",
+  "text": "Mengunyah makanan pelan-pelan baik untuk perut.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-23-ex2.mp3",
+  "text": "Saya susah mengunyah karena gigi sakit.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-24-word.mp3",
+  "text": "menelan",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-24-ex1.mp3",
+  "text": "Saya sakit waktu menelan makanan.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-24-ex2.mp3",
+  "text": "Anak kecil susah menelan obat.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-25-word.mp3",
+  "text": "lapar",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-25-ex1.mp3",
+  "text": "Saya lapar sekali, ayo makan.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-25-ex2.mp3",
+  "text": "Kamu sudah lapar belum?",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-26-word.mp3",
+  "text": "kenyang",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-26-ex1.mp3",
+  "text": "Terima kasih, saya sudah kenyang.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-26-ex2.mp3",
+  "text": "Nasi goreng ini bikin kenyang.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-27-word.mp3",
+  "text": "kepala",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-27-ex1.mp3",
+  "text": "Kepala saya terbentur pintu.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-27-ex2.mp3",
+  "text": "Pakai helm untuk melindungi kepala.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-28-word.mp3",
+  "text": "otak",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-28-ex1.mp3",
+  "text": "Tidur cukup baik untuk otak.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-28-ex2.mp3",
+  "text": "Otak saya capek setelah belajar lama.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-29-word.mp3",
+  "text": "saraf",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-29-ex1.mp3",
+  "text": "Saraf mengirim pesan dari otak ke tubuh.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-29-ex2.mp3",
+  "text": "Tangan saya kesemutan, mungkin sarafnya terjepit.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-30-word.mp3",
+  "text": "berpikir",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-30-ex1.mp3",
+  "text": "Saya perlu waktu untuk berpikir.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-30-ex2.mp3",
+  "text": "Jangan terlalu banyak berpikir, istirahat dulu.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-31-word.mp3",
+  "text": "ingat",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-31-ex1.mp3",
+  "text": "Saya tidak ingat nama obatnya.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-31-ex2.mp3",
+  "text": "Ingat, minum obat setelah makan.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-32-word.mp3",
+  "text": "lupa",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-32-ex1.mp3",
+  "text": "Maaf, saya lupa bawa kartu asuransi.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-32-ex2.mp3",
+  "text": "Saya sering lupa minum air.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-33-word.mp3",
+  "text": "tidur",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-33-ex1.mp3",
+  "text": "Saya tidur jam sebelas malam.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-33-ex2.mp3",
+  "text": "Saya tidak bisa tidur semalam.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-34-word.mp3",
+  "text": "pusing",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-34-ex1.mp3",
+  "text": "Saya pusing kalau berdiri terlalu cepat.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-34-ex2.mp3",
+  "text": "Saya pusing karena kurang tidur.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-35-word.mp3",
+  "text": "sakit kepala",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-35-ex1.mp3",
+  "text": "Saya sakit kepala sejak pagi.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-35-ex2.mp3",
+  "text": "Apakah ada obat sakit kepala?",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-36-word.mp3",
+  "text": "tulang",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-36-ex1.mp3",
+  "text": "Susu baik untuk tulang.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-36-ex2.mp3",
+  "text": "Hati-hati, ikan ini banyak tulangnya.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-37-word.mp3",
+  "text": "sendi",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-37-ex1.mp3",
+  "text": "Sendi saya sakit kalau cuaca dingin.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-37-ex2.mp3",
+  "text": "Lakukan pemanasan supaya sendi tidak cedera.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-38-word.mp3",
+  "text": "leher",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-38-ex1.mp3",
+  "text": "Leher saya kaku setelah kerja di komputer.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-38-ex2.mp3",
+  "text": "Pakai syal supaya leher tetap hangat.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-39-word.mp3",
+  "text": "bahu",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-39-ex1.mp3",
+  "text": "Bahu saya pegal karena tas berat.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-39-ex2.mp3",
+  "text": "Tolong pijat bahu saya sebentar.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-40-word.mp3",
+  "text": "punggung",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-40-ex1.mp3",
+  "text": "Punggung saya sakit karena duduk terlalu lama.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-40-ex2.mp3",
+  "text": "Tidur telentang baik untuk punggung.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-41-word.mp3",
+  "text": "pinggang",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-41-ex1.mp3",
+  "text": "Pinggang saya sakit setelah angkat barang.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-41-ex2.mp3",
+  "text": "Celana ini terlalu ketat di pinggang.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-42-word.mp3",
+  "text": "lutut",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-42-ex1.mp3",
+  "text": "Lutut saya sakit waktu naik tangga.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-42-ex2.mp3",
+  "text": "Anak itu jatuh dan lututnya luka.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-43-word.mp3",
+  "text": "berdiri",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-43-ex1.mp3",
+  "text": "Silakan berdiri di sini.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-43-ex2.mp3",
+  "text": "Saya capek berdiri seharian.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-44-word.mp3",
+  "text": "duduk",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-44-ex1.mp3",
+  "text": "Silakan duduk.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-44-ex2.mp3",
+  "text": "Jangan duduk terlalu lama, sering-sering jalan.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-45-word.mp3",
+  "text": "berjalan",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-45-ex1.mp3",
+  "text": "Saya berjalan kaki ke kantor setiap pagi.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-45-ex2.mp3",
+  "text": "Berjalan 30 menit sehari baik untuk kesehatan.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-46-word.mp3",
+  "text": "berlari",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-46-ex1.mp3",
+  "text": "Saya suka berlari di taman pada hari Minggu.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-46-ex2.mp3",
+  "text": "Jangan berlari di dalam rumah sakit.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-47-word.mp3",
+  "text": "patah",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-47-ex1.mp3",
+  "text": "Kaki saya patah waktu main sepak bola.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-47-ex2.mp3",
+  "text": "Tulang tangannya patah, jadi harus digips.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-48-word.mp3",
+  "text": "mata",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-48-ex1.mp3",
+  "text": "Mata saya merah dan gatal.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-48-ex2.mp3",
+  "text": "Istirahatkan mata setiap satu jam.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-49-word.mp3",
+  "text": "cahaya",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-49-ex1.mp3",
+  "text": "Cahaya ini terlalu terang untuk mata saya.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-49-ex2.mp3",
+  "text": "Saya suka membaca dengan cahaya matahari pagi.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-50-word.mp3",
+  "text": "air mata",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-50-ex1.mp3",
+  "text": "Air mata saya keluar karena memotong bawang.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-50-ex2.mp3",
+  "text": "Filmnya sedih sekali, air mata saya keluar terus.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-51-word.mp3",
+  "text": "melihat",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-51-ex1.mp3",
+  "text": "Saya tidak bisa melihat tulisan itu dengan jelas.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-51-ex2.mp3",
+  "text": "Boleh saya melihat menunya?",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-52-word.mp3",
+  "text": "menonton",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-52-ex1.mp3",
+  "text": "Saya suka menonton film di akhir pekan.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-52-ex2.mp3",
+  "text": "Jangan menonton HP terlalu dekat.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-53-word.mp3",
+  "text": "membaca",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-53-ex1.mp3",
+  "text": "Saya pakai kacamata untuk membaca.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-53-ex2.mp3",
+  "text": "Saya membaca buku sebelum tidur.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-54-word.mp3",
+  "text": "berkedip",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-54-ex1.mp3",
+  "text": "Kalau mata kering, sering-sering berkedip.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-54-ex2.mp3",
+  "text": "Lampu itu berkedip terus.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-55-word.mp3",
+  "text": "terang",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-55-ex1.mp3",
+  "text": "Kamar ini terang sekali.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-55-ex2.mp3",
+  "text": "Layarnya terlalu terang, tolong dikurangi.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-56-word.mp3",
+  "text": "gelap",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-56-ex1.mp3",
+  "text": "Di luar sudah gelap.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-56-ex2.mp3",
+  "text": "Jangan membaca di tempat gelap.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-57-word.mp3",
+  "text": "ginjal",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-57-ex1.mp3",
+  "text": "Minum cukup air baik untuk ginjal.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-57-ex2.mp3",
+  "text": "Dokter mau memeriksa fungsi ginjal saya.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-58-word.mp3",
+  "text": "air",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-58-ex1.mp3",
+  "text": "Minta air putih satu gelas, ya.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-58-ex2.mp3",
+  "text": "Saya minum dua liter air setiap hari.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-59-word.mp3",
+  "text": "toilet",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-59-ex1.mp3",
+  "text": "Permisi, toiletnya di mana?",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-59-ex2.mp3",
+  "text": "Saya mau ke kamar mandi sebentar.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-60-word.mp3",
+  "text": "buang air kecil",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-60-ex1.mp3",
+  "text": "Saya sering buang air kecil di malam hari.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-60-ex2.mp3",
+  "text": "Sakit waktu buang air kecil, Dok.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-61-word.mp3",
+  "text": "kencing",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-61-ex1.mp3",
+  "text": "Adik mau kencing, toiletnya di mana?",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-61-ex2.mp3",
+  "text": "Jangan menahan kencing terlalu lama.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-62-word.mp3",
+  "text": "haus",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-62-ex1.mp3",
+  "text": "Saya haus, ada air minum?",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-62-ex2.mp3",
+  "text": "Cuaca panas bikin cepat haus.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-63-word.mp3",
+  "text": "kuman",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-63-ex1.mp3",
+  "text": "Cuci tangan supaya kuman hilang.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-63-ex2.mp3",
+  "text": "Jangan makan makanan yang jatuh, banyak kumannya.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-64-word.mp3",
+  "text": "demam",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-64-ex1.mp3",
+  "text": "Anak saya demam tinggi tadi malam.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-64-ex2.mp3",
+  "text": "Kalau demam, banyak minum dan istirahat.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-65-word.mp3",
+  "text": "pilek",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-65-ex1.mp3",
+  "text": "Saya pilek, hidung saya meler terus.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-65-ex2.mp3",
+  "text": "Pakai jaket supaya tidak pilek.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-66-word.mp3",
+  "text": "obat",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-66-ex1.mp3",
+  "text": "Apotek di mana? Saya mau beli obat.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-66-ex2.mp3",
+  "text": "Obat ini diminum dua kali sehari.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-67-word.mp3",
+  "text": "sakit",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-67-ex1.mp3",
+  "text": "Saya sakit, hari ini tidak masuk kerja.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-67-ex2.mp3",
+  "text": "Bagian mana yang sakit?",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-68-word.mp3",
+  "text": "sehat",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-68-ex1.mp3",
+  "text": "Semoga cepat sehat kembali!",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-68-ex2.mp3",
+  "text": "Makan sayur supaya badan sehat.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-69-word.mp3",
+  "text": "sembuh",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-69-ex1.mp3",
+  "text": "Semoga lekas sembuh!",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-69-ex2.mp3",
+  "text": "Batuk saya sudah sembuh.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-70-word.mp3",
+  "text": "istirahat",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-70-ex1.mp3",
+  "text": "Anda perlu istirahat dua hari.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-70-ex2.mp3",
+  "text": "Ayo istirahat sebentar.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-71-word.mp3",
+  "text": "minum obat",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-71-ex1.mp3",
+  "text": "Jangan lupa minum obat sesudah makan.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-71-ex2.mp3",
+  "text": "Saya sudah minum obat tadi pagi.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-72-word.mp3",
+  "text": "laki-laki",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-72-ex1.mp3",
+  "text": "Toilet laki-laki di sebelah kiri.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-72-ex2.mp3",
+  "text": "Anak pertama saya laki-laki.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-73-word.mp3",
+  "text": "perempuan",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-73-ex1.mp3",
+  "text": "Dokternya perempuan.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-73-ex2.mp3",
+  "text": "Dia punya dua anak perempuan.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-74-word.mp3",
+  "text": "bayi",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-74-ex1.mp3",
+  "text": "Bayinya sedang tidur.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-74-ex2.mp3",
+  "text": "Berapa umur bayi Anda?",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-75-word.mp3",
+  "text": "hamil",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-75-ex1.mp3",
+  "text": "Istri saya sedang hamil lima bulan.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-75-ex2.mp3",
+  "text": "Ibu hamil boleh duduk di sini.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-76-word.mp3",
+  "text": "lahir",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-76-ex1.mp3",
+  "text": "Saya lahir di Tainan.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-76-ex2.mp3",
+  "text": "Anak saya lahir bulan Mei.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-77-word.mp3",
+  "text": "melahirkan",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-77-ex1.mp3",
+  "text": "Kakak saya melahirkan anak kedua kemarin.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-77-ex2.mp3",
+  "text": "Dia melahirkan di rumah sakit ini.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-78-word.mp3",
+  "text": "tumbuh",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-78-ex1.mp3",
+  "text": "Anak-anak tumbuh dengan cepat.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-78-ex2.mp3",
+  "text": "Makan sayur supaya cepat tumbuh besar.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-79-word.mp3",
+  "text": "tubuh",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-79-ex1.mp3",
+  "text": "Olahraga membuat tubuh lebih sehat.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-79-ex2.mp3",
+  "text": "Badan saya lemas hari ini.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-80-word.mp3",
+  "text": "kulit",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-80-ex1.mp3",
+  "text": "Kulit saya gatal dan merah.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-80-ex2.mp3",
+  "text": "Pakai tabir surya untuk melindungi kulit.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-81-word.mp3",
+  "text": "wajah",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-81-ex1.mp3",
+  "text": "Cuci wajah sebelum tidur.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-81-ex2.mp3",
+  "text": "Wajahmu pucat, kamu sakit?",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-82-word.mp3",
+  "text": "telinga",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-82-ex1.mp3",
+  "text": "Telinga saya sakit setelah berenang.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-82-ex2.mp3",
+  "text": "Suaranya terlalu keras untuk telinga.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-83-word.mp3",
+  "text": "tangan",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-83-ex1.mp3",
+  "text": "Cuci tangan sebelum makan.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-83-ex2.mp3",
+  "text": "Tangan saya dingin sekali.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-84-word.mp3",
+  "text": "jari",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-84-ex1.mp3",
+  "text": "Jari saya terjepit pintu.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-84-ex2.mp3",
+  "text": "Dia memakai cincin di jari manis.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-85-word.mp3",
+  "text": "kaki",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-85-ex1.mp3",
+  "text": "Kaki saya pegal setelah jalan jauh.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-85-ex2.mp3",
+  "text": "Lepas sepatu dan cuci kaki.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-86-word.mp3",
+  "text": "menyentuh",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-86-ex1.mp3",
+  "text": "Jangan menyentuh luka dengan tangan kotor.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-86-ex2.mp3",
+  "text": "Tolong jangan menyentuh barang di toko ini.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-87-word.mp3",
+  "text": "merasa",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-87-ex1.mp3",
+  "text": "Saya merasa lebih baik hari ini.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-87-ex2.mp3",
+  "text": "Saya merasa capek sekali.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-88-word.mp3",
+  "text": "panas",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-88-ex1.mp3",
+  "text": "Hari ini panas sekali.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-88-ex2.mp3",
+  "text": "Hati-hati, supnya masih panas.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-89-word.mp3",
+  "text": "dingin",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-89-ex1.mp3",
+  "text": "Saya kedinginan, AC-nya terlalu dingin.",
+  "voice": "id-ID-GadisNeural"
+ },
+ {
+  "dir": "vocab-id",
+  "file": "vid-89-ex2.mp3",
+  "text": "Air dingin enak kalau cuaca panas.",
+  "voice": "id-ID-ArdiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-01-word.mp3",
+  "text": "心臓",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-01-ex1.mp3",
+  "text": "運動の後、心臓がドキドキします。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-01-ex2.mp3",
+  "text": "お医者さんが心臓の音を聞きました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-02-word.mp3",
+  "text": "ち",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-02-ex1.mp3",
+  "text": "明日の朝、血の検査をします。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-02-ex2.mp3",
+  "text": "指から血が少し出ました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-03-word.mp3",
+  "text": "血管",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-03-ex1.mp3",
+  "text": "血管は体中にあります。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-03-ex2.mp3",
+  "text": "野菜は血管にいいです。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-04-word.mp3",
+  "text": "血圧",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-04-ex1.mp3",
+  "text": "毎朝、血圧を測ります。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-04-ex2.mp3",
+  "text": "今日は血圧が少し高いです。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-05-word.mp3",
+  "text": "流れる",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-05-ex1.mp3",
+  "text": "血は体の中を流れます。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-05-ex2.mp3",
+  "text": "川の水がきれいに流れています。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-06-word.mp3",
+  "text": "血が出る",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-06-ex1.mp3",
+  "text": "ナイフで指を切って、血が出ました。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-06-ex2.mp3",
+  "text": "歯を磨くと、血が出ます。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-07-word.mp3",
+  "text": "ドキドキする",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-07-ex1.mp3",
+  "text": "発表の前は、いつもドキドキします。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-07-ex2.mp3",
+  "text": "階段を走って、ドキドキしています。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-08-word.mp3",
+  "text": "はな",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-08-ex1.mp3",
+  "text": "風邪で鼻が詰まっています。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-08-ex2.mp3",
+  "text": "鼻水が止まりません。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-09-word.mp3",
+  "text": "のど",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-09-ex1.mp3",
+  "text": "昨日からのどが痛いです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-09-ex2.mp3",
+  "text": "温かいお茶はのどにいいです。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-10-word.mp3",
+  "text": "はい",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-10-ex1.mp3",
+  "text": "たばこは肺によくないです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-10-ex2.mp3",
+  "text": "病院で肺のレントゲンを撮りました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-11-word.mp3",
+  "text": "いき",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-11-ex1.mp3",
+  "text": "大きく息をしてください。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-11-ex2.mp3",
+  "text": "階段を上ると、息が苦しいです。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-12-word.mp3",
+  "text": "吸う",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-12-ex1.mp3",
+  "text": "息を吸ってください。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-12-ex2.mp3",
+  "text": "朝、外で空気を吸います。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-13-word.mp3",
+  "text": "吐く",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-13-ex1.mp3",
+  "text": "ゆっくり息を吐いてください。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-13-ex2.mp3",
+  "text": "気分が悪くて、吐きそうです。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-14-word.mp3",
+  "text": "せきが出る",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-14-ex1.mp3",
+  "text": "夜になると、せきが出ます。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-14-ex2.mp3",
+  "text": "せきが出るときは、マスクをしてください。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-15-word.mp3",
+  "text": "くち",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-15-ex1.mp3",
+  "text": "口を大きく開けてください。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-15-ex2.mp3",
+  "text": "口の中が痛いです。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-16-word.mp3",
+  "text": "は",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-16-ex1.mp3",
+  "text": "歯が痛いので、歯医者に行きます。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-16-ex2.mp3",
+  "text": "毎晩、歯を磨きます。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-17-word.mp3",
+  "text": "おなか",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-17-ex1.mp3",
+  "text": "おなかが痛いです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-17-ex2.mp3",
+  "text": "冷たい物を食べて、おなかを壊しました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-18-word.mp3",
+  "text": "い",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-18-ex1.mp3",
+  "text": "胃が痛くて、何も食べられません。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-18-ex2.mp3",
+  "text": "コーヒーを飲みすぎると、胃によくないです。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-19-word.mp3",
+  "text": "食べる",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-19-ex1.mp3",
+  "text": "一緒に昼ご飯を食べましょう。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-19-ex2.mp3",
+  "text": "この薬はご飯を食べた後に飲みます。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-20-word.mp3",
+  "text": "飲む",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-20-ex1.mp3",
+  "text": "水をたくさん飲んでください。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-20-ex2.mp3",
+  "text": "毎朝、コーヒーを飲みます。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-21-word.mp3",
+  "text": "かむ",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-21-ex1.mp3",
+  "text": "よくかんで食べてください。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-21-ex2.mp3",
+  "text": "歯が痛くて、かめません。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-22-word.mp3",
+  "text": "おなかがすく",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-22-ex1.mp3",
+  "text": "おなかがすきました。何か食べませんか。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-22-ex2.mp3",
+  "text": "朝ご飯を食べなかったので、おなかがすいています。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-23-word.mp3",
+  "text": "おなかがいっぱい",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-23-ex1.mp3",
+  "text": "もうおなかがいっぱいです。ごちそうさまでした。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-23-ex2.mp3",
+  "text": "おなかがいっぱいで、もう食べられません。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-24-word.mp3",
+  "text": "あたま",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-24-ex1.mp3",
+  "text": "ドアに頭をぶつけました。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-24-ex2.mp3",
+  "text": "頭がぼーっとします。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-25-word.mp3",
+  "text": "のう",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-25-ex1.mp3",
+  "text": "よく寝ると、脳が休みます。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-25-ex2.mp3",
+  "text": "病院で脳の検査を受けました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-26-word.mp3",
+  "text": "考える",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-26-ex1.mp3",
+  "text": "ちょっと考えさせてください。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-26-ex2.mp3",
+  "text": "明日の予定を考えています。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-27-word.mp3",
+  "text": "覚える",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-27-ex1.mp3",
+  "text": "毎日、新しい言葉を五つ覚えます。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-27-ex2.mp3",
+  "text": "薬の名前を覚えていますか。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-28-word.mp3",
+  "text": "忘れる",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-28-ex1.mp3",
+  "text": "保険証を忘れました。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-28-ex2.mp3",
+  "text": "薬を飲むのを忘れないでください。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-29-word.mp3",
+  "text": "寝る",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-29-ex1.mp3",
+  "text": "毎晩、十一時に寝ます。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-29-ex2.mp3",
+  "text": "昨日はよく寝られませんでした。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-30-word.mp3",
+  "text": "眠い",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-30-ex1.mp3",
+  "text": "ご飯を食べた後は眠いです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-30-ex2.mp3",
+  "text": "眠いときは、少し休んでください。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-31-word.mp3",
+  "text": "頭が痛い",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-31-ex1.mp3",
+  "text": "朝から頭が痛いです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-31-ex2.mp3",
+  "text": "頭が痛いので、今日は早く帰ります。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-32-word.mp3",
+  "text": "ほね",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-32-ex1.mp3",
+  "text": "牛乳は骨にいいです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-32-ex2.mp3",
+  "text": "この魚は骨が多いです。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-33-word.mp3",
+  "text": "くび",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-33-ex1.mp3",
+  "text": "パソコンの仕事で首が痛いです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-33-ex2.mp3",
+  "text": "寒いので、首にマフラーを巻きます。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-34-word.mp3",
+  "text": "かた",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-34-ex1.mp3",
+  "text": "肩がこっています。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-34-ex2.mp3",
+  "text": "重いかばんで肩が痛くなりました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-35-word.mp3",
+  "text": "背中",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-35-ex1.mp3",
+  "text": "背中がかゆいです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-35-ex2.mp3",
+  "text": "長く座ると、背中が痛くなります。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-36-word.mp3",
+  "text": "こし",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-36-ex1.mp3",
+  "text": "重い物を持って、腰が痛いです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-36-ex2.mp3",
+  "text": "腰が痛いので、病院に行きます。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-37-word.mp3",
+  "text": "ひざ",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-37-ex1.mp3",
+  "text": "階段を上ると、ひざが痛いです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-37-ex2.mp3",
+  "text": "子どもが転んで、ひざをけがしました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-38-word.mp3",
+  "text": "立つ",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-38-ex1.mp3",
+  "text": "ここに立ってください。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-38-ex2.mp3",
+  "text": "一日中立って、足が疲れました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-39-word.mp3",
+  "text": "座る",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-39-ex1.mp3",
+  "text": "どうぞ、座ってください。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-39-ex2.mp3",
+  "text": "電車で座れませんでした。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-40-word.mp3",
+  "text": "歩く",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-40-ex1.mp3",
+  "text": "毎朝、駅まで歩きます。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-40-ex2.mp3",
+  "text": "毎日三十分歩くと、体にいいです。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-41-word.mp3",
+  "text": "走る",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-41-ex1.mp3",
+  "text": "日曜日に公園で走ります。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-41-ex2.mp3",
+  "text": "病院の中で走らないでください。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-42-word.mp3",
+  "text": "折れる",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-42-ex1.mp3",
+  "text": "サッカーをして、足の骨が折れました。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-42-ex2.mp3",
+  "text": "骨が折れているかもしれません。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-43-word.mp3",
+  "text": "め",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-43-ex1.mp3",
+  "text": "目が赤くて、かゆいです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-43-ex2.mp3",
+  "text": "パソコンを使うと、目が疲れます。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-44-word.mp3",
+  "text": "ひかり",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-44-ex1.mp3",
+  "text": "この光はまぶしいです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-44-ex2.mp3",
+  "text": "朝の光を浴びると、気持ちがいいです。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-45-word.mp3",
+  "text": "なみだ",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-45-ex1.mp3",
+  "text": "玉ねぎを切ると、涙が出ます。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-45-ex2.mp3",
+  "text": "悲しい映画を見て、涙が出ました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-46-word.mp3",
+  "text": "見る",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-46-ex1.mp3",
+  "text": "週末はよく映画を見ます。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-46-ex2.mp3",
+  "text": "ここを見てください。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-47-word.mp3",
+  "text": "見える",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-47-ex1.mp3",
+  "text": "小さい字がよく見えません。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-47-ex2.mp3",
+  "text": "窓から山が見えます。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-48-word.mp3",
+  "text": "読む",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-48-ex1.mp3",
+  "text": "寝る前に本を読みます。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-48-ex2.mp3",
+  "text": "薬の説明をよく読んでください。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-49-word.mp3",
+  "text": "明るい",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-49-ex1.mp3",
+  "text": "この部屋は明るいです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-49-ex2.mp3",
+  "text": "明るいところで本を読みましょう。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-50-word.mp3",
+  "text": "暗い",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-50-ex1.mp3",
+  "text": "外はもう暗いです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-50-ex2.mp3",
+  "text": "暗いところで本を読まないでください。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-51-word.mp3",
+  "text": "腎臓",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-51-ex1.mp3",
+  "text": "水をたくさん飲むと、腎臓にいいです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-51-ex2.mp3",
+  "text": "病院で腎臓の検査をしました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-52-word.mp3",
+  "text": "みず",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-52-ex1.mp3",
+  "text": "水を一杯ください。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-52-ex2.mp3",
+  "text": "暑い日は、水をたくさん飲みましょう。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-53-word.mp3",
+  "text": "トイレ",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-53-ex1.mp3",
+  "text": "すみません、トイレはどこですか。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-53-ex2.mp3",
+  "text": "トイレは二階にあります。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-54-word.mp3",
+  "text": "トイレに行く",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-54-ex1.mp3",
+  "text": "ちょっとトイレに行ってきます。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-54-ex2.mp3",
+  "text": "夜、何回もトイレに行きます。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-55-word.mp3",
+  "text": "のどが渇く",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-55-ex1.mp3",
+  "text": "のどが渇きました。水をください。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-55-ex2.mp3",
+  "text": "運動の後は、のどが渇きます。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-56-word.mp3",
+  "text": "病気",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-56-ex1.mp3",
+  "text": "病気で会社を休みました。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-56-ex2.mp3",
+  "text": "早く病気が治るといいですね。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-57-word.mp3",
+  "text": "ねつ",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-57-ex1.mp3",
+  "text": "熱が三十八度あります。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-57-ex2.mp3",
+  "text": "子どもが夜、熱を出しました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-58-word.mp3",
+  "text": "風邪",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-58-ex1.mp3",
+  "text": "風邪をひきました。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-58-ex2.mp3",
+  "text": "風邪をひかないように、手を洗いましょう。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-59-word.mp3",
+  "text": "くすり",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-59-ex1.mp3",
+  "text": "薬局で薬をもらいました。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-59-ex2.mp3",
+  "text": "この薬は一日三回です。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-60-word.mp3",
+  "text": "痛い",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-60-ex1.mp3",
+  "text": "どこが痛いですか。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-60-ex2.mp3",
+  "text": "足がとても痛いです。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-61-word.mp3",
+  "text": "元気",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-61-ex1.mp3",
+  "text": "お元気ですか。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-61-ex2.mp3",
+  "text": "薬を飲んで、元気になりました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-62-word.mp3",
+  "text": "治る",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-62-ex1.mp3",
+  "text": "風邪はもう治りました。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-62-ex2.mp3",
+  "text": "けがが治るまで、運動しないでください。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-63-word.mp3",
+  "text": "休む",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-63-ex1.mp3",
+  "text": "今日はゆっくり休んでください。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-63-ex2.mp3",
+  "text": "熱があるので、学校を休みます。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-64-word.mp3",
+  "text": "薬を飲む",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-64-ex1.mp3",
+  "text": "ご飯の後に薬を飲みます。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-64-ex2.mp3",
+  "text": "もう薬を飲みましたか。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-65-word.mp3",
+  "text": "おとこ",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-65-ex1.mp3",
+  "text": "男のトイレは右です。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-65-ex2.mp3",
+  "text": "男の子が生まれました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-66-word.mp3",
+  "text": "おんな",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-66-ex1.mp3",
+  "text": "女のお医者さんをお願いします。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-66-ex2.mp3",
+  "text": "女の子が二人います。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-67-word.mp3",
+  "text": "赤ちゃん",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-67-ex1.mp3",
+  "text": "赤ちゃんが寝ています。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-67-ex2.mp3",
+  "text": "赤ちゃんは何か月ですか。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-68-word.mp3",
+  "text": "生まれる",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-68-ex1.mp3",
+  "text": "私は台南で生まれました。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-68-ex2.mp3",
+  "text": "姉に赤ちゃんが生まれました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-69-word.mp3",
+  "text": "育つ",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-69-ex1.mp3",
+  "text": "子どもは早く育ちます。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-69-ex2.mp3",
+  "text": "私は田舎で育ちました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-70-word.mp3",
+  "text": "からだ",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-70-ex1.mp3",
+  "text": "体に気をつけてください。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-70-ex2.mp3",
+  "text": "運動は体にいいです。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-71-word.mp3",
+  "text": "はだ",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-71-ex1.mp3",
+  "text": "冬は肌が乾燥します。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-71-ex2.mp3",
+  "text": "日焼け止めで肌を守ります。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-72-word.mp3",
+  "text": "かお",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-72-ex1.mp3",
+  "text": "毎朝、顔を洗います。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-72-ex2.mp3",
+  "text": "顔色が悪いですよ。大丈夫ですか。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-73-word.mp3",
+  "text": "みみ",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-73-ex1.mp3",
+  "text": "耳が痛いです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-73-ex2.mp3",
+  "text": "祖父は耳が少し遠いです。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-74-word.mp3",
+  "text": "て",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-74-ex1.mp3",
+  "text": "ご飯の前に手を洗いましょう。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-74-ex2.mp3",
+  "text": "手が冷たいです。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-75-word.mp3",
+  "text": "ゆび",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-75-ex1.mp3",
+  "text": "ドアで指をはさみました。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-75-ex2.mp3",
+  "text": "料理の時、指を切ってしまいました。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-76-word.mp3",
+  "text": "あし",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-76-ex1.mp3",
+  "text": "たくさん歩いて、足が痛いです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-76-ex2.mp3",
+  "text": "足が冷たくて、眠れません。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-77-word.mp3",
+  "text": "触る",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-77-ex1.mp3",
+  "text": "傷を触らないでください。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-77-ex2.mp3",
+  "text": "作品に触らないでください。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-78-word.mp3",
+  "text": "感じる",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-78-ex1.mp3",
+  "text": "少し寒さを感じます。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-78-ex2.mp3",
+  "text": "足に痛みを感じます。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-79-word.mp3",
+  "text": "熱い",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-79-ex1.mp3",
+  "text": "このスープは熱いので、気をつけてください。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-79-ex2.mp3",
+  "text": "おでこが熱いです。熱があるかもしれません。",
+  "voice": "ja-JP-KeitaNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-80-word.mp3",
+  "text": "冷たい",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-80-ex1.mp3",
+  "text": "冷たい水が飲みたいです。",
+  "voice": "ja-JP-NanamiNeural"
+ },
+ {
+  "dir": "vocab-ja",
+  "file": "vja-80-ex2.mp3",
+  "text": "手が冷たいですね。",
+  "voice": "ja-JP-KeitaNeural"
+ }
+]
