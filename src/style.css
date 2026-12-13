@@ -275,3 +275,21 @@ body.drawer-open #sidebar{transform:none}
 .vcard .vacts{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none}
 .vcard .vmean-btn{margin-left:0;white-space:nowrap}
 .vcard .vacts:has(.vbm.on){flex-basis:100%;justify-content:flex-end;padding-left:40px}
+/* v9.2: mobile topbar — no overlap with sync / bookmark / sex / language controls */
+.brand{min-width:0;overflow:hidden}
+.brand>div{min-width:0;overflow:hidden}
+.brand h1,.brand p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sex-btn{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.sex-btn .sym{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+@media (max-width:680px){
+  .topbar{gap:8px;padding:0 10px}
+  .brand{display:none}
+  #menu-btn{margin-right:auto}
+  .lang select{max-width:112px;text-overflow:ellipsis}
+  #sync-btn{margin-right:0}
+  .bm-top{margin-right:0}
+}
+@media (min-width:681px) and (max-width:960px){
+  .brand{min-width:0;overflow:hidden;flex:1 1 auto}
+  .brand h1{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+}
