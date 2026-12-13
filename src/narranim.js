@@ -95,7 +95,7 @@ export class NarrAnim {
       case "respiratory": {
         const tr = get("trachea").filter((p) => p.length > 4), br = get("bronchi");
         const ch = tr.length ? chains(tr[0], br) : br;
-        this.layer(ch, { color: "#7ff6ff", size: 0.014, per: 0.02, speed: 0.12, breath: true });
+        this.layer(ch, { color: "#49e8ff", size: 0.011, per: 0.07, speed: 0.12, breath: true });
         if (A.organs.lungs) this.pivot(A.organs.lungs, "lungs");
         if (A.organs.diaphragm) this.pivot(A.organs.diaphragm, "dia");
         break;
@@ -174,7 +174,7 @@ export class NarrAnim {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N * 3), 3));
     geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(N * 3), 3));
-    const mat = new THREE.PointsMaterial({ size: o.size, map: glowTex(), vertexColors: true, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+    const mat = new THREE.PointsMaterial({ size: o.size * 2.3, map: glowTex(), vertexColors: true, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
     const pts = new THREE.Points(geo, mat); pts.renderOrder = 30; pts.frustumCulled = false; this.group.add(pts);
     this.layers.push({ o, parts, geo, mat, base: new THREE.Color(o.color), tl });
   }
