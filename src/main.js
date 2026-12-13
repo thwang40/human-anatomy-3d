@@ -360,8 +360,8 @@ function renderVocab() {
     vocabList.map(({ v }) => {
       const sl = slug(v.word), rv = vocabRevealAll;
       return '<div class="vcard" id="vc-' + sl + '"><div class="vrow"><button class="vplay" data-play="' + sl + '-word" data-text="' + esc(v.word) + '" title="' + esc(t("playWord")) + '" aria-label="' + esc(t("playWord")) + '">🔊</button>' +
-        '<b class="vword">' + esc(v.word) + '</b><span class="vipa">' + esc(v.ipa) + " · " + esc(v.pos) + '</span>' +
-        '<button class="vmean-btn" data-act="mean">' + esc(t(rv ? "hideMeaning" : "showMeaning")) + '</button><button class="bmbtn vbm" data-bm="voc:' + sl + '">🏷</button></div>' +
+        '<span class="vmain"><b class="vword">' + esc(v.word) + '</b><span class="vipa">' + esc(v.ipa) + " · " + esc(v.pos) + '</span></span>' +
+        '<span class="vacts"><button class="vmean-btn" data-act="mean">' + esc(t(rv ? "hideMeaning" : "showMeaning")) + '</button><button class="bmbtn vbm" data-bm="voc:' + sl + '">🏷</button></span></div>' +
         '<div class="vmean"' + (rv ? "" : " hidden") + ">" + esc(v.meaning[lang]) + "</div>" +
         v.ex.map((e, i) => {
           const en = esc(e[0]).replace(new RegExp("\\b(" + v.match + ")\\b", "gi"), "<b>$1</b>");
