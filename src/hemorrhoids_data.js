@@ -15,9 +15,9 @@ export const HEM_UI = {
   note: { en: "Simplified educational animation — not medical advice. See a doctor about bleeding or pain.", "zh-TW": "簡化教學動畫，非醫療建議；若有出血或疼痛請就醫。", id: "Animasi belajar yang sederhana — bukan saran medis. Kalau ada darah atau sakit, periksa ke dokter.", ja: "学習用[がくしゅうよう]の簡単[かんたん]なアニメです。医療[いりょう]のアドバイスではありません。血[ち]や痛[いた]みがあるときは、医者[いしゃ]に相談[そうだん]してください。", fr: "Animation pédagogique simplifiée — pas un avis médical. Consultez un médecin en cas de saignement ou de douleur." },
   chapters: {
     what: { en: "What they are", "zh-TW": "什麼是痔瘡", id: "Apa itu wasir", ja: "痔[じ]とは", fr: "Ce que c'est" },
-    treat: { en: "Treatment", "zh-TW": "治療", id: "Pengobatan", ja: "治[なお]し方[かた]", fr: "Traitement" },
+    treat: { en: "Treatment", "zh-TW": "治療", id: "Cara ngobatin", ja: "治[なお]し方[かた]", fr: "Traitement" },
     surgery: { en: "Surgery", "zh-TW": "手術", id: "Operasi", ja: "手術[しゅじゅつ]", fr: "Chirurgie" },
-    recovery: { en: "Recovery", "zh-TW": "恢復", id: "Pemulihan", ja: "手術[しゅじゅつ]のあと", fr: "Récupération" },
+    recovery: { en: "Recovery", "zh-TW": "恢復", id: "Masa sembuh", ja: "手術[しゅじゅつ]のあと", fr: "Récupération" },
   },
 };
 // SVG labels
@@ -59,7 +59,7 @@ export const HEM_STEPS = [
     x: {
       en: "A *hemorrhoid* (or pile) forms when these cushions swell and start to slip downward. This is more likely with constipation, straining during bowel movements, sitting on the toilet for a long time, pregnancy, heavy lifting, getting older and being overweight.",
       "zh-TW": "當這些肛門墊腫脹並開始往下滑時，就形成「痔瘡」。便秘、排便時用力、長時間坐在馬桶上、懷孕、搬重物、年齡增長和體重過重，都會提高發生的機會。",
-      id: "Wasir terjadi kalau bantalan ini bengkak dan mulai turun ke bawah. Ini lebih sering terjadi karena susah buang air besar (sembelit), mengejan terlalu kuat, duduk lama di toilet, hamil, angkat barang berat, makin tua, dan berat badan berlebih.",
+      id: "Wasir muncul kalau bantalan ini bengkak dan mulai turun ke bawah. Ini lebih sering muncul karena susah buang air besar (sembelit), mengejan terlalu kuat, duduk lama di toilet, hamil, angkat barang berat, makin tua, dan berat badan berlebih.",
       ja: "このクッションが腫[は]れて、下[した]に下[さ]がり始[はじ]めると「痔[じ]」になります。便秘[べんぴ]、トイレで強[つよ]くいきむこと、トイレに長[なが]く座[すわ]ること、妊娠[にんしん]、重[おも]い物[もの]を持[も]つこと、年[とし]をとること、太[ふと]っていることが原因[げんいん]になりやすいです。",
       fr: "Une *hémorroïde* se forme quand ces coussinets gonflent et commencent à glisser vers le bas. C'est plus fréquent en cas de constipation, d'efforts pour aller à la selle, de longues stations assises aux toilettes, de grossesse, de port de charges lourdes, avec l'âge et le surpoids.",
     } },
@@ -68,7 +68,7 @@ export const HEM_STEPS = [
     x: {
       en: "A boundary called the *dentate line* divides the anal canal. *Internal hemorrhoids* form above it, where there are few pain nerves, so they often bleed without pain. *External hemorrhoids* form under the skin below it; they can be painful, especially if a blood clot forms inside (a thrombosed hemorrhoid).",
       "zh-TW": "肛管內有一條界線叫「齒狀線」。內痔長在齒狀線上方，那裡痛覺神經很少，所以常會出血但不太痛。外痔長在齒狀線下方的皮膚底下，可能會痛，尤其是裡面形成血塊時（血栓性痔瘡）。",
-      id: "Di dalam saluran anus ada garis batas yang disebut garis dentata. Wasir dalam tumbuh di atas garis ini. Di sana saraf nyeri sedikit, jadi sering keluar darah tapi tidak sakit. Wasir luar tumbuh di bawah kulit, di bawah garis ini. Wasir luar bisa sakit, apalagi kalau ada gumpalan darah di dalamnya.",
+      id: "Di dalam saluran anus ada garis batas yang disebut garis dentata. Wasir dalam tumbuh di atas garis ini. Di sana saraf yang ngerasain sakit sedikit, jadi sering keluar darah tapi nggak sakit. Wasir luar tumbuh di bawah kulit, di bawah garis ini. Wasir luar bisa sakit, apalagi kalau ada gumpalan darah di dalamnya.",
       ja: "肛門[こうもん]の中[なか]には「歯状線[しじょうせん]」という境目[さかいめ]があります。内痔核[ないじかく]は、この線[せん]より上[うえ]にできます。上[うえ]は痛[いた]みを感[かん]じる神経[しんけい]が少[すく]ないので、血[ち]は出[で]ても痛[いた]くないことが多[おお]いです。外痔核[がいじかく]は、線[せん]より下[した]の皮膚[ひふ]の下[した]にできます。痛[いた]むことがあり、中[なか]に血[ち]のかたまりができると、もっと痛[いた]くなります。",
       fr: "Une limite appelée *ligne pectinée* divise le canal anal. Les *hémorroïdes internes* se forment au-dessus, où les nerfs de la douleur sont peu nombreux : elles saignent souvent sans faire mal. Les *hémorroïdes externes* se forment sous la peau, en dessous ; elles peuvent être douloureuses, surtout si un caillot de sang s'y forme (hémorroïde thrombosée).",
     } },
@@ -77,7 +77,7 @@ export const HEM_STEPS = [
     x: {
       en: "Internal hemorrhoids are graded by how far they *prolapse*, that is, slip out of the anus. Grade I: no prolapse, but they may bleed. Grade II: they prolapse during a bowel movement but go back in on their own. Grade III: they prolapse and must be pushed back in. Grade IV: they stay outside and cannot be pushed back.",
       "zh-TW": "內痔依照「脫垂」（滑出肛門）的程度分級。第一級：沒有脫垂，但可能出血。第二級：排便時脫出，但會自己縮回去。第三級：脫出後必須用手推回去。第四級：一直留在外面，推不回去。",
-      id: "Wasir dalam dibagi menurut seberapa jauh wasir keluar dari anus. Tingkat I: tidak keluar, tapi bisa berdarah. Tingkat II: keluar saat buang air besar, lalu masuk lagi sendiri. Tingkat III: keluar dan harus didorong masuk dengan tangan. Tingkat IV: tetap di luar dan tidak bisa didorong masuk.",
+      id: "Wasir dalam dibagi dari seberapa jauh wasir keluar dari anus. Tingkat I: nggak keluar, tapi bisa berdarah. Tingkat II: keluar saat buang air besar, lalu masuk lagi sendiri. Tingkat III: keluar dan harus didorong masuk dengan tangan. Tingkat IV: tetap di luar dan nggak bisa didorong masuk.",
       ja: "内痔核[ないじかく]は、肛門[こうもん]からどれだけ外[そと]に出[で]るかで、I〜IV度[ど]に分[わ]けます。I度[ど]：外[そと]に出[で]ない。でも血[ち]が出[で]ることがある。II度[ど]：トイレのときに出[で]るが、自分[じぶん]で戻[もど]る。III度[ど]：出[で]て、手[て]で押[お]さないと戻[もど]らない。IV度[ど]：外[そと]に出[で]たまま、押[お]しても戻[もど]らない。",
       fr: "Les hémorroïdes internes sont classées selon l'importance de leur *prolapsus*, c'est-à-dire leur sortie hors de l'anus. Grade I : pas de prolapsus, mais elles peuvent saigner. Grade II : elles sortent pendant la selle mais rentrent seules. Grade III : elles sortent et doivent être repoussées à la main. Grade IV : elles restent dehors et ne peuvent pas être repoussées.",
     } },
@@ -86,16 +86,16 @@ export const HEM_STEPS = [
     x: {
       en: "Typical symptoms are bright red blood after a bowel movement, on the toilet paper or in the bowl, an itchy anus, a lump around the anus, mucus, and a feeling of still needing to go. Pain is more common with external hemorrhoids. Bleeding can also have other causes, so it should be checked by a doctor.",
       "zh-TW": "典型症狀包括排便後衛生紙上或馬桶裡出現鮮紅色的血、肛門搔癢、肛門周圍有腫塊、有黏液，以及覺得還沒排乾淨。外痔比較常會痛。出血也可能有其他原因，所以應該請醫師檢查。",
-      id: "Gejala yang sering: darah merah terang setelah buang air besar, di tisu atau di kloset, anus gatal, ada benjolan di sekitar anus, keluar lendir, dan rasa seperti masih mau buang air besar. Wasir luar lebih sering terasa sakit. Darah juga bisa datang dari sebab lain, jadi sebaiknya diperiksa dokter.",
+      id: "Gejala yang sering: darah merah terang habis buang air besar, di tisu atau di kloset, anus gatal, ada benjolan di sekitar anus, keluar lendir, dan rasa seperti masih mau buang air besar. Wasir luar lebih sering terasa sakit. Darah juga bisa datang dari sebab lain, jadi lebih baik dicek ke dokter.",
       ja: "よくある症状[しょうじょう]は、トイレのあと、紙[かみ]や便器[べんき]に赤[あか]い血[ち]がつくこと、肛門[こうもん]がかゆいこと、肛門[こうもん]のまわりにしこりがあること、まだトイレに行[い]きたい感[かん]じがすることです。外痔核[がいじかく]は痛[いた]むことが多[おお]いです。血[ち]はほかの病気[びょうき]でも出[で]ることがあるので、医者[いしゃ]に見[み]てもらいましょう。",
       fr: "Les symptômes typiques sont du sang rouge vif après la selle, sur le papier ou dans la cuvette, des démangeaisons, une boule autour de l'anus, du mucus et une sensation de besoin persistant. La douleur est plus fréquente avec les hémorroïdes externes. Un saignement peut aussi avoir d'autres causes : il doit être vérifié par un médecin.",
     } },
   { art: "ladder", ch: "treat",
-    t: { en: "The treatment ladder", "zh-TW": "治療的階梯", id: "Tahapan pengobatan", ja: "治[なお]し方[かた]の順番[じゅんばん]", fr: "L'échelle des traitements" },
+    t: { en: "The treatment ladder", "zh-TW": "治療的階梯", id: "Urutan cara ngobatin", ja: "治[なお]し方[かた]の順番[じゅんばん]", fr: "L'échelle des traitements" },
     x: {
       en: "Treatment usually starts with simple steps: more fiber, plenty of water, not straining, not sitting too long on the toilet, and a warm *sitz bath*. If that is not enough, clinic procedures such as *rubber band ligation* can help. Surgery is kept for large or recurring hemorrhoids, or when other treatments fail.",
       "zh-TW": "治療通常從簡單的方法開始：多吃纖維、多喝水、不要用力、不要在馬桶上坐太久，以及溫水坐浴。如果還不夠，可以做門診處置，例如橡皮圈結紮。手術則保留給較大或反覆發作的痔瘡，或其他治療無效的情況。",
-      id: "Pengobatan biasanya mulai dari cara sederhana: makan lebih banyak serat, minum banyak air, jangan mengejan, jangan duduk terlalu lama di toilet, dan rendam di air hangat. Kalau belum cukup, ada tindakan di klinik, misalnya diikat dengan karet gelang. Operasi dipakai untuk wasir yang besar atau sering kambuh, atau kalau cara lain tidak berhasil.",
+      id: "Biasanya mulai dari cara yang gampang: makan lebih banyak serat, minum banyak air, jangan mengejan, jangan duduk terlalu lama di toilet, dan rendam di air hangat. Kalau belum cukup, ada tindakan di klinik, misalnya diikat dengan karet gelang. Operasi dipakai untuk wasir yang besar atau sering kambuh, atau kalau cara lain nggak berhasil.",
       ja: "治[なお]し方[かた]は、まず簡単[かんたん]なことから始[はじ]めます。食物繊維[しょくもつせんい]を多[おお]くとる、水[みず]をたくさん飲[の]む、いきまない、トイレに長[なが]く座[すわ]らない、お湯[ゆ]に座[すわ]って温[あたた]める、などです。それでもよくならないときは、クリニックで、ゴムでしばる方法[ほうほう]などがあります。手術[しゅじゅつ]は、大[おお]きい痔[じ]や、何度[なんど]もくり返[かえ]す痔[じ]、ほかの方法[ほうほう]でよくならないときにします。",
       fr: "Le traitement commence en général par des mesures simples : plus de fibres, beaucoup d'eau, ne pas pousser, ne pas rester trop longtemps aux toilettes et un *bain de siège* chaud. Si cela ne suffit pas, des gestes en consultation comme la *ligature élastique* peuvent aider. La chirurgie est réservée aux hémorroïdes volumineuses ou récidivantes, ou quand les autres traitements échouent.",
     } },
@@ -104,7 +104,7 @@ export const HEM_STEPS = [
     x: {
       en: "In *rubber band ligation*, one or two tiny rubber bands are placed around the base of an internal hemorrhoid. The bands cut off its blood supply, so the hemorrhoid withers and falls off, usually within about one to two weeks. It is done in the clinic while you are awake, and you can usually go home the same day.",
       "zh-TW": "橡皮圈結紮是把一到兩個小橡皮圈套在內痔的根部。橡皮圈切斷痔瘡的血液供應，痔瘡會萎縮並脫落，通常在一到兩週內。這是在門診、清醒的狀態下進行，通常當天就能回家。",
-      id: "Pada cara ini, satu atau dua karet gelang kecil dipasang di pangkal wasir dalam. Karet itu menghentikan aliran darah ke wasir, jadi wasir mengecil lalu lepas, biasanya dalam satu sampai dua minggu. Dilakukan di klinik saat kamu sadar, dan biasanya bisa pulang di hari yang sama.",
+      id: "Di cara ini, satu atau dua karet gelang kecil dipasang di pangkal wasir dalam. Karet itu menghentikan aliran darah ke wasir, jadi wasir mengecil lalu lepas, biasanya dalam satu sampai dua minggu. Dilakuin di klinik, kamu tetap sadar, dan biasanya bisa pulang di hari yang sama.",
       ja: "この方法[ほうほう]では、小[ちい]さいゴムを一[ひと]つか二[ふた]つ、内痔核[ないじかく]の根元[ねもと]につけます。ゴムが血[ち]の流[なが]れを止[と]めるので、痔[じ]は小[ちい]さくなり、だいたい一〜二週間[にしゅうかん]で落[お]ちます。クリニックで、起[お]きたまま行[おこな]い、たいていその日[ひ]に家[いえ]に帰[かえ]れます。",
       fr: "Lors de la *ligature élastique*, un ou deux petits élastiques sont placés à la base d'une hémorroïde interne. Ils coupent son apport sanguin : l'hémorroïde se flétrit et tombe, en général en une à deux semaines. Le geste se fait en consultation, éveillé, et l'on rentre habituellement chez soi le jour même.",
     } },
@@ -113,7 +113,7 @@ export const HEM_STEPS = [
     x: {
       en: "A *hemorrhoidectomy* is an operation to cut out the swollen cushions. The surgeon removes the hemorrhoid together with its vessel, ties off (*ligation*) the vessel at its base, and either closes the small wound with stitches or leaves it open to heal. It is the most effective treatment for severe or recurring hemorrhoids, but recovery can be painful.",
       "zh-TW": "痔瘡切除術是把腫脹的肛門墊切除的手術。醫師將痔瘡連同血管一起切除，在根部把血管結紮，小傷口可以用縫線縫合或讓它開放癒合。這是治療嚴重或反覆發作痔瘡最有效的方法，但恢復期可能會痛。",
-      id: "Pada operasi ini, bantalan yang bengkak dipotong dan dibuang. Dokter membuang wasir bersama pembuluh darahnya, mengikat pembuluh di pangkalnya, lalu luka kecil itu dijahit atau dibiarkan terbuka supaya sembuh sendiri. Ini cara paling ampuh untuk wasir yang parah atau sering kambuh, tapi masa sembuhnya bisa terasa sakit.",
+      id: "Di operasi ini, bantalan yang bengkak dipotong dan dibuang. Dokter ngambil wasir bersama pembuluh darahnya, mengikat pembuluh di pangkalnya, lalu luka kecil itu dijahit atau dibiarkan terbuka biar sembuh sendiri. Ini cara paling ampuh untuk wasir yang parah atau sering kambuh, tapi masa sembuhnya bisa terasa sakit.",
       ja: "この手術[しゅじゅつ]では、腫[は]れたクッションを切[き]り取[と]ります。医者[いしゃ]は痔[じ]を血管[けっかん]といっしょに取[と]り、根元[ねもと]の血管[けっかん]をしばります。小[ちい]さい傷[きず]は、ぬうこともあれば、開[ひら]いたまま治[なお]すこともあります。ひどい痔[じ]や、くり返[かえ]す痔[じ]にいちばんよく効[き]く方法[ほうほう]ですが、手術[しゅじゅつ]のあとは痛[いた]むことがあります。",
       fr: "L'*hémorroïdectomie* est une opération qui retire les coussinets gonflés. Le chirurgien enlève l'hémorroïde avec son vaisseau, ligature le vaisseau à sa base, puis referme la petite plaie par des points ou la laisse ouverte pour qu'elle cicatrise. C'est le traitement le plus efficace des hémorroïdes sévères ou récidivantes, mais la récupération peut être douloureuse.",
     } },
@@ -122,7 +122,7 @@ export const HEM_STEPS = [
     x: {
       en: "In *stapled hemorrhoidopexy*, a circular stapler is inserted into the anal canal. It lifts the prolapsed tissue back up into place, cuts out a ring of mucosa (the inner lining) above the hemorrhoids, and joins the edges with a ring of staples. This also reduces the blood flow to the cushions. It is mainly used for internal hemorrhoids and is generally less painful, but hemorrhoids are more likely to come back than after hemorrhoidectomy.",
       "zh-TW": "痔瘡環狀切除固定術會把環狀吻合器放入肛管。它把脫垂的組織拉回原位，切除痔瘡上方的一圈黏膜（內層），再用一圈釘子把邊緣接合起來，同時減少流向肛門墊的血流。這種手術主要用於內痔，通常比較不痛，但痔瘡復發的機會比切除術高。",
-      id: "Pada operasi PPH, alat stapler berbentuk bulat dimasukkan ke saluran anus. Alat ini menarik jaringan yang turun kembali ke atas, memotong satu cincin lapisan dalam di atas wasir, lalu menyambung tepinya dengan cincin staples. Aliran darah ke bantalan juga berkurang. Cara ini terutama untuk wasir dalam dan biasanya lebih tidak sakit, tapi wasir lebih sering kambuh dibanding operasi potong.",
+      id: "Di operasi PPH, alat stapler berbentuk bulat dimasukkan ke saluran anus. Alat ini narik jaringan yang turun kembali ke atas, memotong satu cincin lapisan dalam di atas wasir, lalu menyambung tepinya dengan cincin staples. Aliran darah ke bantalan juga berkurang. Cara ini paling sering buat wasir dalam dan biasanya nggak terlalu sakit, tapi wasir lebih sering kambuh dibanding operasi potong.",
       ja: "PPHでは、丸[まる]いホッチキスのような道具[どうぐ]を肛門[こうもん]に入[い]れます。下[した]に出[で]た組織[そしき]を上[うえ]に引[ひ]き上[あ]げ、痔[じ]より上[うえ]の内側[うちがわ]の膜[まく]を、輪[わ]のように切[き]り取[と]ります。そして、切[き]ったところをホッチキスで輪[わ]の形[かたち]にとめます。クッションへの血[ち]の流[なが]れも少[すく]なくなります。主[おも]に内痔核[ないじかく]に使[つか]い、痛[いた]みは少[すく]ないですが、切[き]り取[と]る手術[しゅじゅつ]より痔[じ]がまた出[で]やすいです。",
       fr: "Lors de l'*hémorroïdopexie par agrafage*, une agrafeuse circulaire est introduite dans le canal anal. Elle remonte le tissu prolabé, retire un anneau de muqueuse (la paroi interne) au-dessus des hémorroïdes et réunit les bords par une couronne d'agrafes. Cela réduit aussi l'apport sanguin aux coussinets. Elle sert surtout aux hémorroïdes internes et fait en général moins mal, mais les récidives sont plus fréquentes qu'après une hémorroïdectomie.",
     } },
@@ -131,16 +131,16 @@ export const HEM_STEPS = [
     x: {
       en: "In *hemorrhoidal artery ligation* (HAL or THD), the surgeon finds the small arteries that feed the hemorrhoids, often with a Doppler probe that detects blood flow, and ties them with stitches. With less blood, the hemorrhoids shrink. Laser or infrared treatments can also make small internal hemorrhoids shrivel.",
       "zh-TW": "痔瘡動脈結紮術（HAL 或 THD）中，醫師會找出供應痔瘡的小動脈，常用能偵測血流的都卜勒探頭，再用縫線把它們結紮。血流減少後，痔瘡就會縮小。雷射或紅外線治療也能讓小的內痔萎縮。",
-      id: "Pada cara ini, dokter mencari arteri kecil yang memberi darah ke wasir, sering dengan alat Doppler yang bisa mendengar aliran darah, lalu mengikatnya dengan benang. Karena darah berkurang, wasir mengecil. Laser atau sinar inframerah juga bisa membuat wasir dalam yang kecil mengecil.",
+      id: "Di cara ini, dokter mencari arteri kecil yang memberi darah ke wasir, sering dengan alat Doppler yang bisa mendengar aliran darah, lalu mengikatnya dengan benang. Karena darah berkurang, wasir mengecil. Laser atau sinar inframerah juga bisa bikin wasir dalam yang kecil jadi kecil.",
       ja: "この方法[ほうほう]では、痔[じ]に血[ち]を送[おく]る小[ちい]さい動脈[どうみゃく]を見[み]つけます。血[ち]の流[なが]れがわかる「ドップラー」という道具[どうぐ]を使[つか]うことが多[おお]いです。そして、その動脈[どうみゃく]を糸[いと]でしばります。血[ち]が少[すく]なくなると、痔[じ]は小[ちい]さくなります。レーザーや赤外線[せきがいせん]で、小[ちい]さい内痔核[ないじかく]を小[ちい]さくする方法[ほうほう]もあります。",
       fr: "Lors de la *ligature des artères hémorroïdaires* (HAL ou THD), le chirurgien repère les petites artères qui nourrissent les hémorroïdes, souvent grâce à une sonde Doppler qui détecte le flux sanguin, et les ligature avec des fils. Avec moins de sang, les hémorroïdes rétrécissent. Le laser ou l'infrarouge peuvent aussi faire se flétrir de petites hémorroïdes internes.",
     } },
   { art: "recovery", ch: "recovery",
-    t: { en: "Recovery after surgery", "zh-TW": "手術後的恢復", id: "Pemulihan setelah operasi", ja: "手術[しゅじゅつ]のあと", fr: "La récupération après l'opération" },
+    t: { en: "Recovery after surgery", "zh-TW": "手術後的恢復", id: "Sembuh habis operasi", ja: "手術[しゅじゅつ]のあと", fr: "La récupération après l'opération" },
     x: {
       en: "After surgery, pain is common, especially during bowel movements, and many people go home the same day or the next day. Recovery is helped by pain medicine, warm sitz baths, *stool softeners* or mild laxatives, fiber and plenty of water, so stools stay soft. Returning to work often takes about one to two weeks for a desk job and up to about four weeks for physical work.",
       "zh-TW": "手術後常常會痛，尤其是排便時；很多人當天或隔天就能回家。止痛藥、溫水坐浴、軟便劑或輕瀉劑、纖維和大量的水，能讓糞便保持柔軟，幫助恢復。回到工作崗位，文書工作通常約一到兩週，體力工作最多約四週。",
-      id: "Setelah operasi, sering terasa sakit, apalagi saat buang air besar. Banyak orang pulang di hari yang sama atau besoknya. Supaya cepat sembuh: minum obat nyeri, rendam di air hangat, pakai obat pelunak tinja, makan serat, dan minum banyak air, biar tinja tetap lembut. Kembali kerja biasanya sekitar satu sampai dua minggu untuk kerja duduk, dan sampai sekitar empat minggu untuk kerja fisik.",
+      id: "Habis operasi, sering terasa sakit, apalagi saat buang air besar. Banyak orang pulang di hari yang sama atau besoknya. Biar cepat sembuh: minum obat nyeri, rendam di air hangat, pakai obat pelunak tinja, makan serat, dan minum banyak air, biar tinja tetap lembut. Kembali kerja biasanya sekitar satu sampai dua minggu untuk kerja duduk, dan sampai sekitar empat minggu untuk kerja fisik.",
       ja: "手術[しゅじゅつ]のあとは、よく痛[いた]みます。とくにトイレのときです。多[おお]くの人[ひと]は、その日[ひ]か次[つぎ]の日[ひ]に家[いえ]に帰[かえ]ります。痛[いた]み止[ど]めの薬[くすり]、お湯[ゆ]に座[すわ]ること、便[べん]をやわらかくする薬[くすり]、食物繊維[しょくもつせんい]、たくさんの水[みず]が、回復[かいふく]を助[たす]けます。仕事[しごと]には、座[すわ]る仕事[しごと]なら一〜二週間[にしゅうかん]くらい、体[からだ]を使[つか]う仕事[しごと]なら四週間[よんしゅうかん]くらいで戻[もど]ることが多[おお]いです。",
       fr: "Après l'opération, la douleur est fréquente, surtout lors des selles, et beaucoup de personnes rentrent chez elles le jour même ou le lendemain. La récupération est facilitée par les antalgiques, les bains de siège chauds, les *laxatifs doux* ou ramollisseurs, les fibres et beaucoup d'eau, pour garder des selles molles. Le retour au travail prend souvent une à deux semaines pour un travail de bureau et jusqu'à environ quatre semaines pour un travail physique.",
     } },
@@ -149,7 +149,7 @@ export const HEM_STEPS = [
     x: {
       en: "Contact a doctor if you have heavy bleeding or large blood clots, a fever or feel generally unwell, pus, pain that gets worse instead of better, or trouble urinating. Go to emergency care if bleeding does not stop. This animation is simplified and educational; it is not medical advice.",
       "zh-TW": "如果出現大量出血或大血塊、發燒或全身不舒服、流膿、疼痛越來越嚴重而不是好轉，或解尿困難，請聯絡醫師。如果出血一直停不下來，請至急診。這個動畫是簡化的教學內容，不是醫療建議。",
-      id: "Hubungi dokter kalau darah keluar banyak atau ada gumpalan darah besar, demam atau badan terasa tidak enak, keluar nanah, sakit yang makin parah, atau susah buang air kecil. Kalau darah tidak berhenti, segera ke unit gawat darurat. Animasi ini sederhana dan untuk belajar saja, bukan saran medis.",
+      id: "Hubungi dokter kalau darah keluar banyak atau ada gumpalan darah besar, demam atau badan terasa nggak enak, keluar nanah, sakit yang makin parah, atau susah buang air kecil. Kalau darah nggak berhenti, segera ke unit gawat darurat. Animasi ini sederhana dan untuk belajar saja, bukan saran medis.",
       ja: "血[ち]がたくさん出[で]る、大[おお]きい血[ち]のかたまりが出[で]る、熱[ねつ]がある、体[からだ]がだるい、うみが出[で]る、痛[いた]みがどんどん強[つよ]くなる、おしっこが出[で]にくい。こんなときは、医者[いしゃ]に連絡[れんらく]してください。血[ち]が止[と]まらないときは、救急[きゅうきゅう]に行[い]ってください。このアニメは、学習用[がくしゅうよう]の簡単[かんたん]なものです。医療[いりょう]のアドバイスではありません。",
       fr: "Contactez un médecin en cas de saignement abondant ou de gros caillots, de fièvre ou de malaise général, de pus, de douleur qui s'aggrave au lieu de s'améliorer, ou de difficulté à uriner. Si le saignement ne s'arrête pas, allez aux urgences. Cette animation est simplifiée et pédagogique ; ce n'est pas un avis médical.",
     } },

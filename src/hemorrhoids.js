@@ -60,9 +60,9 @@ export function initHemorrhoids(ctx) {
     clearTimeout(advTimer);
     audio.pause(); cues = null;
     if (!autoplay) return;
-    const src = import.meta.env.BASE_URL + "audio/hem/" + l + "/s" + pad(i) + ".mp3?v=1";
+    const src = import.meta.env.BASE_URL + "audio/hem/" + l + "/s" + pad(i) + ".mp3?v=2";
     try {
-      const r = await fetch(import.meta.env.BASE_URL + "audio/hem/cues.json"); const all = await r.json(); cues = all[l + "/s" + pad(i)] || null;
+      const r = await fetch(import.meta.env.BASE_URL + "audio/hem/cues.json?v=2"); const all = await r.json(); cues = all[l + "/s" + pad(i)] || null;
     } catch (e) { cues = null; }
     if (my !== token) return;
     audio.src = src;
