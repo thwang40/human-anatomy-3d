@@ -15,6 +15,18 @@ const L3 = {
   tied: { en: "Tied artery", "zh-TW": "結紮動脈", id: "Arteri diikat", ja: "しばった動脈", fr: "Artère ligaturée" },
   healed: { en: "Healing", "zh-TW": "癒合中", id: "Lagi sembuh", ja: "治っているところ", fr: "En voie de guérison" },
 };
+// bowel-segment labels (the large intestine is one mesh; anchors are points on its centre-line gi.largeIntestine)
+const COLON_LBL = {
+  cecum: { en: "Cecum", "zh-TW": "盲腸", id: "Sekum", ja: "盲腸[もうちょう]", fr: "Cæcum" },
+  ascending: { en: "Ascending colon", "zh-TW": "升結腸", id: "Kolon asendens", ja: "上行結腸[じょうこうけっちょう]", fr: "Côlon ascendant" },
+  transverse: { en: "Transverse colon", "zh-TW": "橫結腸", id: "Kolon transversum", ja: "横行結腸[おうこうけっちょう]", fr: "Côlon transverse" },
+  descending: { en: "Descending colon", "zh-TW": "降結腸", id: "Kolon desendens", ja: "下行結腸[かこうけっちょう]", fr: "Côlon descendant" },
+  sigmoid: { en: "Sigmoid colon", "zh-TW": "乙狀結腸", id: "Kolon sigmoid", ja: "S状結腸[エスじょうけっちょう]", fr: "Côlon sigmoïde" },
+  rectum: HEM_LBL.rectum,
+  small: { en: "Small intestine", "zh-TW": "小腸", id: "Usus halus", ja: "小腸[しょうちょう]", fr: "Intestin grêle" },
+};
+// [key, centre-line control-point index] ; indices follow anatomy.js gi.largeIntestine / gi.rectum
+const COLON_AT = [["cecum", 0.0], ["ascending", 1.5], ["transverse", 4.5], ["descending", 7.5], ["sigmoid", 10.2]];
 // grade reached on the grade step, cycled over time
 const ease = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 
@@ -39,16 +51,18 @@ export class Hem3D {
     if (this.group) { this.group.parent?.remove(this.group); this.group.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); this.group = null; }
     if (this.active) this.restoreFade();
     document.querySelectorAll("#hem3d-labels").forEach((d) => d.remove()); this.lab = null;
+    document.querySelectorAll("#hem3d-colon-labels").forEach((d) => d.remove()); this.clab = null;
     this.lang = lang; this.active = true; this.step = 0; this.t = 0;
     this.build(); this.applyFade();
   }
-  rebuild(A) { if (!this.active) return; this.restoreFade(); if (this.group) this.group.parent?.remove(this.group); this.A = A; document.querySelectorAll("#hem3d-labels").forEach((d) => d.remove()); this.lab = null; this.build(); this.applyFade(); }
+  rebuild(A) { if (!this.active) return; this.restoreFade(); if (this.group) this.group.parent?.remove(this.group); this.A = A; document.querySelectorAll("#hem3d-labels").forEach((d) => d.remove()); this.lab = null; document.querySelectorAll("#hem3d-colon-labels").forEach((d) => d.remove()); this.clab = null; this.build(); this.applyFade(); }
   stop() {
     if (!this.active) return;
     this.restoreFade();
     if (this.group) { this.group.parent?.remove(this.group); this.group.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); }
     this.group = null; this.active = false;
     document.querySelectorAll("#hem3d-labels").forEach((d) => d.remove()); this.lab = null;
+    document.querySelectorAll("#hem3d-colon-labels").forEach((d) => d.remove()); this.clab = null;
   }
   setStep(i) { this.step = i; this.gradeT = 0; }
   setLang(l) { this.lang = l; }
@@ -112,6 +126,59 @@ export class Hem3D {
     // label layer
     this.lab = document.createElement("div"); this.lab.id = "hem3d-labels"; document.body.appendChild(this.lab);
     this.labels = [];
+    this.clab = document.createElement("div"); this.clab.id = "hem3d-colon-labels";
+    this.clab.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden";
+    document.body.appendChild(this.clab);
+    this.colonAnchors = this.computeColonAnchors();
+  }
+  // anchors in root-local space, taken from the centre-line points the meshes were built from (warped like the geometry)
+  computeColonAnchors() {
+    const out = [], W = (p) => this.A.warp(p);
+    const li = this.A.gi.largeIntestine || [];
+    if (li.length >= 12) {
+      const c = new THREE.CatmullRomCurve3(li.map((p) => p.clone()), false, "centripetal");
+      for (const [key, idx] of COLON_AT) out.push({ key, p: W(c.getPoint(idx / (li.length - 1))) });
+    }
+    const rc = this.A.gi.rectum || [];
+    if (rc.length >= 2) { const c = new THREE.CatmullRomCurve3(rc.map((p) => p.clone()), false, "centripetal"); out.push({ key: "rectum", p: W(c.getPoint(0.35)) }); }
+    // sanity: keep only anchors that fall inside (slightly grown) bounds of their mesh
+    const bbOf = (k) => { const ms = this.A.organMeshes[k] || []; const bb = new THREE.Box3(); ms.forEach((m) => { m.updateWorldMatrix(true, false); bb.union(new THREE.Box3().setFromObject(m)); }); return bb.expandByScalar(0.01); };
+    this.A.root.updateWorldMatrix(true, true);
+    const bbL = bbOf("largeIntestine").union(bbOf("rectum"));
+    return out.filter((a) => { const w = this.A.root.localToWorld(a.p.clone()); const bb = bbL; a.ok = bb.containsPoint(w); return a.ok; });
+  }
+  organShown(k) { for (let o = this.A.organs[k]; o; o = o.parent) if (!o.visible) return false; return !!this.A.organs[k]; }
+  colonText(k) { const l = this.lang, v = COLON_LBL[k][l] ?? COLON_LBL[k].en; return l === "ja" ? rubyJa(v) : String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+  drawColonLabels(camera, placed, area) {
+    const { L, Rr, T, B, w, h } = area;
+    const list = this.colonAnchors.filter((a) => this.organShown(a.key === "rectum" ? "rectum" : "largeIntestine"));
+    while (this.clab.children.length < list.length) { const d = document.createElement("div"); d.className = "hem3d-lbl colon"; this.clab.appendChild(d); }
+    while (this.clab.children.length > list.length) this.clab.lastChild.remove();
+    const pv = V(0, 0, 0);
+    list.forEach((a, i) => {
+      const el = this.clab.children[i];
+      const html = this.colonText(a.key);
+      if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; }
+      pv.copy(a.p); this.A.root.localToWorld(pv); pv.project(camera);
+      const x0 = (pv.x * 0.5 + 0.5) * w, y0 = (-pv.y * 0.5 + 0.5) * h;
+      const ew = el.offsetWidth / 2 + 2, eh = el.offsetHeight / 2 + 2;
+      // hide when the anchor is off screen, behind the camera, or outside the free area (panels)
+      if (pv.z > 1 || pv.z < -1 || x0 < L || x0 > Rr || y0 < T || y0 > B) { el.hidden = true; return; }
+      const cands = [[0, 0]];
+      for (const d of [eh * 2 + 4, eh * 4 + 8, eh * 6 + 12]) { cands.push([0, -d], [0, d]); }
+      for (const d of [ew + 30, ew * 2 + 10]) { cands.push([-d, 0], [d, 0], [-d, -eh * 2 - 4], [d, -eh * 2 - 4], [-d, eh * 2 + 4], [d, eh * 2 + 4]); }
+      let best = null;
+      for (const [dx, dy] of cands) {
+        const x = x0 + dx, y = y0 + dy;
+        if (x - ew < L || x + ew > Rr || y - eh < T || y + eh > B) continue;
+        if (placed.some((q) => Math.abs(q[0] - x) < q[2] + ew + 2 && Math.abs(q[1] - y) < q[3] + eh + 2)) continue;
+        best = [x, y]; break;
+      }
+      if (!best) { el.hidden = true; return; }
+      placed.push([best[0], best[1], ew, eh]);
+      el.hidden = false;
+      el.style.transform = "translate(-50%,-50%) translate(" + best[0].toFixed(1) + "px," + best[1].toFixed(1) + "px)";
+    });
   }
   place(mesh, u, ang, radialK, scale, along = 1) {
     const f = this.frameAt(u), r = this.radial(f, ang);
@@ -225,6 +292,7 @@ export class Hem3D {
       el.style.transform = "translate(-50%,-50%) translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
       el.hidden = pv.z > 1;
     });
+    this.drawColonLabels(camera, placed, { L, Rr, T, B, w, h });
   }
   // camera framing of the anal canal
   framing(mini) {
