@@ -18,6 +18,8 @@ import { initSync, syncNow, signIn, signOutSync, notifyLocalChange, syncState } 
 import { NarrAnim, NT } from "./narranim.js";
 import { narrSlots } from "./narrseg.js";
 import CUES from "./narr_cues.json";
+import { initHemorrhoids } from "./hemorrhoids.js";
+import { HEM_UI } from "./hemorrhoids_data.js";
 import "./style.css";
 
 const L5 = (en, zh, id, ja, fr) => ({ en, "zh-TW": zh, id, ja, fr });
@@ -116,6 +118,7 @@ const BODIES = {
 };
 let A = null, allMeshes = [];
 const sim = new DigestSim();
+let hem = null; // hemorrhoids topic controller (assigned later)
 const narr = new NarrAnim();
 function disposeTree(o) { o.traverse((m) => { if (m.isMesh) { m.geometry.dispose(); } }); }
 function buildBody() {
@@ -617,6 +620,8 @@ function renderSimStage() {
   bmBtnPaint($("#sim-bm"), simBmKey());
 }
 function renderSim() {
+  document.querySelectorAll(".hem-lbl").forEach((e) => (e.textContent = HEM_UI.open[lang] || HEM_UI.open.en));
+  if (hem) hem.render();
   if (!sim.active) return;
   const n = sim.stageCount, dots = $("#sim-dots");
   if (dots.dataset.mode !== sim.mode) {
@@ -637,6 +642,7 @@ function updateSimHud() {
   if (s !== simLastStage) { simLastStage = s; renderSimStage(); }
 }
 function startSim(mode = "food") {
+  if (hem && hem.info().active) hem.close();
   vvStop();
   if (!audio.paused) audio.pause(); narrStop();
   if (typeof mode !== "string") mode = "food";
@@ -954,5 +960,24 @@ applyVisibility();
 $("#loading").remove();
 frame();
 
+// ---------- hemorrhoids & surgery topic ----------
+const HEM_KEYS = ["largeIntestine", "rectum", "pelvis", "bladder", "prostate", "seminalVesicles", "uterus", "cervixVagina"];
+function hemFocus3D() {
+  for (const k of HEM_KEYS) if (ORGANS[k]) { state.organ[k] = true; state.sys[ORGANS[k].system] = true; }
+  isolateSet(HEM_KEYS, "hem");
+  const box = new THREE.Box3(); [A.organs.rectum, A.organs.pelvis, A.organs.largeIntestine].forEach((o) => o && box.expandByObject(o));
+  const c = box.getCenter(new THREE.Vector3()); c.y -= 0.02;
+  const mobile = window.innerWidth < 860;
+  const tgt = c.clone().add(new THREE.Vector3(0, mobile ? -0.1 : -0.04, 0));
+  flyTo(tgt.clone().add(new THREE.Vector3(0.2, -0.12, 0.2)).toArray(), tgt.toArray());
+}
+hem = initHemorrhoids({
+  getLang: () => lang,
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); closePanel(); },
+  onOpen: () => hemFocus3D(),
+  onClose: () => { showAll(true); setView("full"); },
+});
+document.addEventListener("click", (e) => { if (hem.info().active && e.target.closest("[data-sim]")) hem.close(); }, true);
+
 // Hooks for automated checks
-window.__anatomy = { vv: () => ({ key: vvKey, tpl: vvP && vvP.tpl, ...vvAnim.info(), cam: camera.position.toArray(), target: controls.target.toArray(), tween: !!tween }), vvShow, vvStop, deck: () => curDeck(), setDeck: (d) => { setDeck(d); renderInfo(); }, syncState, rewind: () => rewindSec, narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
+window.__anatomy = { hem: () => hem.info(), hemOpen: (i) => hem.open(i), vv: () => ({ key: vvKey, tpl: vvP && vvP.tpl, ...vvAnim.info(), cam: camera.position.toArray(), target: controls.target.toArray(), tween: !!tween }), vvShow, vvStop, deck: () => curDeck(), setDeck: (d) => { setDeck(d); renderInfo(); }, syncState, rewind: () => rewindSec, narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
