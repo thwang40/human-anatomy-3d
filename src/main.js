@@ -20,6 +20,7 @@ import { narrSlots } from "./narrseg.js";
 import CUES from "./narr_cues.json";
 import { initHemorrhoids } from "./hemorrhoids.js";
 import { HEM_UI } from "./hemorrhoids_data.js";
+import { Hem3D } from "./hem3d.js";
 import "./style.css";
 
 const L5 = (en, zh, id, ja, fr) => ({ en, "zh-TW": zh, id, ja, fr });
@@ -119,6 +120,7 @@ const BODIES = {
 let A = null, allMeshes = [];
 const sim = new DigestSim();
 let hem = null; // hemorrhoids topic controller (assigned later)
+const hem3d = new Hem3D();
 const narr = new NarrAnim();
 function disposeTree(o) { o.traverse((m) => { if (m.isMesh) { m.geometry.dispose(); } }); }
 function buildBody() {
@@ -129,6 +131,7 @@ function buildBody() {
   scene.add(A.root);
   allMeshes = Object.values(A.organMeshes).flat();
   if (sim.active) sim.attach(A);
+  if (hem3d.active) { hem3d.rebuild(A); hemFocus3D(); }
   if (narrWas) setTimeout(() => { if (!audio.paused) narrStart(); else narrStop(); }, 0);
 }
 
@@ -947,6 +950,7 @@ function frame() {
     for (const m of mats) if (!m.isShaderMaterial) m.emissiveIntensity = 0.22 + 0.18 * Math.sin(et * 4);
   }
   if (narr.active) narr.update(dts);
+  if (hem3d.active) hem3d.update(dts, camera, lang);
   if (vvAnim.active) vvAnim.update(dts);
   narrTick();
   controls.update();
@@ -965,19 +969,18 @@ const HEM_KEYS = ["largeIntestine", "rectum", "pelvis", "bladder", "prostate", "
 function hemFocus3D() {
   for (const k of HEM_KEYS) if (ORGANS[k]) { state.organ[k] = true; state.sys[ORGANS[k].system] = true; }
   isolateSet(HEM_KEYS, "hem");
-  const box = new THREE.Box3(); [A.organs.rectum, A.organs.pelvis, A.organs.largeIntestine].forEach((o) => o && box.expandByObject(o));
-  const c = box.getCenter(new THREE.Vector3()); c.y -= 0.02;
-  const mobile = window.innerWidth < 860;
-  const tgt = c.clone().add(new THREE.Vector3(0, mobile ? -0.1 : -0.04, 0));
-  flyTo(tgt.clone().add(new THREE.Vector3(0.2, -0.12, 0.2)).toArray(), tgt.toArray());
+  const v = hem3d.framing(hem ? hem.info().mini : false);
+  flyTo(v.pos, v.target);
 }
 hem = initHemorrhoids({
   getLang: () => lang,
   beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); closePanel(); },
-  onOpen: () => hemFocus3D(),
-  onClose: () => { showAll(true); setView("full"); },
+  onOpen: () => { hem3d.start(A, lang); hemFocus3D(); },
+  onStep: (i) => hem3d.setStep(i),
+  onMini: () => hemFocus3D(),
+  onClose: () => { hem3d.stop(); showAll(true); setView("full"); },
 });
 document.addEventListener("click", (e) => { if (hem.info().active && e.target.closest("[data-sim]")) hem.close(); }, true);
 
 // Hooks for automated checks
-window.__anatomy = { hem: () => hem.info(), hemOpen: (i) => hem.open(i), vv: () => ({ key: vvKey, tpl: vvP && vvP.tpl, ...vvAnim.info(), cam: camera.position.toArray(), target: controls.target.toArray(), tween: !!tween }), vvShow, vvStop, deck: () => curDeck(), setDeck: (d) => { setDeck(d); renderInfo(); }, syncState, rewind: () => rewindSec, narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
+window.__anatomy = { hem3d: () => ({ active: hem3d.active, step: hem3d.step, grade: hem3d.grade, R: hem3d.R, cushions: hem3d.cushions && hem3d.cushions.map((m) => [m.position.toArray().map((x) => +x.toFixed(4)), m.scale.toArray().map((x) => +x.toFixed(4)), m.visible]), ext: hem3d.external && [hem3d.external.position.toArray().map((x) => +x.toFixed(4)), hem3d.external.scale.toArray().map((x) => +x.toFixed(4))], ring: hem3d.ring && [hem3d.ring.position.toArray().map((x) => +x.toFixed(4)), +hem3d.ring.scale.x.toFixed(4)] }), hem: () => hem.info(), hemOpen: (i) => hem.open(i), vv: () => ({ key: vvKey, tpl: vvP && vvP.tpl, ...vvAnim.info(), cam: camera.position.toArray(), target: controls.target.toArray(), tween: !!tween }), vvShow, vvStop, deck: () => curDeck(), setDeck: (d) => { setDeck(d); renderInfo(); }, syncState, rewind: () => rewindSec, narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };

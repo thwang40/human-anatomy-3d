@@ -73,6 +73,7 @@ export function initHemorrhoids(ctx) {
     step = Math.max(0, Math.min(HEM_STEPS.length - 1, i));
     if (!keepPlaying) { /* keep play state */ }
     render();
+    ctx.onStep && ctx.onStep(step);
     speak(step, playing);
   }
 
@@ -82,6 +83,7 @@ export function initHemorrhoids(ctx) {
     document.body.classList.add("hem-on");
     if (window.innerWidth < 860) document.body.classList.remove("drawer-open");
     render(); ctx.onOpen && ctx.onOpen();
+    ctx.onStep && ctx.onStep(step);
   }
   function close() {
     if (!active) return;
@@ -99,7 +101,7 @@ export function initHemorrhoids(ctx) {
     else if (h === "next") go(step + 1);
     else if (h === "play") { playing = !playing; render(); if (playing) speak(step, true); else { clearTimeout(advTimer); audio.pause(); } }
     else if (h === "listen") { playing = false; render(); speak(step, true); }
-    else if (h === "mini") { mini = !mini; render(); }
+    else if (h === "mini") { mini = !mini; render(); ctx.onMini && ctx.onMini(mini); }
   });
   // launch buttons
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-hem]"); if (b) { if (active) close(); else open(0); } });
