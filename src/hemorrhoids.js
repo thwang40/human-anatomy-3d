@@ -3,6 +3,7 @@ import { HEM_UI, HEM_STEPS } from "./hemorrhoids_data.js";
 import { hemSvg } from "./hemorrhoids_svg.js";
 import { splitSentences } from "./narrseg.js";
 import { plainJa, rubyJa } from "./vocab_beg.js";
+import { applyRate, mountSpeed, localizeSpeed } from "./speech_speed.js";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = (s, l) => (l === "ja" ? rubyJa(s) : esc(s)).replace(/\*([^*]+)\*/g, '<b class="hm-term">$1</b>');
@@ -14,7 +15,7 @@ export function initHemorrhoids(ctx) {
   const root = document.createElement("section");
   root.id = "hem"; root.hidden = true; root.setAttribute("aria-live", "polite");
   document.body.appendChild(root);
-  const audio = new Audio(); audio.preload = "auto";
+  const audio = new Audio(); audio.preload = "auto"; applyRate(audio);
   let step = 0, playing = false, cues = null, active = false, raf = 0, advTimer = 0, token = 0, mini = false;
   const lang = () => ctx.getLang();
   const ui = (k) => { const v = HEM_UI[k][lang()] ?? HEM_UI[k].en; return lang() === "ja" ? rubyJa(v) : esc(v); };
@@ -37,8 +38,9 @@ export function initHemorrhoids(ctx) {
       '<button class="hm-btn main" data-h="play" title="' + esc(uiPlain(playing ? "pause" : "play")) + '" aria-label="' + esc(uiPlain(playing ? "pause" : "play")) + '">' + (playing ? "❚❚" : "▶") + "</button>" +
       '<button class="hm-btn" data-h="next" title="' + esc(uiPlain("next")) + '" aria-label="' + esc(uiPlain("next")) + '"' + (step === n - 1 ? " disabled" : "") + '>▶</button>' +
       '<button class="hm-btn snd" data-h="listen" title="' + esc(uiPlain("listen")) + '"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
-      '<div class="hm-dots">' + HEM_STEPS.map((s, i) => '<button class="hm-dot ch-' + s.ch + (i === step ? " on" : i < step ? " done" : "") + '" data-step="' + i + '" aria-label="' + (i + 1) + '"></button>').join("") + "</div></div>" +
+      '<span class="spd" data-spd-slot></span><div class="hm-dots">' + HEM_STEPS.map((s, i) => '<button class="hm-dot ch-' + s.ch + (i === step ? " on" : i < step ? " done" : "") + '" data-step="' + i + '" aria-label="' + (i + 1) + '"></button>').join("") + "</div></div>" +
       '<p class="hm-note">' + ui("note") + "</p>";
+    mountSpeed(root.querySelector(".hm-ctl .spd")); localizeSpeed(l);
   }
 
   function highlight() {
@@ -60,9 +62,9 @@ export function initHemorrhoids(ctx) {
     clearTimeout(advTimer);
     audio.pause(); cues = null;
     if (!autoplay) return;
-    const src = import.meta.env.BASE_URL + "audio/hem/" + l + "/s" + pad(i) + ".mp3?v=2";
+    const src = import.meta.env.BASE_URL + "audio/hem/" + l + "/s" + pad(i) + ".mp3" + (l === "id" ? "?v=pt1" : "?v=2");
     try {
-      const r = await fetch(import.meta.env.BASE_URL + "audio/hem/cues.json?v=2"); const all = await r.json(); cues = all[l + "/s" + pad(i)] || null;
+      const r = await fetch(import.meta.env.BASE_URL + "audio/hem/cues.json?v=pt1"); const all = await r.json(); cues = all[l + "/s" + pad(i)] || null;
     } catch (e) { cues = null; }
     if (my !== token) return;
     audio.src = src;

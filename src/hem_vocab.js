@@ -4,6 +4,7 @@ import { UI4 } from "./vocab.js";
 import { VV_UI } from "./vocab_visual.js";
 import { plainJa, rubyJa } from "./vocab_beg.js";
 import { HEM_VOCAB_DECKS, HEM_COLLOC, HV_UI } from "./hem_vocab_data.js";
+import { applyRate, mountSpeed, localizeSpeed } from "./speech_speed.js";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const reEsc = (s) => s.replace(/[.*+?^\x24{}()|[\]\\]/g, "\\$&");
@@ -21,7 +22,7 @@ export function initHemVocab(getLang) {
   panel.id = "hem-vocab"; panel.hidden = true; panel.className = "vocab";
   document.body.appendChild(panel);
 
-  const audio = new Audio(); audio.preload = "none";
+  const audio = new Audio(); audio.preload = "none"; applyRate(audio);
   const mark = (id) => panel.querySelectorAll(".vplay").forEach((b) => b.classList.toggle("playing", !!id && b.dataset.play === id));
   audio.addEventListener("ended", () => mark(null)); audio.addEventListener("pause", () => mark(null));
   function dirFor(id) {
@@ -33,7 +34,7 @@ export function initHemVocab(getLang) {
     if (window.speechSynthesis) speechSynthesis.cancel();
     if (audio.dataset.id === id && !audio.paused) { audio.pause(); mark(null); return; }
     const dir = dirFor(id);
-    audio.dataset.id = id; audio.src = import.meta.env.BASE_URL + "audio/" + dir + id + ".mp3?v=h1";
+    audio.dataset.id = id; audio.src = import.meta.env.BASE_URL + "audio/" + dir + id + ".mp3" + (dir === "vocab-id/" || dir === "colloc-id/" ? "?v=pt1" : "?v=h1");
     audio.play().then(() => mark(id)).catch(() => {
       if (!window.speechSynthesis) return;
       const u = new SpeechSynthesisUtterance(text); u.lang = id.startsWith("hid-") ? "id-ID" : id.startsWith("hja-") ? "ja-JP" : "en-US"; speechSynthesis.speak(u);
@@ -101,6 +102,9 @@ export function initHemVocab(getLang) {
     panel.innerHTML = '<div class="hv-top"><button class="hm-btn" data-hv="back" title="' + esc(Lp(HV_UI.back)) + '">◀ ' + L(HV_UI.back) + '</button><b class="hv-title">📚 ' + L(HV_UI.title) + '</b><button class="hm-btn" data-hv="close" aria-label="close">✕</button></div>' +
       '<div class="vocab-head"><h4>' + u4("vocabTitle") + '</h4><button class="btn sm ghost" data-act="all">' + u4(revealAll ? "hideAll" : "showAll") + "</button></div>" + pills +
       '<p class="vhint">' + u4("hint") + "</p>" + body;
+    mountSpeed(panel.querySelector(".hv-top"), "beforeend");
+    const cb = panel.querySelector('[data-hv="close"]'); const sp = panel.querySelector('.hv-top .spd'); if (cb && sp) cb.before(sp);
+    localizeSpeed(lang());
     panel.scrollTop = keep;
   }
 

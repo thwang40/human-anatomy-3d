@@ -22,6 +22,7 @@ import { initHemorrhoids } from "./hemorrhoids.js";
 import { HEM_UI } from "./hemorrhoids_data.js";
 import { Hem3D } from "./hem3d.js";
 import { initHemVocab } from "./hem_vocab.js";
+import { speechRate, applyRate, onRateChange, mountSpeed, localizeSpeed, initSpeed } from "./speech_speed.js";
 import "./style.css";
 
 const L5 = (en, zh, id, ja, fr) => ({ en, "zh-TW": zh, id, ja, fr });
@@ -277,6 +278,7 @@ function renderTexts() {
   if (typeof renderRewind === "function") { try { renderRewind(); renderSync(); } catch (e) {} }
   renderSim();
   bmPaint();
+  localizeSpeed(lang);
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function buildSidebar() {
@@ -366,9 +368,9 @@ function markVocabPlaying(id) { document.querySelectorAll("#info-vocab .vplay").
 function playVocab(id, text) {
   audio.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); player.tts = false; updatePlayer();
   const dir = /^v(id|ja)-\d+-c\d+$/.test(id) ? (id.startsWith("vid-") ? "colloc-id/" : "colloc-ja/") : id.startsWith("vid-") ? "vocab-id/" : id.startsWith("vja-") ? "vocab-ja/" : "vocab/";
-  const src = import.meta.env.BASE_URL + "audio/" + dir + id + ".mp3" + (dir === "vocab/" ? "" : dir.startsWith("colloc-") ? "?v=131" : "?v=12");
+  const src = import.meta.env.BASE_URL + "audio/" + dir + id + ".mp3" + (dir === "vocab/" ? "" : dir.startsWith("colloc-") ? (dir === "colloc-id/" ? "?v=pt1" : "?v=131") : dir === "vocab-id/" ? "?v=pt1" : "?v=12");
   if (vocabAudio.dataset.id === id && !vocabAudio.paused) { vocabAudio.pause(); markVocabPlaying(null); return; }
-  vocabAudio.dataset.id = id; vocabAudio.src = src; vocabAudio.playbackRate = Math.min(player.speed, 1);
+  vocabAudio.dataset.id = id; vocabAudio.src = src; applyRate(vocabAudio);
   markVocabPlaying(id);
   vocabAudio.play().catch(() => {
     if (!window.speechSynthesis) return;
@@ -433,16 +435,15 @@ function renderVocab() {
     }).join("");
 }
 
-const player = { id: null, src: null, speed: +(localStorage.getItem("ha3d.speed") || 1), tts: false, text: "", ttsLang: "en" };
-const SPEEDS = [0.85, 1, 1.25];
+const player = { id: null, src: null, get speed() { return speechRate(); }, tts: false, text: "", ttsLang: "en" };
 const fmt = (x) => (isFinite(x) ? Math.floor(x / 60) + ":" + String(Math.floor(x % 60)).padStart(2, "0") : "0:00");
 function stopAudio() { audio.pause(); vocabAudio.pause(); markVocabPlaying(null); if (window.speechSynthesis) speechSynthesis.cancel(); player.tts = false; updatePlayer(); }
 function loadAudio(id, text) {
-  const src = import.meta.env.BASE_URL + "audio/" + lang + "/" + id + ".mp3";
+  const src = import.meta.env.BASE_URL + "audio/" + lang + "/" + id + ".mp3" + (lang === "id" ? "?v=pt1" : "");
   player.text = text; player.ttsLang = { en: "en-US", "zh-TW": "zh-TW", id: "id-ID", ja: "ja-JP", fr: "fr-FR" }[lang];
   if (player.src === src) return;
   stopAudio(); player.id = id; player.src = src; player.failed = false;
-  audio.src = src; audio.playbackRate = player.speed; audio.load(); updatePlayer();
+  audio.src = src; applyRate(audio); audio.load(); updatePlayer();
 }
 function speakFallback() {
   if (!window.speechSynthesis) return;
@@ -453,15 +454,14 @@ function speakFallback() {
 }
 function togglePlay() {
   if (player.failed) { if (player.tts) { speechSynthesis.cancel(); player.tts = false; updatePlayer(); } else speakFallback(); return; }
-  if (audio.paused) { audio.playbackRate = player.speed; audio.play().catch(() => { player.failed = true; speakFallback(); }); } else audio.pause();
+  if (audio.paused) { applyRate(audio); audio.play().catch(() => { player.failed = true; speakFallback(); }); } else audio.pause();
 }
 function updatePlayer() {
   const playing = player.failed ? player.tts : !audio.paused;
   const b = $("#ap-play"); if (!b) return;
   b.textContent = playing ? "❚❚" : "▶"; b.title = t(playing ? "pause" : "play"); b.setAttribute("aria-label", b.title);
   $("#ap-replay").title = t("replay"); $("#ap-replay").setAttribute("aria-label", t("replay"));
-  $("#ap-speed").textContent = player.speed + "×"; $("#ap-speed").title = t("speed");
-  const d = audio.duration, c = audio.currentTime;
+    const d = audio.duration, c = audio.currentTime;
   $("#ap-fill").style.width = (isFinite(d) && d ? (c / d) * 100 : 0) + "%";
   $("#ap-time").textContent = player.failed ? t("ttsFallback") : fmt(c) + " / " + fmt(d);
   $("#ap-label").textContent = t("listen");
@@ -470,8 +470,8 @@ audio.addEventListener("timeupdate", updatePlayer); audio.addEventListener("play
 audio.addEventListener("loadedmetadata", updatePlayer); audio.addEventListener("ended", updatePlayer);
 audio.addEventListener("error", () => { if (!audio.src) return; player.failed = true; updatePlayer(); });
 $("#ap-play").onclick = togglePlay;
-$("#ap-replay").onclick = () => { if (player.failed) { speakFallback(); return; } audio.currentTime = 0; audio.playbackRate = player.speed; audio.play().catch(() => {}); };
-$("#ap-speed").onclick = () => { player.speed = SPEEDS[(SPEEDS.indexOf(player.speed) + 1) % SPEEDS.length]; localStorage.setItem("ha3d.speed", player.speed); audio.playbackRate = player.speed; if (player.tts) speakFallback(); updatePlayer(); };
+$("#ap-replay").onclick = () => { if (player.failed) { speakFallback(); return; } audio.currentTime = 0; applyRate(audio); audio.play().catch(() => {}); };
+mountSpeed($("#ap-speed-slot")); initSpeed(); onRateChange(() => { applyRate(audio); applyRate(vocabAudio); if (player.tts) speakFallback(); updatePlayer(); });
 $("#ap-bar").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); if (isFinite(audio.duration)) audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration; };
 $("#info-parts").addEventListener("click", (e) => { const b = e.target.closest("[data-org]"); if (!b) return; const o = b.dataset.org; if (!state.organ[o]) { state.organ[o] = true; state.sys[ORGANS[o].system] = true; applyVisibility(); } select(o); frameObjects([A.organs[o]]); });
 function panelSystemId(s) { return s === "reproductive" ? "reproductive_" + sex : s; }
@@ -845,7 +845,7 @@ $("#info").addEventListener("click", (e) => {
   const tm = narrTimes()[+sg.dataset.seg]; if (!tm) return;
   const go = () => { audio.currentTime = tm[0] + 0.01; narrIdx = -2; };
   if (isFinite(audio.duration)) go(); else audio.addEventListener("loadedmetadata", go, { once: true });
-  if (audio.paused) { audio.playbackRate = player.speed; audio.play().catch(() => {}); }
+  if (audio.paused) { applyRate(audio); audio.play().catch(() => {}); }
 });
 $("#ap-follow").checked = followText;
 $("#ap-follow").onchange = (e) => { followText = e.target.checked; localStorage.setItem("ha3d.followText", String(followText)); narrIdx = -2; narrTick(); };
