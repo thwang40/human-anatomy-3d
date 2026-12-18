@@ -643,3 +643,23 @@ body.col-on #info{display:none}
   #col{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
   #col-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
 }
+
+
+/* how to read X-rays topic (cool slate-cyan radiograph accent) */
+.sim-cta.xr{background:linear-gradient(180deg,#1e88a8,#13536b);border-color:rgba(125,211,252,.5)}
+#xr{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:17;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(125,211,252,.42);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#xr[hidden]{display:none}
+#xr.mini .hm-art{display:none}
+#xr .hm-ch.on{background:rgba(30,136,168,.45);border-color:rgba(125,211,252,.78);color:#fff}
+#xr .hm-btn.main{background:linear-gradient(180deg,#1e88a8,#13536b);border-color:rgba(125,211,252,.55)}
+#xr .hm-dot.on{background:#7dd3fc;transform:scale(1.25)}
+#xr .hm-dot.done{background:rgba(125,211,252,.45)}
+body.xr-on #info{display:none}
+#xr3d-labels{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+.hem3d-lbl.xr{border-color:rgba(125,211,252,.68)}
+#xr-vocab{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:19;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(125,211,252,.42);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
+#xr-vocab[hidden]{display:none}
+@media (max-width:859px){
+  #xr{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+  #xr-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+}

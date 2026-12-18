@@ -30,6 +30,10 @@ import { initColon } from "./colon.js";
 import { COLON_UI } from "./colon_data.js";
 import { Colon3D } from "./colon3d.js";
 import { initColonVocab } from "./colon_vocab.js";
+import { initXray } from "./xray.js";
+import { XRAY_UI } from "./xray_data.js";
+import { Xray3D } from "./xray3d.js";
+import { initXrayVocab } from "./xray_vocab.js";
 import { speechRate, applyRate, onRateChange, mountSpeed, localizeSpeed, initSpeed } from "./speech_speed.js";
 import "./style.css";
 
@@ -135,6 +139,8 @@ let dm = null;
 const dm3d = new Dm3D();
 let col = null;
 const colon3d = new Colon3D();
+let xr = null;
+const xray3d = new Xray3D();
 const narr = new NarrAnim();
 function disposeTree(o) { o.traverse((m) => { if (m.isMesh) { m.geometry.dispose(); } }); }
 function buildBody() {
@@ -148,6 +154,7 @@ function buildBody() {
   if (hem3d.active) { hem3d.rebuild(A); hemFocus3D(); }
   if (dm3d.active) { dm3d.rebuild(A); dmFocus3D(); }
   if (colon3d.active) { colon3d.rebuild(A); colFocus3D(); }
+  if (xray3d.active) { xray3d.rebuild(A); xrFocus3D(); }
   if (narrWas) setTimeout(() => { if (!audio.paused) narrStart(); else narrStop(); }, 0);
 }
 
@@ -644,6 +651,8 @@ function renderSim() {
   if (dm) dm.onLang();
   document.querySelectorAll(".col-lbl").forEach((e) => (e.textContent = (COLON_UI.open[lang] || COLON_UI.open.en).replace(/\[[^\]]+\]/g, "")));
   if (col) col.onLang();
+  document.querySelectorAll(".xr-lbl").forEach((e) => (e.textContent = (XRAY_UI.open[lang] || XRAY_UI.open.en).replace(/\[[^\]]+\]/g, "")));
+  if (xr) xr.onLang();
   if (!sim.active) return;
   const n = sim.stageCount, dots = $("#sim-dots");
   if (dots.dataset.mode !== sim.mode) {
@@ -667,6 +676,7 @@ function startSim(mode = "food") {
   if (hem && hem.info().active) hem.close();
   if (dm && dm.info().active) dm.close();
   if (col && col.info().active) col.close();
+  if (xr && xr.info().active) xr.close();
   vvStop();
   if (!audio.paused) audio.pause(); narrStop();
   if (typeof mode !== "string") mode = "food";
@@ -974,6 +984,7 @@ function frame() {
   if (hem3d.active) hem3d.update(dts, camera, lang);
   if (dm3d.active) dm3d.update(dts, camera, lang);
   if (colon3d.active) colon3d.update(dts, camera, lang);
+  if (xray3d.active) xray3d.update(dts, camera, lang);
   if (vvAnim.active) vvAnim.update(dts);
   narrTick();
   controls.update();
@@ -997,7 +1008,7 @@ function hemFocus3D() {
 }
 hem = initHemorrhoids({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); closePanel(); },
   onOpen: () => { hem3d.start(A, lang); hemFocus3D(); },
   onStep: (i) => hem3d.setStep(i),
   onMini: () => hemFocus3D(),
@@ -1016,7 +1027,7 @@ function dmFocus3D() {
 }
 dm = initDiabetes({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (col && col.info().active) col.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); closePanel(); },
   onOpen: () => { dm3d.start(A, lang); dmFocus3D(); },
   onStep: (i) => dm3d.setStep(i),
   onMini: () => dmFocus3D(),
@@ -1035,7 +1046,7 @@ function colFocus3D() {
 }
 col = initColon({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (xr && xr.info().active) xr.close(); closePanel(); },
   onOpen: () => { colon3d.start(A, lang); colFocus3D(); },
   onStep: (i) => colon3d.setStep(i),
   onMini: () => colFocus3D(),
@@ -1044,5 +1055,24 @@ col = initColon({
 document.addEventListener("click", (e) => { if (col.info().active && e.target.closest("[data-sim]")) col.close(); }, true);
 initColonVocab(() => lang);
 
+// ---------- how to read X-rays topic ----------
+const XR_KEYS = ["trachea", "bronchi", "lungs", "diaphragm", "ventricles", "atria", "pulmonaryTrunk", "coronaryArteries", "ribcage", "spine"];
+function xrFocus3D() {
+  for (const k of XR_KEYS) if (ORGANS[k]) { state.organ[k] = true; state.sys[ORGANS[k].system] = true; }
+  isolateSet(XR_KEYS, "xr");
+  const v = xray3d.framing(xr ? xr.info().mini : false);
+  flyTo(v.pos, v.target);
+}
+xr = initXray({
+  getLang: () => lang,
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); closePanel(); },
+  onOpen: () => { xray3d.start(A, lang); xrFocus3D(); },
+  onStep: (i) => xray3d.setStep(i),
+  onMini: () => xrFocus3D(),
+  onClose: () => { xray3d.stop(); showAll(true); setView("full"); },
+});
+document.addEventListener("click", (e) => { if (xr.info().active && e.target.closest("[data-sim]")) xr.close(); }, true);
+initXrayVocab(() => lang);
+
 // Hooks for automated checks
-window.__anatomy = { hem3d: () => ({ active: hem3d.active, step: hem3d.step, grade: hem3d.grade, R: hem3d.R, cushions: hem3d.cushions && hem3d.cushions.map((m) => [m.position.toArray().map((x) => +x.toFixed(4)), m.scale.toArray().map((x) => +x.toFixed(4)), m.visible]), ext: hem3d.external && [hem3d.external.position.toArray().map((x) => +x.toFixed(4)), hem3d.external.scale.toArray().map((x) => +x.toFixed(4))], ring: hem3d.ring && [hem3d.ring.position.toArray().map((x) => +x.toFixed(4)), +hem3d.ring.scale.x.toFixed(4)] }), hem: () => hem.info(), hemOpen: (i) => hem.open(i), dm: () => dm.info(), dmOpen: (i) => dm.open(i), dm3d: () => ({ active: dm3d.active, step: dm3d.step }), col: () => col.info(), colOpen: (i) => col.open(i), colon3d: () => ({ active: colon3d.active, step: colon3d.step }), vv: () => ({ key: vvKey, tpl: vvP && vvP.tpl, ...vvAnim.info(), cam: camera.position.toArray(), target: controls.target.toArray(), tween: !!tween }), vvShow, vvStop, deck: () => curDeck(), setDeck: (d) => { setDeck(d); renderInfo(); }, syncState, rewind: () => rewindSec, narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
+window.__anatomy = { hem3d: () => ({ active: hem3d.active, step: hem3d.step, grade: hem3d.grade, R: hem3d.R, cushions: hem3d.cushions && hem3d.cushions.map((m) => [m.position.toArray().map((x) => +x.toFixed(4)), m.scale.toArray().map((x) => +x.toFixed(4)), m.visible]), ext: hem3d.external && [hem3d.external.position.toArray().map((x) => +x.toFixed(4)), hem3d.external.scale.toArray().map((x) => +x.toFixed(4))], ring: hem3d.ring && [hem3d.ring.position.toArray().map((x) => +x.toFixed(4)), +hem3d.ring.scale.x.toFixed(4)] }), hem: () => hem.info(), hemOpen: (i) => hem.open(i), dm: () => dm.info(), dmOpen: (i) => dm.open(i), dm3d: () => ({ active: dm3d.active, step: dm3d.step }), col: () => col.info(), colOpen: (i) => col.open(i), colon3d: () => ({ active: colon3d.active, step: colon3d.step }), xr: () => xr.info(), xrOpen: (i) => xr.open(i), xray3d: () => ({ active: xray3d.active, step: xray3d.step }), vv: () => ({ key: vvKey, tpl: vvP && vvP.tpl, ...vvAnim.info(), cam: camera.position.toArray(), target: controls.target.toArray(), tween: !!tween }), vvShow, vvStop, deck: () => curDeck(), setDeck: (d) => { setDeck(d); renderInfo(); }, syncState, rewind: () => rewindSec, narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
