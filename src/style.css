@@ -623,3 +623,23 @@ body.dm-on #info{display:none}
 @keyframes dm-walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .dm-shrink{transform-box:fill-box;transform-origin:center;animation:dm-shrink 3s ease-in-out infinite}
 @keyframes dm-shrink{0%,100%{transform:scale(1.06)}50%{transform:scale(.82)}}
+
+
+/* colonoscopy, polyps & colorectal cancer topic */
+.sim-cta.col{background:linear-gradient(180deg,#4c6fd6,#2d489c);border-color:rgba(155,190,255,.45)}
+#col{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:17;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(155,190,255,.42);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#col[hidden]{display:none}
+#col.mini .hm-art{display:none}
+#col .hm-ch.on{background:rgba(76,111,214,.42);border-color:rgba(155,190,255,.75);color:#fff}
+#col .hm-btn.main{background:linear-gradient(180deg,#4c6fd6,#2d489c);border-color:rgba(155,190,255,.5)}
+#col .hm-dot.on{background:#8fd3ff;transform:scale(1.25)}
+#col .hm-dot.done{background:rgba(143,211,255,.45)}
+body.col-on #info{display:none}
+#col3d-labels{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+.hem3d-lbl.col{border-color:rgba(155,190,255,.65)}
+#col-vocab{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:19;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(155,190,255,.42);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
+#col-vocab[hidden]{display:none}
+@media (max-width:859px){
+  #col{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+  #col-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+}
