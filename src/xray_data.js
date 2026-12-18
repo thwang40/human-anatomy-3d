@@ -17,7 +17,7 @@ export const XRAY_UI = {
     en: "How to Read X-Rays",
     "zh-TW": "看懂 X 光片",
     id: "Cara Membaca Foto Rontgen",
-    ja: "レントゲン[れんとげん]の見方[みかた]",
+    ja: "レントゲンの見方[みかた]",
     fr: "Lire une radiographie",
   },
   chapters: {
