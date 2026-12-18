@@ -1,356 +1,216 @@
-// Vocabulary cards for the How to Read X-Rays topic.
-// EN: 9 B2-C1 practical words (xen-01..09).
-// ID: 15 natural everyday spoken Indonesian words (7 初階 + 8 初中階, xid-01..15) with 3 A1 collocations each, NO Chinese in examples/collocations.
-// JA: 8 N5/N4 words with furigana (xja-01..08) with 3 N5 collocations each, NO Chinese in examples/collocations.
+// Vocabulary cards for the How to Read X-Rays topic (exact schema matching colon_vocab.js).
+import { plainJa, rubyJa } from "./vocab_beg.js";
 
-export const XV_UI = {
-  btn: { en: "Words", "zh-TW": "單字", id: "Kosakata", ja: "単語[たんご]", fr: "Mots" },
-  title: {
-    en: "X-Ray Vocabulary",
-    "zh-TW": "看懂 X 光片單字",
-    id: "Kosakata Foto Rontgen",
-    ja: "レントゲン単語[たんご]",
-    fr: "Vocabulaire radio",
-  },
-};
+const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 export const XRAY_VOCAB_EN = [
   {
-    key: "xen-01",
-    word: "X-ray",
-    pos: "noun",
-    def: {
-      en: "A quick medical image made by passing invisible rays through the body to show bones and organs.",
-      "zh-TW": "X 光（檢查／片子）；用穿透光線拍出身體內部的影像",
-      id: "Foto medis cepat pakai sinar tembus untuk lihat tulang dan organ.",
-      ja: "レントゲン写真[しゃしん]・X線[えっくすせん]検査[けんさ]",
-      fr: "Radiographie utilisant des rayons pour voir os et organes.",
-    },
-    ex: [["The doctor ordered a chest X-ray to check why my cough lasted three weeks.", "醫生安排照一張胸部 X 光，確認為什麼我咳嗽了三個星期。"]],
+    key: "xen-01", num: 1, word: "X-ray", ipa: "/ˈeks.reɪ/", pos: "noun", match: "X-rays?",
+    zh: "X 光（檢查／片子）",
+    meaning: { en: "A quick medical image using passing rays to show bones and organs." },
+    ex: [[
+      "The doctor ordered a chest X-ray to check why my cough lasted three weeks.",
+      "quick medical scan",
+      "醫生安排照一張胸部 X 光，確認為什麼我咳嗽了三個星期。",
+      "Dokter minta foto rontgen dada buat cek kenapa batuk aku udah tiga minggu.",
+      "医者は3週間続くせきを調べるため、胸のレントゲンを撮りました。",
+      "Le médecin a demandé une radio du thorax pour vérifier ma toux persistante.",
+    ]],
   },
   {
-    key: "xen-02",
-    word: "density",
-    pos: "noun",
-    def: {
-      en: "How tightly packed a material is; denser tissues like bone block more X-rays and look brighter white.",
-      "zh-TW": "密度；組織越緻密（如骨頭）越擋光，在 X 光上越白",
-      id: "Kepadatan jaringan; makin padat kayak tulang, makin putih di foto.",
-      ja: "密度[みつど]（かたいほど白[しろ]くうつる）",
-      fr: "Densité d'un tissu : plus il est dense, plus il apparaît blanc.",
-    },
-    ex: [["Bone has a much higher density than air, which is why ribs stand out in bright white.", "骨頭的密度比空氣高得多，所以肋骨會呈現亮白色。"]],
+    key: "xen-02", num: 2, word: "density", ipa: "/ˈden.sə.ti/", pos: "noun", match: "densit(?:y|ies)",
+    zh: "密度（組織越緻密越擋光、越白）",
+    meaning: { en: "How tightly packed a tissue is; denser bone blocks more rays and looks white." },
+    ex: [[
+      "Bone has a much higher density than air, which is why ribs stand out in bright white.",
+      "how packed a material is",
+      "骨頭的密度比空氣高得多，所以肋骨會呈現亮白色。",
+      "Tulang jauh lebih padat daripada udara, makanya rusuk kelihatan putih terang.",
+      "骨は空気よりずっと密度が高いので、ろっ骨は明るく白くうつります。",
+      "L'os a une densité bien supérieure à l'air, d'où la blancheur des côtes.",
+    ]],
   },
   {
-    key: "xen-03",
-    word: "fracture",
-    pos: "noun",
-    def: {
-      en: "A crack or complete break in a bone, ranging from a tiny hairline split to a full break.",
-      "zh-TW": "骨折、骨裂（從細微裂縫到完全斷裂都算）",
-      id: "Retak atau patah pada tulang, dari retak halus sampai patah penuh.",
-      ja: "骨折[こっせつ]・骨[ほね]のひび",
-      fr: "Fracture ou fissure d'un os.",
-    },
-    ex: [["Fortunately, the ankle X-ray showed no fracture—just a mild sprain.", "還好腳踝 X 光沒有看到骨折，只是輕微扭傷。"]],
+    key: "xen-03", num: 3, word: "fracture", ipa: "/ˈfræk.tʃər/", pos: "noun", match: "fractures?",
+    zh: "骨折、骨裂",
+    meaning: { en: "A crack or break in a bone, from a tiny hairline split to a full break." },
+    ex: [[
+      "Fortunately, the ankle X-ray showed no fracture—just a mild sprain.",
+      "bone break or crack",
+      "還好腳踝 X 光沒有看到骨折，只是輕微扭傷。",
+      "Untung foto pergelangan kaki nggak ada retak, cuma keseleo ringan.",
+      "幸い足首のレントゲンに骨折はなく、軽いねんざだけでした。",
+      "Heureusement, la radio de la cheville n'a montré aucune fracture, juste une entorse.",
+    ]],
   },
   {
-    key: "xen-04",
-    word: "pneumonia",
-    pos: "noun",
-    def: {
-      en: "A lung infection that fills tiny air sacs with fluid, showing up as a cloudy white patch on an X-ray.",
-      "zh-TW": "肺炎；肺部感染積液，在 X 光上會出現白霧狀陰影",
-      id: "Infeksi paru yang bikin kantung udara keisi cairan dan tampak berkabut.",
-      ja: "肺炎[はいえん]（肺[はい]に白[しろ]いもやが出[で]る病気[びょうき]）",
-      fr: "Infection pulmonaire créant une tache blanche floue à la radio.",
-    },
-    ex: [["The cloudy patch in her lower right lung pointed to mild pneumonia.", "她右下肺那塊白霧狀陰影顯示有輕微肺炎。"]],
+    key: "xen-04", num: 4, word: "pneumonia", ipa: "/njuːˈmoʊ.ni.ə/", pos: "noun", match: "pneumonia",
+    zh: "肺炎（肺裡積發炎液體呈白霧）",
+    meaning: { en: "A lung infection that fills air sacs with fluid, appearing as a cloudy white patch." },
+    ex: [[
+      "The cloudy patch in her lower right lung pointed to mild pneumonia.",
+      "lung infection",
+      "她右下肺那塊白霧狀陰影顯示有輕微肺炎。",
+      "Bercak putih berkabut di paru kanan bawahnya nunjukkin radang paru ringan.",
+      "右肺の下の白いもやは、軽い肺炎を示していました。",
+      "Le voile blanc dans le bas du poumon droit évoquait une pneumonie légère.",
+    ]],
   },
   {
-    key: "xen-05",
-    word: "diaphragm",
-    pos: "noun",
-    def: {
-      en: "The dome-shaped breathing muscle below the lungs that separates the chest from the abdomen.",
-      "zh-TW": "橫膈膜；位於肺部下方、像圓拱屋頂一樣的呼吸肌肉",
-      id: "Otot napas berbentuk kubah di bawah paru yang memisahkan dada dan perut.",
-      ja: "横隔膜[おうかくまく]（肺[はい]の下[した]の呼吸[こきゅう]の筋肉[きんにく]）",
-      fr: "Muscle respiratoire en dôme sous les poumons.",
-    },
-    ex: [["On a normal chest X-ray, the right side of the diaphragm sits slightly higher above the liver.", "在正常的胸部 X 光上，橫膈膜右側因為底下有肝臟而稍微高一點。"]],
+    key: "xen-05", num: 5, word: "diaphragm", ipa: "/ˈdaɪ.ə.fræm/", pos: "noun", match: "diaphragms?",
+    zh: "橫膈膜（肺底下圓拱形呼吸肌）",
+    meaning: { en: "The dome-shaped breathing muscle below the lungs separating chest and belly." },
+    ex: [[
+      "On a normal chest X-ray, the right side of the diaphragm sits slightly higher above the liver.",
+      "main breathing muscle",
+      "在正常的胸部 X 光上，橫膈膜右側因為底下有肝臟而稍微高一點。",
+      "Di foto dada normal, sisi kanan diafragma agak lebih tinggi di atas hati.",
+      "正常な胸部レントゲンでは、肝臓の上にある右の横隔膜が少し高めです。",
+      "Sur une radio normale, la coupole droite du diaphragme est un peu plus haute.",
+    ]],
   },
   {
-    key: "xen-06",
-    word: "ribcage",
-    pos: "noun",
-    def: {
-      en: "The curved cage of bones around the chest that shields the heart and lungs.",
-      "zh-TW": "胸廓、肋骨籠；包圍並保護心臟與肺部的骨架",
-      id: "Rangka tulang rusuk yang melindungi jantung dan paru-paru.",
-      ja: "胸郭[きょうかく]・ろっ骨[こつ]のわく",
-      fr: "Cage thoracique protégeant le cœur et les poumons.",
-    },
-    ex: [["Radiologists trace every curve of the ribcage to check for hidden cracks after a fall.", "放射科醫師會沿著每一根肋骨的弧度檢查跌倒後有沒有細微裂痕。"]],
+    key: "xen-06", num: 6, word: "ribcage", ipa: "/ˈrɪb.keɪdʒ/", pos: "noun", match: "ribcages?",
+    zh: "胸廓、肋骨籠",
+    meaning: { en: "The curved cage of bones around the chest protecting the heart and lungs." },
+    ex: [[
+      "Radiologists trace every curve of the ribcage to check for hidden cracks after a fall.",
+      "chest bone frame",
+      "放射科醫師會沿著每一根肋骨的弧度檢查跌倒後有沒有細微裂痕。",
+      "Dokter ngecek tiap lengkungan tulang rusuk buat cari retak tersembunyi habis jatuh.",
+      "転倒のあと、医師はろっ骨のカーブを一つずつたどってひびを探します。",
+      "Les radiologues suivent chaque courbe de la cage thoracique après une chute.",
+    ]],
   },
   {
-    key: "xen-07",
-    word: "joint space",
-    pos: "noun",
-    def: {
-      en: "The dark gap between two bones on an X-ray where invisible cartilage cushions the joint.",
-      "zh-TW": "關節間隙；X 光上兩塊骨頭中間代表軟骨厚度的黑縫",
-      id: "Celah hitam di antara dua tulang tempat tulang rawan berada.",
-      ja: "関節[かんせつ]のすき間[ま]（軟骨[なんこつ]の厚[あつ]みを見[み]る場所[ばしょ]）",
-      fr: "Interligne articulaire : espace noir correspondant au cartilage.",
-    },
-    ex: [["A narrowing joint space in the knee often signals that the cartilage is wearing thin.", "膝蓋的關節黑縫變窄，通常代表軟骨正在磨薄。"]],
+    key: "xen-07", num: 7, word: "joint space", ipa: "/dʒɔɪnt speɪs/", pos: "noun", match: "joint spaces?",
+    zh: "關節間隙（X 光上代表軟骨的黑縫）",
+    meaning: { en: "The dark gap between two bones on an X-ray where invisible cartilage sits." },
+    ex: [[
+      "A narrowing joint space in the knee often signals that the cartilage is wearing thin.",
+      "cartilage gap between bones",
+      "膝蓋的關節黑縫變窄，通常代表軟骨正在磨薄。",
+      "Celah sendi yang makin sempit di lutut sering jadi tanda tulang rawannya mulai tipis.",
+      "ひざの関節のすき間がせまくなると、軟骨がすり減っているサインです。",
+      "Un pincement de l'espace articulaire au genou signale l'usure du cartilage.",
+    ]],
   },
   {
-    key: "xen-08",
-    word: "nodule",
-    pos: "noun",
-    def: {
-      en: "A small round spot seen on a scan; many are harmless old scars, while new ones are checked with a CT.",
-      "zh-TW": "結節；影像上看到的小圓點，很多是良性舊疤，新的會再追蹤或做 CT",
-      id: "Titik bulat kecil di hasil foto; banyak yang jinak, tapi perlu dicek kalau baru.",
-      ja: "結節[けっせつ]（写真[しゃしん]にうつる小[ちい]さな丸[まる]い影[かげ]）",
-      fr: "Petit point rond sur une image, souvent bénin mais parfois suivi au scanner.",
-    },
-    ex: [["The tiny lung nodule had not changed in two years, which was very reassuring.", "那個小小的肺結節兩年來完全沒變化，讓人安心許多。"]],
+    key: "xen-08", num: 8, word: "nodule", ipa: "/ˈnɒd.juːl/", pos: "noun", match: "nodules?",
+    zh: "結節（影像上的小圓點）",
+    meaning: { en: "A small round spot on a scan; many are old benign scars, new ones are checked on CT." },
+    ex: [[
+      "The tiny lung nodule had not changed in two years, which was very reassuring.",
+      "small round spot",
+      "那個小小的肺結節兩年來完全沒變化，讓人安心許多。",
+      "Titik kecil di paru itu nggak berubah selama dua tahun, bikin lega banget.",
+      "小さな肺の結節は2年間まったく変化がなく、とても安心できました。",
+      "Le petit nodule pulmonaire n'avait pas bougé en deux ans, ce qui rassurait.",
+    ]],
   },
   {
-    key: "xen-09",
-    word: "radiation",
-    pos: "noun",
-    def: {
-      en: "Energy waves used in X-rays; a standard chest film uses only a tiny dose, like a few days of natural background exposure.",
-      "zh-TW": "輻射；一張標準胸部 X 光的劑量極低，約等於幾天的自然背景輻射",
-      id: "Gelombang energi pada rontgen; dosis foto dada sangat kecil.",
-      ja: "放射線[ほうしゃせん]（胸[むね]の撮影[さつえい]ではごく少量[しょうりょう]）",
-      fr: "Rayonnement ; une radio thoracique n'utilise qu'une dose infime.",
-    },
-    ex: [["A routine chest X-ray exposes you to less radiation than a long international flight.", "一張常規胸部 X 光的輻射量，甚至比搭一趟長途國際班機還低。"]],
+    key: "xen-09", num: 9, word: "radiation", ipa: "/ˌreɪ.diˈeɪ.ʃən/", pos: "noun", match: "radiation",
+    zh: "輻射（一張胸部 X 光劑量極低）",
+    meaning: { en: "Energy waves used in X-rays; a chest film uses only a tiny dose like a few days of background exposure." },
+    ex: [[
+      "A routine chest X-ray exposes you to less radiation than a long international flight.",
+      "tiny energy dose",
+      "一張常規胸部 X 光的輻射量，甚至比搭一趟長途國際班機還低。",
+      "Radiasi satu foto dada biasa bahkan lebih kecil daripada naik pesawat jarak jauh.",
+      "通常の胸部レントゲンの放射線量は、長距離の国際線フライトより少ないほどです。",
+      "Une radio thoracique expose à moins de rayonnement qu'un vol long-courrier.",
+    ]],
   },
 ];
 
-export const XRAY_VOCAB_ID = [
-  // ---- 初階 (7) ----
-  {
-    key: "xid-01", level: "初階", word: "foto rontgen",
-    ex: [["Kemarin aku ambil foto rontgen dada di klinik, dan hasilnya cepat banget keluar."]],
-    colloc: [
-      { key: "xid-01-c1", text: "ambil foto rontgen", en: "get an X-ray taken" },
-      { key: "xid-01-c2", text: "lihat hasil rontgen", en: "look at the X-ray result" },
-      { key: "xid-01-c3", text: "foto rontgen dada", en: "chest X-ray" },
-    ],
-  },
-  {
-    key: "xid-02", level: "初階", word: "hitam",
-    ex: [["Di foto dada yang sehat, bagian paru-paru kelihatan hitam rata karena penuh udara."]],
-    colloc: [
-      { key: "xid-02-c1", text: "warna hitam", en: "black color" },
-      { key: "xid-02-c2", text: "kopi hitam", en: "black coffee" },
-      { key: "xid-02-c3", text: "baju hitam", en: "black shirt" },
-    ],
-  },
-  {
-    key: "xid-03", level: "初階", word: "putih",
-    ex: [["Tulang kelihatan putih terang di foto karena padat dan nahan sinar."]],
-    colloc: [
-      { key: "xid-03-c1", text: "putih terang", en: "bright white" },
-      { key: "xid-03-c2", text: "nasi putih", en: "white rice" },
-      { key: "xid-03-c3", text: "kertas putih", en: "white paper" },
-    ],
-  },
-  {
-    key: "xid-04", level: "初階", word: "tulang",
-    ex: [["Habis jatuh dari sepeda, aku langsung cek biar yakin tulang tangan nggak retak."]],
-    colloc: [
-      { key: "xid-04-c1", text: "tulang tangan", en: "arm bone" },
-      { key: "xid-04-c2", text: "tulang kuat", en: "strong bones" },
-      { key: "xid-04-c3", text: "sakit tulang", en: "bone ache" },
-    ],
-  },
-  {
-    key: "xid-05", level: "初階", word: "dada",
-    ex: [["Waktu difoto, perawat minta aku tarik napas panjang lalu tahan sebentar biar dada kelihatan jelas."]],
-    colloc: [
-      { key: "xid-05-c1", text: "sakit dada", en: "chest pain" },
-      { key: "xid-05-c2", text: "dada sesak", en: "tight chest" },
-      { key: "xid-05-c3", text: "foto dada", en: "chest scan" },
-    ],
-  },
-  {
-    key: "xid-06", level: "初階", word: "udara",
-    ex: [["Karena udara gampang ditembus sinar, paru yang penuh udara selalu kelihatan gelap."]],
-    colloc: [
-      { key: "xid-06-c1", text: "udara segar", en: "fresh air" },
-      { key: "xid-06-c2", text: "udara dingin", en: "cold air" },
-      { key: "xid-06-c3", text: "penuh udara", en: "full of air" },
-    ],
-  },
-  {
-    key: "xid-07", level: "初階", word: "bayangan",
-    ex: [["Dokter bilang nggak semua bayangan putih di foto itu bahaya, kadang cuma bekas lama."]],
-    colloc: [
-      { key: "xid-07-c1", text: "bayangan hitam", en: "dark shadow" },
-      { key: "xid-07-c2", text: "bayangan pohon", en: "tree shadow" },
-      { key: "xid-07-c3", text: "ada bayangan", en: "there is a shadow" },
-    ],
-  },
-  // ---- 初中階 (8) ----
-  {
-    key: "xid-08", level: "初中階", word: "paru-paru",
-    ex: [["Kalau paru-paru bersih, dokter bisa langsung lihat garis pembuluh yang halus di kiri dan kanan."]],
-    colloc: [
-      { key: "xid-08-c1", text: "paru-paru bersih", en: "clear lungs" },
-      { key: "xid-08-c2", text: "paru-paru sehat", en: "healthy lungs" },
-      { key: "xid-08-c3", text: "cek paru-paru", en: "check the lungs" },
-    ],
-  },
-  {
-    key: "xid-09", level: "初中階", word: "jantung",
-    ex: [["Di foto dada berdiri, ukuran jantung yang normal itu nggak sampai setengah lebar dada."]],
-    colloc: [
-      { key: "xid-09-c1", text: "detak jantung", en: "heartbeat" },
-      { key: "xid-09-c2", text: "jantung sehat", en: "healthy heart" },
-      { key: "xid-09-c3", text: "ukuran jantung", en: "heart size" },
-    ],
-  },
-  {
-    key: "xid-10", level: "初中階", word: "retak",
-    ex: [["Untung nggak patah, cuma retak kecil aja, jadi pakai penyangga beberapa minggu udah sembuh."]],
-    colloc: [
-      { key: "xid-10-c1", text: "tulang retak", en: "cracked bone" },
-      { key: "xid-10-c2", text: "gelas retak", en: "cracked glass" },
-      { key: "xid-10-c3", text: "retak kecil", en: "small crack" },
-    ],
-  },
-  {
-    key: "xid-11", level: "初中階", word: "sendi",
-    ex: [["Kalau lutut sering bunyi pas naik tangga, dokter biasanya lihat celah sendi di foto rontgen."]],
-    colloc: [
-      { key: "xid-11-c1", text: "nyeri sendi", en: "joint pain" },
-      { key: "xid-11-c2", text: "sendi lutut", en: "knee joint" },
-      { key: "xid-11-c3", text: "gerak sendi", en: "joint movement" },
-    ],
-  },
-  {
-    key: "xid-12", level: "初中階", word: "cairan",
-    ex: [["Kalau ada cairan ngumpul di bawah paru, sudut bawah yang harusnya lancip jadi kelihatan rata."]],
-    colloc: [
-      { key: "xid-12-c1", text: "minum cairan", en: "drink fluids" },
-      { key: "xid-12-c2", text: "banyak cairan", en: "lots of fluid" },
-      { key: "xid-12-c3", text: "cairan bening", en: "clear liquid" },
-    ],
-  },
-  {
-    key: "xid-13", level: "初中階", word: "jelas",
-    ex: [["Sebelum difoto, lepas dulu kalung sama jam biar hasilnya kelihatan jelas dan nggak ketutup logam."]],
-    colloc: [
-      { key: "xid-13-c1", text: "kelihatan jelas", en: "looks clear" },
-      { key: "xid-13-c2", text: "suara jelas", en: "clear voice" },
-      { key: "xid-13-c3", text: "penjelasan jelas", en: "clear explanation" },
-    ],
-  },
-  {
-    key: "xid-14", level: "初中階", word: "samping",
-    ex: [["Selain foto dari depan, kadang perawat minta foto dari samping biar tulang belakang kelihatan terpisah."]],
-    colloc: [
-      { key: "xid-14-c1", text: "dari samping", en: "from the side" },
-      { key: "xid-14-c2", text: "di samping rumah", en: "beside the house" },
-      { key: "xid-14-c3", text: "duduk di samping", en: "sit next to" },
-    ],
-  },
-  {
-    key: "xid-15", level: "初中階", word: "bekas",
-    ex: [["Titik putih kecil di paru kanan aku ternyata cuma bekas radang lama waktu kecil, jadi nggak usah khawatir."]],
-    colloc: [
-      { key: "xid-15-c1", text: "bekas luka", en: "scar" },
-      { key: "xid-15-c2", text: "buku bekas", en: "used book" },
-      { key: "xid-15-c3", text: "bekas lama", en: "old mark" },
-    ],
-  },
+const ID_RAW = [
+  // level 1: 初階 (7)
+  ["xid-01", 1, "foto rontgen", "X-ray photo", "X 光片", "n.", "Kemarin aku ambil foto rontgen dada di klinik, dan hasilnya cepat banget keluar.", "Yesterday I got a chest X-ray at the clinic, and the result came out super fast."],
+  ["xid-02", 1, "hitam", "black", "黑色的", "adj.", "Di foto dada yang sehat, bagian paru-paru kelihatan hitam rata karena penuh udara.", "On a healthy chest X-ray, the lungs look evenly black because they are full of air."],
+  ["xid-03", 1, "putih", "white", "白色的", "adj.", "Tulang kelihatan putih terang di foto karena padat dan nahan sinar.", "Bones look bright white on the film because they are dense and block the rays."],
+  ["xid-04", 1, "tulang", "bone", "骨頭", "n.", "Habis jatuh dari sepeda, aku langsung cek biar yakin tulang tangan nggak retak.", "After falling off my bike, I got checked right away to be sure my arm bone wasn't cracked."],
+  ["xid-05", 1, "dada", "chest", "胸部", "n.", "Waktu difoto, perawat minta aku tarik napas panjang lalu tahan sebentar biar dada kelihatan jelas.", "During the scan, the nurse asked me to take a deep breath and hold it briefly so my chest looked clear."],
+  ["xid-06", 1, "udara", "air", "空氣", "n.", "Karena udara gampang ditembus sinar, paru yang penuh udara selalu kelihatan gelap.", "Because rays pass easily through air, air-filled lungs always look dark."],
+  ["xid-07", 1, "bayangan", "shadow", "影子、陰影", "n.", "Dokter bilang nggak semua bayangan putih di foto itu bahaya, kadang cuma bekas lama.", "The doctor said not every white shadow on the film is dangerous—sometimes it's just an old mark."],
+  // level 2: 初中階 (8)
+  ["xid-08", 2, "paru-paru", "lungs", "肺部", "n.", "Kalau paru-paru bersih, dokter bisa langsung lihat garis pembuluh yang halus di kiri dan kanan.", "When the lungs are clear, the doctor can easily see fine vessel lines on both sides."],
+  ["xid-09", 2, "jantung", "heart", "心臟", "n.", "Di foto dada berdiri, ukuran jantung yang normal itu nggak sampai setengah lebar dada.", "On a standing chest X-ray, a normal heart is less than half the width of the chest."],
+  ["xid-10", 2, "retak", "cracked", "裂開、骨裂", "adj.", "Untung nggak patah, cuma retak kecil aja, jadi pakai penyangga beberapa minggu udah sembuh.", "Luckily it wasn't broken—just a small crack, so wearing a brace for a few weeks healed it."],
+  ["xid-11", 2, "sendi", "joint", "關節", "n.", "Kalau lutut sering bunyi pas naik tangga, dokter biasanya lihat celah sendi di foto rontgen.", "If your knee often clicks going up stairs, the doctor usually checks the joint gap on an X-ray."],
+  ["xid-12", 2, "cairan", "fluid", "液體、積水", "n.", "Kalau ada cairan ngumpul di bawah paru, sudut bawah yang harusnya lancip jadi kelihatan rata.", "When fluid collects below the lung, the sharp bottom corner turns flat."],
+  ["xid-13", 2, "jelas", "clear", "清楚的", "adj.", "Sebelum difoto, lepas dulu kalung sama jam biar hasilnya kelihatan jelas dan nggak ketutup logam.", "Before the scan, take off your necklace and watch so the image looks clear without metal blocking it."],
+  ["xid-14", 2, "samping", "side", "側面、旁邊", "n.", "Selain foto dari depan, kadang perawat minta foto dari samping biar tulang belakang kelihatan terpisah.", "Besides a front shot, sometimes the nurse takes a side view so the spine shows separately."],
+  ["xid-15", 2, "bekas", "scar / old mark", "疤痕、舊痕", "n.", "Titik putih kecil di paru kanan aku ternyata cuma bekas radang lama waktu kecil, jadi nggak usah khawatir.", "The tiny white spot in my right lung turned out to be just an old childhood scar, so no need to worry."],
 ];
 
-export const XRAY_VOCAB_JA = [
-  {
-    key: "xja-01", word: "レントゲン",
-    ex: [["毎年[まいとし]、健康[けんこう]診断[しんだん]で胸[むね]のレントゲンを撮[と]ります。"]],
-    colloc: [
-      { key: "xja-01-c1", text: "レントゲンを撮[と]る", en: "take an X-ray" },
-      { key: "xja-01-c2", text: "胸[むね]のレントゲン", en: "chest X-ray" },
-      { key: "xja-01-c3", text: "レントゲンの結果[けっか]", en: "X-ray result" },
-    ],
-  },
-  {
-    key: "xja-02", word: "骨[ほね]",
-    ex: [["写真[しゃしん]を見[み]たら、骨[ほね]は白[しろ]くはっきりうつっていました。"]],
-    colloc: [
-      { key: "xja-02-c1", text: "骨[ほね]が強[つよ]い", en: "strong bones" },
-      { key: "xja-02-c2", text: "魚[さかな]の骨[ほね]", en: "fish bone" },
-      { key: "xja-02-c3", text: "骨[ほね]が折[お]れる", en: "break a bone" },
-    ],
-  },
-  {
-    key: "xja-03", word: "肺[はい]",
-    ex: [["元気[げんき]な肺[はい]には空気[くうき]がたくさん入[はい]っているので、黒[くろ]く見[み]えます。"]],
-    colloc: [
-      { key: "xja-03-c1", text: "右[みぎ]の肺[はい]", en: "right lung" },
-      { key: "xja-03-c2", text: "肺[はい]がきれい", en: "clear lungs" },
-      { key: "xja-03-c3", text: "肺[はい]の検査[けんさ]", en: "lung exam" },
-    ],
-  },
-  {
-    key: "xja-04", word: "心臓[しんぞう]",
-    ex: [["心臓[しんぞう]の大[おお]きさはちょうどよくて、問題[もんだい]ないと言[い]われました。"]],
-    colloc: [
-      { key: "xja-04-c1", text: "心臓[しんぞう]の音[おと]", en: "heart sound" },
-      { key: "xja-04-c2", text: "心臓[しんぞう]が速[はや]い", en: "fast heartbeat" },
-      { key: "xja-04-c3", text: "心臓[しんぞう]の検査[けんさ]", en: "heart check" },
-    ],
-  },
-  {
-    key: "xja-05", word: "影[かげ]",
-    ex: [["先生[せんせい]が「前[まえ]の写真[しゃしん]と比[くら]べて、新[あたら]しい影[かげ]はないですよ」と教[おし]えてくれました。"]],
-    colloc: [
-      { key: "xja-05-c1", text: "白[しろ]い影[かげ]", en: "white shadow" },
-      { key: "xja-05-c2", text: "木[き]の影[かげ]", en: "shade of a tree" },
-      { key: "xja-05-c3", text: "影[かげ]が見[み]える", en: "a shadow is visible" },
-    ],
-  },
-  {
-    key: "xja-06", word: "空気[くうき]",
-    ex: [["撮[と]るまえに、空気[くうき]をゆっくり吸[す]って息[いき]を止[と]めます。"]],
-    colloc: [
-      { key: "xja-06-c1", text: "きれいな空気[くうき]", en: "clean air" },
-      { key: "xja-06-c2", text: "空気[くうき]を吸[す]う", en: "breathe in air" },
-      { key: "xja-06-c3", text: "冷[つめ]たい空気[くうき]", en: "cold air" },
-    ],
-  },
-  {
-    key: "xja-07", word: "息[いき]",
-    ex: [["「はい、息[いき]を止[と]めてください」と言[い]われて、三秒[さんびょう]だけじっとしました。"]],
-    colloc: [
-      { key: "xja-07-c1", text: "息[いき]を止[と]める", en: "hold one's breath" },
-      { key: "xja-07-c2", text: "深[ふか]い息[いき]", en: "deep breath" },
-      { key: "xja-07-c3", text: "息[いき]を吐[は]く", en: "breathe out" },
-    ],
-  },
-  {
-    key: "xja-08", word: "関節[かんせつ]",
-    ex: [["ひざの関節[かんせつ]のすき間[ま]がせまくなっていないか、写真[しゃしん]で確認[かくにん]しました。"]],
-    colloc: [
-      { key: "xja-08-c1", text: "ひざの関節[かんせつ]", en: "knee joint" },
-      { key: "xja-08-c2", text: "関節[かんせつ]が痛[いた]い", en: "joint hurts" },
-      { key: "xja-08-c3", text: "肩[かた]の関節[かんせつ]", en: "shoulder joint" },
-    ],
-  },
+export const XRAY_VOCAB_ID = ID_RAW.map(([key, level, word, en, zh, sub, exId, exEn], i) => ({
+  key, num: i + 1, deck: "id", level, word, html: escH(word), sub, en, zh,
+  ex: [[exId, "", exEn, escH(exId)]],
+}));
+
+const JA_RAW = [
+  ["xja-01", "レントゲン", "X-ray", "X 光", "n.", "毎年[まいとし]、健康[けんこう]診断[しんだん]で胸[むね]のレントゲンを撮[と]ります。", "Every year I get a chest X-ray at my health checkup."],
+  ["xja-02", "骨[ほね]", "bone", "骨頭", "n.", "写真[しゃしん]を見[み]たら、骨[ほね]は白[しろ]くはっきりうつっていました。", "When I looked at the photo, the bones showed up clearly in white."],
+  ["xja-03", "肺[はい]", "lungs", "肺部", "n.", "元気[げんき]な肺[はい]には空気[くうき]がたくさん入[はい]っているので、黒[くろ]く見[み]えます。", "Healthy lungs are full of air, so they look dark."],
+  ["xja-04", "心臓[しんぞう]", "heart", "心臟", "n.", "心臓[しんぞう]の大[おお]きさはちょうどよくて、問題[もんだい]ないと言[い]われました。", "They told me my heart size was just right and completely fine."],
+  ["xja-05", "影[かげ]", "shadow", "陰影、影子", "n.", "先生[せんせい]が「前[まえ]の写真[しゃしん]と比[くら]べて、新[あたら]しい影[かげ]はないですよ」と教[おし]えてくれました。", "The doctor told me there were no new shadows compared to my previous film."],
+  ["xja-06", "空気[くうき]", "air", "空氣", "n.", "撮[と]るまえに、空気[くうき]をゆっくり吸[す]って息[いき]を止[と]めます。", "Before the shot, you slowly breathe in air and hold your breath."],
+  ["xja-07", "息[いき]", "breath", "呼吸、氣息", "n.", "「はい、息[いき]を止[と]めてください」と言[い]われて、三秒[さんびょう]だけじっとしました。", "They said 'Hold your breath,' and I stayed still for just three seconds."],
+  ["xja-08", "関節[かんせつ]", "joint", "關節", "n.", "ひざの関節[かんせつ]のすき間[ま]がせまくなっていないか、写真[しゃしん]で確認[かくにん]しました。", "We checked the X-ray to see if the gap in my knee joint had narrowed."],
 ];
 
-export const XRAY_VOCAB_DECKS = {
-  en: XRAY_VOCAB_EN,
-  id: XRAY_VOCAB_ID,
-  ja: XRAY_VOCAB_JA,
+export const XRAY_VOCAB_JA = JA_RAW.map(([key, raw, en, zh, sub, exJa, exEn], i) => ({
+  key, num: i + 1, deck: "ja", word: plainJa(raw), html: rubyJa(raw), sub, en, zh,
+  ex: [[plainJa(exJa), "", exEn, rubyJa(exJa)]],
+}));
+
+const COLLOC_ID = [
+  [["ambil foto rontgen", "clinic", "get an X-ray taken"], ["lihat hasil rontgen", "clinic", "look at the X-ray result"], ["foto rontgen dada", "clinic", "chest X-ray"]],
+  [["warna hitam", "daily", "black color"], ["kopi hitam", "food", "black coffee"], ["baju hitam", "daily", "black shirt"]],
+  [["putih terang", "daily", "bright white"], ["nasi putih", "food", "white rice"], ["kertas putih", "work", "white paper"]],
+  [["tulang tangan", "body", "arm bone"], ["tulang kuat", "health", "strong bones"], ["sakit tulang", "health", "bone ache"]],
+  [["sakit dada", "health", "chest pain"], ["dada sesak", "health", "tight chest"], ["foto dada", "clinic", "chest scan"]],
+  [["udara segar", "daily", "fresh air"], ["udara dingin", "daily", "cold air"], ["penuh udara", "daily", "full of air"]],
+  [["bayangan hitam", "daily", "dark shadow"], ["bayangan pohon", "daily", "tree shadow"], ["ada bayangan", "daily", "there is a shadow"]],
+  [["paru-paru bersih", "health", "clear lungs"], ["paru-paru sehat", "health", "healthy lungs"], ["cek paru-paru", "clinic", "check the lungs"]],
+  [["detak jantung", "body", "heartbeat"], ["jantung sehat", "health", "healthy heart"], ["ukuran jantung", "clinic", "heart size"]],
+  [["tulang retak", "clinic", "cracked bone"], ["gelas retak", "daily", "cracked glass"], ["retak kecil", "daily", "small crack"]],
+  [["nyeri sendi", "health", "joint pain"], ["sendi lutut", "body", "knee joint"], ["gerak sendi", "body", "joint movement"]],
+  [["minum cairan", "health", "drink fluids"], ["banyak cairan", "daily", "lots of fluid"], ["cairan bening", "daily", "clear liquid"]],
+  [["kelihatan jelas", "daily", "looks clear"], ["suara jelas", "daily", "clear voice"], ["penjelasan jelas", "work", "clear explanation"]],
+  [["dari samping", "daily", "from the side"], ["di samping rumah", "daily", "beside the house"], ["duduk di samping", "daily", "sit next to"]],
+  [["bekas luka", "health", "scar"], ["buku bekas", "daily", "used book"], ["bekas lama", "daily", "old mark"]],
+];
+
+const COLLOC_JA = [
+  [["レントゲンを撮[と]る", "clinic", "take an X-ray"], ["胸[むね]のレントゲン", "clinic", "chest X-ray"], ["レントゲンの結果[けっか]", "clinic", "X-ray result"]],
+  [["骨[ほね]が強[つよ]い", "health", "strong bones"], ["魚[さかな]の骨[ほね]", "food", "fish bone"], ["骨[ほね]が折[お]れる", "health", "break a bone"]],
+  [["右[みぎ]の肺[はい]", "body", "right lung"], ["肺[はい]がきれい", "health", "clear lungs"], ["肺[はい]の検査[けんさ]", "clinic", "lung exam"]],
+  [["心臓[しんぞう]の音[おと]", "body", "heart sound"], ["心臓[しんぞう]が速[はや]い", "health", "fast heartbeat"], ["心臓[しんぞう]の検査[けんさ]", "clinic", "heart check"]],
+  [["白[しろ]い影[かげ]", "clinic", "white shadow"], ["木[き]の影[かげ]", "daily", "shade of a tree"], ["影[かげ]が見[み]える", "daily", "a shadow is visible"]],
+  [["きれいな空気[くうき]", "daily", "clean air"], ["空気[くうき]を吸[す]う", "health", "breathe in air"], ["冷[つめ]たい空気[くうき]", "daily", "cold air"]],
+  [["息[いき]を止[と]める", "clinic", "hold one's breath"], ["深[ふか]い息[いき]", "health", "deep breath"], ["息[いき]を吐[は]く", "health", "breathe out"]],
+  [["ひざの関節[かんせつ]", "body", "knee joint"], ["関節[かんせつ]が痛[いた]い", "health", "joint hurts"], ["肩[かた]の関節[かんせつ]", "body", "shoulder joint"]],
+];
+
+const parseC = (list, rawList, ja) => rawList.forEach((arr, i) => {
+  list[i].colloc = arr.map(([raw, dom, en], k) => ({
+    key: list[i].key + "-c" + (k + 1),
+    text: ja ? plainJa(raw) : raw,
+    html: ja ? rubyJa(raw) : escH(raw),
+    dom,
+    en,
+  }));
+});
+parseC(XRAY_VOCAB_ID, COLLOC_ID, false);
+parseC(XRAY_VOCAB_JA, COLLOC_JA, true);
+
+export const XRAY_VOCAB_DECKS = { en: XRAY_VOCAB_EN, id: XRAY_VOCAB_ID, ja: XRAY_VOCAB_JA };
+
+export const XV_UI = {
+  btn: { en: "Words", "zh-TW": "單字", id: "Kosakata", ja: "単語[たんご]", fr: "Mots" },
+  title: { en: "X-Ray vocabulary", "zh-TW": "看懂 X 光片單字", id: "Kosakata foto rontgen", ja: "レントゲンの単語[たんご]", fr: "Vocabulaire radio" },
+  back: { en: "Back", "zh-TW": "返回", id: "Kembali", ja: "戻[もど]る", fr: "Retour" },
+  basic: { en: "Beginner", "zh-TW": "初階", id: "Dasar", ja: "初級[しょきゅう]", fr: "Débutant" },
+  mid: { en: "Lower-intermediate", "zh-TW": "初中階", id: "Dasar-menengah", ja: "初中級[しょちゅうきゅう]", fr: "Pré-intermédiaire" },
 };

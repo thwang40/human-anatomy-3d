@@ -1,4 +1,4 @@
-// Vocabulary cards for the How to Read X-Rays topic.
+// Vocabulary cards for the How to Read X-Rays topic (exact UX matching colon_vocab.js).
 import { UI4 } from "./vocab.js";
 import { VV_UI } from "./vocab_visual.js";
 import { plainJa, rubyJa } from "./vocab_beg.js";
@@ -37,93 +37,115 @@ export function initXrayVocab(getLang) {
     audio.play().catch(() => {
       mark(null);
       if (!("speechSynthesis" in window)) return;
-      try {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = id.startsWith("xid-") ? "id-ID" : id.startsWith("xja-") ? "ja-JP" : "en-US";
-        speechSynthesis.speak(u);
-      } catch {}
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = id.startsWith("xid-") ? "id-ID" : id.startsWith("xja-") ? "ja-JP" : "en-US";
+      speechSynthesis.speak(u);
     });
   }
 
-  function render() {
-    if (!deck) deck = defDeck();
-    const list = XRAY_VOCAB_DECKS[deck] || XRAY_VOCAB_DECKS.en;
-    const isBeg = deck === "id" || deck === "ja";
-    const tabs = [["en", "EN · 9"], ["id", "ID · 15"], ["ja", "JA · 8"]];
-    panel.innerHTML =
-      '<div class="v-top"><b>📚 ' + L(XV_UI.title) + '</b><span class="v-tr"><span class="xv-spd-slot"></span>' +
-      (isBeg ? '<button class="hm-btn" data-c="rev">' + (revealAll ? vt("hide") : vt("reveal")) + "</button>" : "") +
-      '<button class="hm-btn" data-c="close" aria-label="' + esc(Lp({ en: "Close", "zh-TW": "關閉", id: "Tutup", ja: "閉じる", fr: "Fermer" })) + '">✕</button></span></div>' +
-      '<div class="v-tabs">' + tabs.map(([k, lb]) => '<button class="v-tab' + (k === deck ? " on" : "") + '" data-d="' + k + '">' + lb + "</button>").join("") + "</div>" +
-      '<div class="v-list">' + list.map((item, idx) => cardHtml(item, idx + 1, deck)).join("") + "</div>";
-    mountSpeed(panel.querySelector(".xv-spd-slot"));
+  function copyText(txt, btn) {
+    const done = () => { const old = btn.textContent; btn.textContent = "✓"; setTimeout(() => { btn.textContent = old; }, 900); };
+    const fb = () => { const ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (err) {} ta.remove(); done(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fb); else fb();
   }
 
-  function cardHtml(item, num, dk) {
-    if (dk === "en") {
-      const ex = item.ex[0];
-      const hi = esc(ex[0]).replace(new RegExp("(" + reEsc(item.word) + ")", "i"), "<mark>$1</mark>");
-      return '<article class="vc"><div class="vc-h"><span class="vc-num">' + num + '.</span><b class="vc-w">' + esc(item.word) + '</b><span class="vc-pos">' + esc(item.pos) + '</span>' +
-        '<button class="vplay" data-play="' + item.key + '-word" data-t="' + esc(item.word) + '" aria-label="play">🔊</button></div>' +
-        '<p class="vc-def">' + L(item.def) + '</p>' +
-        '<div class="vc-ex"><button class="vplay sm" data-play="' + item.key + '-ex1" data-t="' + esc(ex[0]) + '" aria-label="play">🔊</button><div><p>' + hi + '</p><p class="vc-zh">' + esc(ex[1]) + "</p></div></div></article>";
-    }
-    const isJa = dk === "ja";
-    const wDisp = isJa ? rubyJa(item.word) : esc(item.word);
-    const wPlain = isJa ? plainJa(item.word) : item.word;
-    const exRaw = item.ex[0][0];
-    const exDisp = isJa ? rubyJa(exRaw) : esc(exRaw).replace(new RegExp("(" + reEsc(item.word) + ")", "i"), "<mark>$1</mark>");
-    const exPlain = isJa ? plainJa(exRaw) : exRaw;
-    const lvl = item.level ? '<span class="vc-lvl' + (item.level === "初中階" ? " mid" : "") + '">' + esc(item.level) + "</span>" : "";
-    const coll = (item.colloc || []).map((c) => {
-      const cp = isJa ? plainJa(c.text) : c.text;
-      const cd = isJa ? rubyJa(c.text) : esc(c.text);
-      return '<span class="vc-col"><button class="vplay xs" data-play="' + c.key + '" data-t="' + esc(cp) + '" aria-label="play">🔊</button><span class="vc-ct">' + cd + '</span><span class="vc-cg">' + esc(c.en) + "</span></span>";
+  const num = (n) => '<span class="hv-num">' + n + "</span>";
+  function begStep(x, st) { x.dataset.step = String(st); const tr = x.querySelector(".vtr-en"), h = x.querySelector(".ven-hint"); if (tr) tr.hidden = st !== 2; if (h) h.hidden = st === 2; }
+
+  function collocBlock(v, boldId) {
+    const list = v.colloc || []; if (!list.length) return "";
+    const rows = list.map((c) => {
+      const html = v.deck === "ja" ? c.html : boldId(c.html);
+      return '<div class="vcol-row"><button class="vplay sm" data-play="' + c.key + '" data-text="' + esc(c.text) + '" title="' + u4("playWord") + '" aria-label="' + u4("playWord") + '">🔊</button>' +
+        '<div class="vcol-main"><span class="vcol-ph" lang="' + v.deck + '">' + html + '</span><span class="vcol-tag t-' + esc(c.dom) + '">' + esc(c.dom) + '</span><div class="vcol-en" lang="en">' + esc(c.en) + "</div></div>" +
+        '<button class="vcopy" data-copy="' + esc(c.text) + '" title="' + vt("copy") + '" aria-label="' + vt("copy") + '">📋</button></div>';
     }).join("");
-    return '<article class="vc beg' + (revealAll ? " open" : "") + '"><div class="vc-h"><span class="vc-num">' + num + '.</span><b class="vc-w">' + wDisp + "</b>" + lvl +
-      '<button class="vplay" data-play="' + item.key + '-word" data-t="' + esc(wPlain) + '" aria-label="play">🔊</button>' +
-      '<button class="vc-tog" data-c="tog">' + vt("ex") + '</button></div>' +
-      '<div class="vc-ex2"><div class="vc-ex-row"><button class="vplay sm" data-play="' + item.key + '-ex1" data-t="' + esc(exPlain) + '" aria-label="play">🔊</button>' +
-      '<p class="vc-ex-t">' + exDisp + '</p><button class="vc-cp" data-cp="' + esc(exPlain) + '" title="' + u4("copy") + '">📋</button></div>' +
-      '<div class="vc-cols">' + coll + "</div></div></article>";
+    return '<div class="vcol"><button class="vcol-btn" data-act="colloc" aria-expanded="false"><span class="vcol-sign">＋</span> ' + vt("colloc") + " (" + list.length + ')</button><div class="vcol-list" hidden>' + rows + "</div></div>";
   }
+
+  function begCard(v) {
+    const sl = v.key, rv = revealAll, zhUI = lang() === "zh-TW";
+    const mean = zhUI ? v.zh : v.en + " · " + v.zh;
+    const boldId = (h) => (v.deck === "id" ? h.replace(new RegExp("(^|[^\\p{L}])(" + reEsc(v.word) + ")(?![\\p{L}])", "giu"), "$1<b>$2</b>") : h);
+    return '<div class="vcard beg ' + v.deck + '" id="xvc-' + sl + '"><div class="vrow">' + num(v.num) + '<button class="vplay" data-play="' + sl + '-word" data-text="' + esc(v.word) + '" title="' + u4("playWord") + '" aria-label="' + u4("playWord") + '">🔊</button>' +
+      '<span class="vmain"><b class="vword" lang="' + v.deck + '">' + v.html + '</b><span class="vipa">' + esc(v.sub) + "</span></span>" +
+      '<span class="vacts"><button class="vmean-btn" data-act="mean">' + u4(rv ? "hideMeaning" : "showMeaning") + "</button></span></div>" +
+      '<div class="vmean"' + (rv ? "" : " hidden") + ">" + esc(mean) + "</div>" +
+      v.ex.map((e, i) => '<div class="vex"><button class="vplay sm" data-play="' + sl + "-ex" + (i + 1) + '" data-text="' + esc(e[0]) + '" title="' + u4("playSentence") + '" aria-label="' + u4("playSentence") + '">🔊</button>' +
+        '<div class="vex-body"><button class="vmask" data-act="reveal"' + (rv ? " hidden" : "") + ">" + u4("tapReveal") + "</button>" +
+        '<div class="vtext step"' + (rv ? "" : " hidden") + ' data-act="step" data-step="' + (rv ? 2 : 1) + '"><button class="vcopy" data-copy="' + esc(e[0]) + '" title="' + vt("copy") + '" aria-label="' + vt("copy") + '">📋</button><div class="ven" lang="' + v.deck + '">' + boldId(e[3]) + '</div><div class="vtr vtr-en" lang="en"' + (rv ? "" : " hidden") + ">" + esc(e[2]) + '</div><span class="ven-hint"' + (rv ? " hidden" : "") + ">EN ▸</span></div></div></div>").join("") +
+      collocBlock(v, boldId) + "</div>";
+  }
+
+  function enCard(v) {
+    const sl = v.key, rv = revealAll, l = lang();
+    const trIdx = { en: 1, "zh-TW": 2, id: 3, ja: 4, fr: 5 }[l] ?? 1;
+    return '<div class="vcard" id="xvc-' + sl + '"><div class="vrow">' + num(v.num) + '<button class="vplay" data-play="' + sl + '-word" data-text="' + esc(v.word) + '" title="' + u4("playWord") + '" aria-label="' + u4("playWord") + '">🔊</button>' +
+      '<span class="vmain"><b class="vword">' + esc(v.word) + '</b><span class="vipa">' + esc(v.ipa) + " · " + esc(v.pos) + "</span></span>" +
+      '<span class="vacts"><button class="vmean-btn" data-act="mean">' + u4(rv ? "hideMeaning" : "showMeaning") + "</button></span></div>" +
+      '<div class="vmean"' + (rv ? "" : " hidden") + ">" + esc(l === "zh-TW" ? v.zh : v.meaning.en + " · " + v.zh) + "</div>" +
+      v.ex.map((e, i) => {
+        const en = esc(e[0]).replace(new RegExp("\\b(" + v.match + ")\\b", "gi"), "<b>$1</b>");
+        const tr = l === "en" ? "(" + esc(e[1]) + ")" : esc(e[trIdx]);
+        return '<div class="vex"><button class="vplay sm" data-play="' + sl + "-ex" + (i + 1) + '" data-text="' + esc(e[0]) + '" title="' + u4("playSentence") + '" aria-label="' + u4("playSentence") + '">🔊</button>' +
+          '<div class="vex-body"><button class="vmask" data-act="reveal"' + (rv ? " hidden" : "") + ">" + u4("tapReveal") + "</button>" +
+          '<div class="vtext"' + (rv ? "" : " hidden") + ' data-act="hide"><button class="vcopy" data-copy="' + esc(e[0]) + '" title="' + vt("copy") + '" aria-label="' + vt("copy") + '">📋</button><div class="ven">' + en + '</div><div class="vtr">' + tr + "</div></div></div></div>";
+      }).join("") + "</div>";
+  }
+
+  function render() {
+    const dk = deck || defDeck();
+    const pills = '<div class="vdeck" role="tablist">' + [["en", "EN", "B2–C1"], ["id", "ID", "A1–A2"], ["ja", "JA", "N5"]].map(([d, a, lv]) => '<button class="vdk' + (d === dk ? " on" : "") + '" role="tab" aria-selected="' + (d === dk) + '" data-deck="' + d + '"><b>' + a + "</b><span>" + esc(lv) + "</span></button>").join("") + "</div>";
+    let body = "", lastLevel = 0;
+    for (const v of XRAY_VOCAB_DECKS[dk]) {
+      if (dk === "id" && v.level !== lastLevel) { lastLevel = v.level; body += '<div class="hv-sec">' + L(v.level === 1 ? XV_UI.basic : XV_UI.mid) + "</div>"; }
+      body += dk === "en" ? enCard(v) : begCard(v);
+    }
+    const keep = panel.scrollTop;
+    panel.innerHTML = '<div class="hv-top"><button class="hm-btn" data-hv="back" title="' + esc(Lp(XV_UI.back)) + '">◀ ' + L(XV_UI.back) + '</button><b class="hv-title">📚 ' + L(XV_UI.title) + '</b><button class="hm-btn" data-hv="close" aria-label="close">✕</button></div>' +
+      '<div class="vocab-head"><h4>' + u4("vocabTitle") + '</h4><button class="btn sm ghost" data-act="all">' + u4(revealAll ? "hideAll" : "showAll") + "</button></div>" + pills +
+      '<p class="vhint">' + u4("hint") + "</p>" + body;
+    mountSpeed(panel.querySelector(".hv-top"), "beforeend");
+    const cb = panel.querySelector('[data-hv="close"]'); const sp = panel.querySelector(".hv-top .spd"); if (cb && sp) cb.before(sp);
+    localizeSpeed(lang());
+    panel.scrollTop = keep;
+  }
+
+  function show() { open = true; render(); panel.hidden = false; panel.scrollTop = 0; document.body.classList.add("hv-on"); }
+  function hide() { if (!open) return; open = false; panel.hidden = true; audio.pause(); document.body.classList.remove("hv-on"); }
 
   panel.addEventListener("click", (e) => {
-    const pb = e.target.closest(".vplay");
-    if (pb) { play(pb.dataset.play, pb.dataset.t); return; }
-    const cp = e.target.closest(".vc-cp");
-    if (cp) {
-      navigator.clipboard?.writeText(cp.dataset.cp).catch(() => {});
-      const old = cp.textContent; cp.textContent = "✓"; setTimeout(() => (cp.textContent = old), 900);
-      return;
-    }
-    const tb = e.target.closest(".v-tab");
-    if (tb) { audio.pause(); mark(null); deck = tb.dataset.d; render(); return; }
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    if (btn.dataset.c === "close") closePanel();
-    else if (btn.dataset.c === "rev") { revealAll = !revealAll; render(); }
-    else if (btn.dataset.c === "tog") btn.closest(".vc")?.classList.toggle("open");
+    const hv = e.target.closest("[data-hv]");
+    if (hv) { hide(); return; }
+    const cp = e.target.closest("[data-copy]"); if (cp) { copyText(cp.dataset.copy, cp); return; }
+    const pb = e.target.closest("[data-play]"); if (pb) { play(pb.dataset.play, pb.dataset.text); return; }
+    const dk = e.target.closest("[data-deck]"); if (dk) { if (dk.dataset.deck !== (deck || defDeck())) { audio.pause(); deck = dk.dataset.deck; render(); panel.scrollTop = 0; } return; }
+    const a = e.target.closest("[data-act]"); if (!a) return;
+    const card = a.closest(".vcard");
+    if (a.dataset.act === "all") { revealAll = !revealAll; render(); }
+    else if (a.dataset.act === "colloc") { const l = a.nextElementSibling; l.hidden = !l.hidden; a.setAttribute("aria-expanded", String(!l.hidden)); a.querySelector(".vcol-sign").textContent = l.hidden ? "＋" : "－"; a.classList.toggle("on", !l.hidden); }
+    else if (a.dataset.act === "mean") { const m = card.querySelector(".vmean"); m.hidden = !m.hidden; const k = m.hidden ? "showMeaning" : "hideMeaning"; a.textContent = UI4[k][lang()] ?? UI4[k].en; }
+    else if (a.dataset.act === "reveal") { a.hidden = true; const x = a.nextElementSibling; x.hidden = false; if (x.dataset.step) begStep(x, 1); }
+    else if (a.dataset.act === "step") { if (String(window.getSelection ? getSelection() : "").trim()) return; const st = +a.dataset.step; if (st === 1) begStep(a, 2); else { a.hidden = true; a.previousElementSibling.hidden = false; begStep(a, 1); } }
+    else if (a.dataset.act === "hide") { if (String(window.getSelection ? getSelection() : "").trim()) return; a.hidden = true; a.previousElementSibling.hidden = false; }
   });
 
-  function openPanel() { open = true; panel.hidden = false; render(); }
-  function closePanel() { if (!open) return; audio.pause(); mark(null); open = false; panel.hidden = true; }
-
-  function injectBtn() {
-    const xr = document.getElementById("xr");
-    const tr = xr?.querySelector(".hm-tr");
-    if (!tr || tr.querySelector(".xr-vbtn")) return;
+  let lastLang = null;
+  function inject() {
+    const xr = document.getElementById("xr"); if (!xr) return;
+    if (xr.hidden) { hide(); return; }
+    if (lastLang !== null && lastLang !== lang() && open) render();
+    lastLang = lang();
+    const tr = xr.querySelector(".hm-tr"); if (!tr || tr.querySelector("[data-xv-open]")) return;
     const b = document.createElement("button");
-    b.className = "hm-btn xr-vbtn";
-    b.innerHTML = "📚 " + L(XV_UI.btn);
-    b.onclick = () => (open ? closePanel() : openPanel());
-    tr.prepend(b);
+    b.className = "hm-btn hv-open"; b.dataset.xvOpen = "1"; b.type = "button";
+    b.innerHTML = "📚 " + L(XV_UI.btn); b.title = Lp(XV_UI.title);
+    b.addEventListener("click", (e) => { e.stopPropagation(); if (open) hide(); else show(); });
+    tr.insertBefore(b, tr.firstChild);
   }
-  const mo = new MutationObserver(() => injectBtn());
-  const attach = () => { const xr = document.getElementById("xr"); if (xr) { mo.observe(xr, { childList: true }); injectBtn(); } };
-  attach();
-
-  function onLang() { localizeSpeed(); if (open) render(); injectBtn(); }
-  return { open: openPanel, close: closePanel, onLang, isOpen: () => open, attach };
+  const mo = new MutationObserver(() => inject());
+  const start = () => { const xr = document.getElementById("xr"); if (!xr) { setTimeout(start, 300); return; } mo.observe(xr, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] }); inject(); };
+  start();
+  return { show, hide };
 }
