@@ -577,3 +577,49 @@ body.drawer-open #sidebar{transform:none}
 .hm-ctl .spd{margin-left:4px}
 .hv-top .spd{margin-left:auto}
 @media (max-width:859px){.spd-lbl{display:none}.spd{padding-left:3px}.spd-btn{padding:4px 7px;font-size:12px}}
+
+
+/* diabetes & prediabetes topic */
+.sim-cta.dm{background:linear-gradient(180deg,#2b8a8a,#1b5f66);border-color:rgba(125,240,220,.45)}
+#dm{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:17;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(125,240,220,.42);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#dm[hidden]{display:none}
+#dm.mini .hm-art{display:none}
+#dm .hm-ch.on{background:rgba(43,138,138,.42);border-color:rgba(125,240,220,.7);color:#fff}
+#dm .hm-btn.main{background:linear-gradient(180deg,#2b8a8a,#1b5f66);border-color:rgba(125,240,220,.5)}
+#dm .hm-dot.on{background:#7dffa0;transform:scale(1.25)}
+#dm .hm-dot.done{background:rgba(125,255,160,.45)}
+body.dm-on #info{display:none}
+#dm3d-labels{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+.hem3d-lbl.dm{border-color:rgba(125,240,220,.65)}
+#dm-vocab{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:19;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(125,240,220,.42);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
+#dm-vocab[hidden]{display:none}
+@media (max-width:859px){
+  #dm{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+  #dm-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+}
+/* diabetes SVG styling & animations */
+.dm-svg{background:rgba(10,16,30,.6);border-radius:12px}
+.dm-lbl{font-size:13px;font-weight:700;fill:#e9f1ff}
+.dm-sub{font-size:11.5px;font-weight:600;fill:#cfe2ff}
+.dm-mini{font-size:11px;font-weight:600;fill:#dce7f5}
+.dm-val{font-size:13px;font-weight:700;fill:#eef5ff}
+.dm-pulse{transform-box:fill-box;transform-origin:center;animation:dm-pulse 2.6s ease-in-out infinite}
+.dm-fastpulse{transform-box:fill-box;transform-origin:center;animation:dm-pulse 1.1s ease-in-out infinite}
+@keyframes dm-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.dm-dot{animation:dm-slide 2.2s linear infinite}
+.dm-dot.d2{animation-delay:.7s}.dm-dot.d3{animation-delay:1.4s}
+@keyframes dm-slide{0%{transform:translateX(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateX(56px);opacity:0}}
+.dm-key{animation:dm-key 2.4s ease-in-out infinite}.dm-key.k2{animation-delay:1.2s}
+@keyframes dm-key{0%{transform:translate(186px,92px);opacity:0}25%{opacity:1}85%{opacity:1}100%{transform:translate(242px,92px);opacity:0}}
+.dm-gate{animation:dm-gate 2s ease-in-out infinite}
+@keyframes dm-gate{0%,100%{opacity:1}50%{opacity:.35}}
+.dm-fill{animation:dm-fill 2.6s ease-in-out infinite}
+@keyframes dm-fill{0%,100%{width:68px}50%{width:118px}}
+.dm-bounce{animation:dm-bounce 1.8s ease-in-out infinite}
+@keyframes dm-bounce{0%,100%{transform:translate(150px,110px)}45%{transform:translate(166px,110px)}65%{transform:translate(144px,110px)}}
+.dm-draw{stroke-dasharray:340;stroke-dashoffset:340;animation:hm-draw 2.8s ease forwards}
+.dm-card{opacity:0;animation:hm-in .55s ease forwards}
+.dm-walk{animation:dm-walk 1.2s ease-in-out infinite}
+@keyframes dm-walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.dm-shrink{transform-box:fill-box;transform-origin:center;animation:dm-shrink 3s ease-in-out infinite}
+@keyframes dm-shrink{0%,100%{transform:scale(1.06)}50%{transform:scale(.82)}}
