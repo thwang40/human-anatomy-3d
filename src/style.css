@@ -663,3 +663,23 @@ body.xr-on #info{display:none}
   #xr{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
   #xr-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
 }
+
+
+/* how to read ultrasound (abdomen, shoulder & PRP) topic */
+.sim-cta.us{background:linear-gradient(180deg,#0f9b8e,#0a5e57);border-color:rgba(94,234,212,.5)}
+#us{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:17;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(94,234,212,.42);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#us[hidden]{display:none}
+#us.mini .hm-art{display:none}
+#us .hm-ch.on{background:rgba(15,155,142,.45);border-color:rgba(94,234,212,.78);color:#fff}
+#us .hm-btn.main{background:linear-gradient(180deg,#0f9b8e,#0a5e57);border-color:rgba(94,234,212,.55)}
+#us .hm-dot.on{background:#5eead4;transform:scale(1.25)}
+#us .hm-dot.done{background:rgba(94,234,212,.45)}
+body.us-on #info{display:none}
+#us3d-labels{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+.hem3d-lbl.us{border-color:rgba(94,234,212,.68)}
+#us-vocab{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:19;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(94,234,212,.42);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
+#us-vocab[hidden]{display:none}
+@media (max-width:859px){
+  #us{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+  #us-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+}
