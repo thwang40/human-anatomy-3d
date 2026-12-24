@@ -723,3 +723,23 @@ body.ua-on #info{display:none}
   #ua{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
   #ua-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
 }
+
+/* anemia topic */
+.sim-cta.anem{background:linear-gradient(180deg,#fb7185,#ea580c);border-color:rgba(254,205,211,.6)}
+#anem{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:17;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(251,146,160,.5);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#anem[hidden]{display:none}
+#anem.mini .hm-art{display:none}
+#anem .hm-ch.on{background:rgba(225,29,72,.45);border-color:rgba(253,164,175,.85);color:#fff}
+#anem .hm-btn.main{background:linear-gradient(180deg,#f43f5e,#ea580c);border-color:rgba(254,205,211,.6)}
+#anem .hm-dot.on{background:#fda4af;transform:scale(1.25)}
+#anem .hm-dot.done{background:rgba(253,164,175,.45)}
+#anem .hm-term{color:#fecdd3}
+body.anem-on #info{display:none}
+#anem3d-labels{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+.hem3d-lbl.anem{border-color:rgba(253,164,175,.8)}
+#anem-vocab{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:19;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(251,146,160,.5);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
+#anem-vocab[hidden]{display:none}
+@media (max-width:859px){
+  #anem{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+  #anem-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+}

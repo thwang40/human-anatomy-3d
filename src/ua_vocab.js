@@ -133,7 +133,7 @@ export function initUaVocab(getLang) {
 
   let lastLang = null;
   function inject() {
-    const ua = document.getElementById("ua"); if (!ch) return;
+    const ua = document.getElementById("ua"); if (!ua) return;
     if (ua.hidden) { hide(); return; }
     if (lastLang !== null && lastLang !== lang() && open) render();
     lastLang = lang();
@@ -145,7 +145,7 @@ export function initUaVocab(getLang) {
     tr.insertBefore(b, tr.firstChild);
   }
   const mo = new MutationObserver(() => inject());
-  const start = () => { const ua = document.getElementById("ua"); if (!ch) { setTimeout(start, 300); return; } mo.observe(ua, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] }); inject(); };
+  const start = () => { const ua = document.getElementById("ua"); if (!ua) { setTimeout(start, 300); return; } mo.observe(ua, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] }); inject(); };
   start();
   return { show, hide };
 }
