@@ -683,3 +683,23 @@ body.us-on #info{display:none}
   #us{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
   #us-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
 }
+
+/* cholesterol & LDL topic */
+.sim-cta.ch{background:linear-gradient(180deg,#d97706,#9f1239);border-color:rgba(251,191,36,.55)}
+#ch{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:17;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(251,146,60,.45);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#ch[hidden]{display:none}
+#ch.mini .hm-art{display:none}
+#ch .hm-ch.on{background:rgba(190,60,40,.5);border-color:rgba(251,191,36,.8);color:#fff}
+#ch .hm-btn.main{background:linear-gradient(180deg,#d97706,#9f1239);border-color:rgba(251,191,36,.55)}
+#ch .hm-dot.on{background:#fbbf24;transform:scale(1.25)}
+#ch .hm-dot.done{background:rgba(251,191,36,.45)}
+#ch .hm-term{color:#fcd34d}
+body.ch-on #info{display:none}
+#ch3d-labels{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+.hem3d-lbl.ch{border-color:rgba(251,191,36,.75)}
+#ch-vocab{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:19;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(251,146,60,.45);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
+#ch-vocab[hidden]{display:none}
+@media (max-width:859px){
+  #ch{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+  #ch-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+}
