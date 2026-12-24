@@ -27,7 +27,7 @@ export function initAnemVocab(getLang) {
 
   function play(id, text) {
     if (audio.dataset.id === id && !audio.paused) { audio.pause(); mark(null); return; }
-    const dir = /^ana(id|ja)-\d+-c\d+$/.test(id) ? (id.startsWith("anid-") ? "colloc-id/" : "colloc-ja/")
+    const dir = /^an(id|aja)-\d+-c\d+$/.test(id) ? (id.startsWith("anid-") ? "colloc-id/" : "colloc-ja/")
       : id.startsWith("anid-") ? "vocab-id/"
       : id.startsWith("anaja-") ? "vocab-ja/"
       : "vocab/";
