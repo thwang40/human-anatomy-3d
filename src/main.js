@@ -42,6 +42,10 @@ import { initCholesterol } from "./chol.js";
 import { CHOL_UI } from "./chol_data.js";
 import { Chol3D } from "./chol3d.js";
 import { initCholVocab } from "./chol_vocab.js";
+import { initUricAcid } from "./ua.js";
+import { UA_UI } from "./ua_data.js";
+import { Ua3D } from "./ua3d.js";
+import { initUaVocab } from "./ua_vocab.js";
 import { speechRate, applyRate, onRateChange, mountSpeed, localizeSpeed, initSpeed } from "./speech_speed.js";
 import "./style.css";
 
@@ -153,6 +157,8 @@ let us = null;
 const us3d = new Us3D();
 let ch = null;
 const chol3d = new Chol3D();
+let ua = null;
+const ua3d = new Ua3D();
 const narr = new NarrAnim();
 function disposeTree(o) { o.traverse((m) => { if (m.isMesh) { m.geometry.dispose(); } }); }
 function buildBody() {
@@ -169,6 +175,7 @@ function buildBody() {
   if (xray3d.active) { xray3d.rebuild(A); xrFocus3D(); }
   if (us3d.active) { us3d.rebuild(A); usFocus3D(us ? us.info().step : 0); }
   if (chol3d.active) { chol3d.rebuild(A); cholFocus3D(); }
+  if (ua3d.active) { ua3d.rebuild(A); uaFocus3D(ua ? ua.info().step : 0); }
   if (narrWas) setTimeout(() => { if (!audio.paused) narrStart(); else narrStop(); }, 0);
 }
 
@@ -670,6 +677,8 @@ function renderSim() {
   document.querySelectorAll(".us-lbl").forEach((e) => (e.textContent = (US_UI.open[lang] || US_UI.open.en).replace(/\[[^\]]+\]/g, "")));
   document.querySelectorAll(".ch-lbl").forEach((e) => (e.textContent = (CHOL_UI.open[lang] || CHOL_UI.open.en).replace(/\[[^\]]+\]/g, "")));
   if (ch) ch.onLang();
+  document.querySelectorAll(".ua-lbl").forEach((e) => (e.textContent = (UA_UI.open[lang] || UA_UI.open.en).replace(/\[[^\]]+\]/g, "")));
+  if (ua) ua.onLang();
   if (us) us.onLang();
   if (!sim.active) return;
   const n = sim.stageCount, dots = $("#sim-dots");
@@ -697,6 +706,7 @@ function startSim(mode = "food") {
   if (xr && xr.info().active) xr.close();
   if (us && us.info().active) us.close();
   if (ch && ch.info().active) ch.close();
+  if (ua && ua.info().active) ua.close();
   vvStop();
   if (!audio.paused) audio.pause(); narrStop();
   if (typeof mode !== "string") mode = "food";
@@ -1007,6 +1017,7 @@ function frame() {
   if (xray3d.active) xray3d.update(dts, camera, lang);
   if (us3d.active) us3d.update(dts, camera, lang);
   if (chol3d.active) chol3d.update(dts, camera, lang);
+  if (ua3d.active) ua3d.update(dts, camera, lang);
   if (vvAnim.active) vvAnim.update(dts);
   narrTick();
   controls.update();
@@ -1030,7 +1041,7 @@ function hemFocus3D() {
 }
 hem = initHemorrhoids({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); closePanel(); },
   onOpen: () => { hem3d.start(A, lang); hemFocus3D(); },
   onStep: (i) => hem3d.setStep(i),
   onMini: () => hemFocus3D(),
@@ -1049,7 +1060,7 @@ function dmFocus3D() {
 }
 dm = initDiabetes({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); closePanel(); },
   onOpen: () => { dm3d.start(A, lang); dmFocus3D(); },
   onStep: (i) => dm3d.setStep(i),
   onMini: () => dmFocus3D(),
@@ -1068,7 +1079,7 @@ function colFocus3D() {
 }
 col = initColon({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); closePanel(); },
   onOpen: () => { colon3d.start(A, lang); colFocus3D(); },
   onStep: (i) => colon3d.setStep(i),
   onMini: () => colFocus3D(),
@@ -1087,7 +1098,7 @@ function xrFocus3D() {
 }
 xr = initXray({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); closePanel(); },
   onOpen: () => { xray3d.start(A, lang); xrFocus3D(); },
   onStep: (i) => xray3d.setStep(i),
   onMini: () => xrFocus3D(),
@@ -1111,7 +1122,7 @@ function usFocus3D(stepIdx) {
 }
 us = initUltrasound({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (ch && ch.info().active) ch.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); closePanel(); },
   onOpen: (s) => { us3d.start(A, lang); us3d.setStep(s); usFocus3D(s); },
   onStep: (i) => { us3d.setStep(i); if (us3d.region(i) !== usLastReg) usFocus3D(i); },
   onMini: () => usFocus3D(us ? us.info().step : 0),
@@ -1140,5 +1151,30 @@ ch = initCholesterol({
 document.addEventListener("click", (e) => { if (ch.info().active && e.target.closest("[data-sim]")) ch.close(); }, true);
 initCholVocab(() => lang);
 
+
+// ---------- uric acid & gout topic ----------
+const UA_UR_KEYS = ["liver", "kidneys", "ureters", "bladder"];
+const UA_LEG_KEYS = ["lowerLimbBones", "footBones", "patella", "kidneys"];
+let uaLastReg = null;
+function uaFocus3D(stepIdx) {
+  const reg = ua3d.region(stepIdx);
+  uaLastReg = reg;
+  const keys = reg === "leg" ? UA_LEG_KEYS : UA_UR_KEYS;
+  for (const k of keys) if (ORGANS[k]) { state.organ[k] = true; state.sys[ORGANS[k].system] = true; }
+  isolateSet(keys, "ua");
+  const v = ua3d.framing(ua ? ua.info().mini : false, stepIdx);
+  flyTo(v.pos, v.target);
+}
+ua = initUricAcid({
+  getLang: () => lang,
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); closePanel(); },
+  onOpen: (s) => { ua3d.start(A, lang); ua3d.setStep(s); uaFocus3D(s); },
+  onStep: (i) => { ua3d.setStep(i); if (ua3d.region(i) !== uaLastReg) uaFocus3D(i); else { const v = ua3d.framing(ua.info().mini, i); } },
+  onMini: () => uaFocus3D(ua ? ua.info().step : 0),
+  onClose: () => { uaLastReg = null; ua3d.stop(); showAll(true); setView("full"); },
+});
+document.addEventListener("click", (e) => { if (ua.info().active && e.target.closest("[data-sim]")) ua.close(); }, true);
+initUaVocab(() => lang);
+
 // Hooks for automated checks
-window.__anatomy = { hem3d: () => ({ active: hem3d.active, step: hem3d.step, grade: hem3d.grade, R: hem3d.R, cushions: hem3d.cushions && hem3d.cushions.map((m) => [m.position.toArray().map((x) => +x.toFixed(4)), m.scale.toArray().map((x) => +x.toFixed(4)), m.visible]), ext: hem3d.external && [hem3d.external.position.toArray().map((x) => +x.toFixed(4)), hem3d.external.scale.toArray().map((x) => +x.toFixed(4))], ring: hem3d.ring && [hem3d.ring.position.toArray().map((x) => +x.toFixed(4)), +hem3d.ring.scale.x.toFixed(4)] }), hem: () => hem.info(), hemOpen: (i) => hem.open(i), dm: () => dm.info(), dmOpen: (i) => dm.open(i), dm3d: () => ({ active: dm3d.active, step: dm3d.step }), col: () => col.info(), colOpen: (i) => col.open(i), colon3d: () => ({ active: colon3d.active, step: colon3d.step }), xr: () => xr.info(), xrOpen: (i) => xr.open(i), xray3d: () => ({ active: xray3d.active, step: xray3d.step }), us: () => us.info(), usOpen: (i) => us.open(i), us3d: () => ({ active: us3d.active, step: us3d.step, region: us3d.region() }), ch: () => ch.info(), chOpen: (i) => ch.open(i), chol3d: () => ({ active: chol3d.active, step: chol3d.step, chapter: chol3d.chapter() }), vv: () => ({ key: vvKey, tpl: vvP && vvP.tpl, ...vvAnim.info(), cam: camera.position.toArray(), target: controls.target.toArray(), tween: !!tween }), vvShow, vvStop, deck: () => curDeck(), setDeck: (d) => { setDeck(d); renderInfo(); }, syncState, rewind: () => rewindSec, narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
+window.__anatomy = { hem3d: () => ({ active: hem3d.active, step: hem3d.step, grade: hem3d.grade, R: hem3d.R, cushions: hem3d.cushions && hem3d.cushions.map((m) => [m.position.toArray().map((x) => +x.toFixed(4)), m.scale.toArray().map((x) => +x.toFixed(4)), m.visible]), ext: hem3d.external && [hem3d.external.position.toArray().map((x) => +x.toFixed(4)), hem3d.external.scale.toArray().map((x) => +x.toFixed(4))], ring: hem3d.ring && [hem3d.ring.position.toArray().map((x) => +x.toFixed(4)), +hem3d.ring.scale.x.toFixed(4)] }), hem: () => hem.info(), hemOpen: (i) => hem.open(i), dm: () => dm.info(), dmOpen: (i) => dm.open(i), dm3d: () => ({ active: dm3d.active, step: dm3d.step }), col: () => col.info(), colOpen: (i) => col.open(i), colon3d: () => ({ active: colon3d.active, step: colon3d.step }), xr: () => xr.info(), xrOpen: (i) => xr.open(i), xray3d: () => ({ active: xray3d.active, step: xray3d.step }), us: () => us.info(), usOpen: (i) => us.open(i), us3d: () => ({ active: us3d.active, step: us3d.step, region: us3d.region() }), ch: () => ch.info(), chOpen: (i) => ch.open(i), chol3d: () => ({ active: chol3d.active, step: chol3d.step, chapter: chol3d.chapter() }), ua: () => ua.info(), uaOpen: (i) => ua.open(i), ua3d: () => ({ active: ua3d.active, step: ua3d.step, region: ua3d.region(), leg: ua3d.leg, ur: ua3d.urPts }), vv: () => ({ key: vvKey, tpl: vvP && vvP.tpl, ...vvAnim.info(), cam: camera.position.toArray(), target: controls.target.toArray(), tween: !!tween }), vvShow, vvStop, deck: () => curDeck(), setDeck: (d) => { setDeck(d); renderInfo(); }, syncState, rewind: () => rewindSec, narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };

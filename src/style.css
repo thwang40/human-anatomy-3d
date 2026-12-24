@@ -703,3 +703,23 @@ body.ch-on #info{display:none}
   #ch{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
   #ch-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
 }
+
+/* uric acid & gout topic */
+.sim-cta.ua{background:linear-gradient(180deg,#7c3aed,#4338ca);border-color:rgba(196,181,253,.55)}
+#ua{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:17;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(167,139,250,.45);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#ua[hidden]{display:none}
+#ua.mini .hm-art{display:none}
+#ua .hm-ch.on{background:rgba(109,40,217,.5);border-color:rgba(196,181,253,.8);color:#fff}
+#ua .hm-btn.main{background:linear-gradient(180deg,#7c3aed,#4338ca);border-color:rgba(196,181,253,.55)}
+#ua .hm-dot.on{background:#c4b5fd;transform:scale(1.25)}
+#ua .hm-dot.done{background:rgba(196,181,253,.45)}
+#ua .hm-term{color:#ddd6fe}
+body.ua-on #info{display:none}
+#ua3d-labels{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+.hem3d-lbl.ua{border-color:rgba(196,181,253,.75)}
+#ua-vocab{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:19;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(167,139,250,.45);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
+#ua-vocab[hidden]{display:none}
+@media (max-width:859px){
+  #ua{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+  #ua-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+}
