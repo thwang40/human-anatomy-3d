@@ -743,3 +743,23 @@ body.anem-on #info{display:none}
   #anem{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
   #anem-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
 }
+
+/* lymphoma topic */
+.sim-cta.lymp{background:linear-gradient(180deg,#10b981,#047857);border-color:rgba(167,243,208,.6)}
+#lymp{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:17;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(110,231,183,.5);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#lymp[hidden]{display:none}
+#lymp.mini .hm-art{display:none}
+#lymp .hm-ch.on{background:rgba(4,120,87,.55);border-color:rgba(167,243,208,.85);color:#fff}
+#lymp .hm-btn.main{background:linear-gradient(180deg,#10b981,#047857);border-color:rgba(167,243,208,.6)}
+#lymp .hm-dot.on{background:#6ee7b7;transform:scale(1.25)}
+#lymp .hm-dot.done{background:rgba(110,231,183,.45)}
+#lymp .hm-term{color:#a7f3d0}
+body.lymp-on #info{display:none}
+#lymp3d-labels{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+.hem3d-lbl.lymp{border-color:rgba(110,231,183,.8)}
+#lymp-vocab{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:19;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(110,231,183,.5);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
+#lymp-vocab[hidden]{display:none}
+@media (max-width:859px){
+  #lymp{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+  #lymp-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+}
