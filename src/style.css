@@ -783,3 +783,23 @@ body.bp-on #info{display:none}
   #bp{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
   #bp-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
 }
+
+/* fatty liver topic */
+.sim-cta.liver{background:linear-gradient(180deg,#d97706,#92400e);border-color:rgba(253,230,138,.65)}
+#liver{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:17;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(245,158,11,.55);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#liver[hidden]{display:none}
+#liver.mini .hm-art{display:none}
+#liver .hm-ch.on{background:rgba(146,64,14,.65);border-color:rgba(253,230,138,.85);color:#fff}
+#liver .hm-btn.main{background:linear-gradient(180deg,#d97706,#92400e);border-color:rgba(253,230,138,.6)}
+#liver .hm-dot.on{background:#fbbf24;transform:scale(1.25)}
+#liver .hm-dot.done{background:rgba(251,191,36,.45)}
+#liver .hm-term{color:#fde68a}
+body.liver-on #info{display:none}
+#liver3d-labels{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+.hem3d-lbl.liver{border-color:rgba(251,191,36,.85)}
+#liver-vocab{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:19;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(245,158,11,.55);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
+#liver-vocab[hidden]{display:none}
+@media (max-width:859px){
+  #liver{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+  #liver-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+}

@@ -58,6 +58,10 @@ import { initHypertension } from "./bp.js";
 import { BP_UI } from "./bp_data.js";
 import { Bp3D } from "./bp3d.js";
 import { initBpVocab } from "./bp_vocab.js";
+import { initFattyLiver } from "./liver.js";
+import { LIVER_UI } from "./liver_data.js";
+import { Liver3D } from "./liver3d.js";
+import { initLiverVocab } from "./liver_vocab.js";
 import { speechRate, applyRate, onRateChange, mountSpeed, localizeSpeed, initSpeed } from "./speech_speed.js";
 import "./style.css";
 
@@ -177,6 +181,8 @@ let lymp = null;
 const lymp3d = new Lymp3D();
 let bp = null;
 const bp3d = new Bp3D();
+let liver = null;
+const liver3d = new Liver3D();
 const narr = new NarrAnim();
 function disposeTree(o) { o.traverse((m) => { if (m.isMesh) { m.geometry.dispose(); } }); }
 function buildBody() {
@@ -197,6 +203,7 @@ function buildBody() {
   if (anem3d.active) { anem3d.rebuild(A); anemFocus3D(); }
   if (lymp3d.active) { lymp3d.rebuild(A); lympFocus3D(); }
   if (bp3d.active) { bp3d.rebuild(A); bpFocus3D(); }
+  if (liver3d.active) { liver3d.rebuild(A); liverFocus3D(); }
   if (narrWas) setTimeout(() => { if (!audio.paused) narrStart(); else narrStop(); }, 0);
 }
 
@@ -706,6 +713,8 @@ function renderSim() {
   if (lymp) lymp.onLang();
   document.querySelectorAll(".bp-lbl").forEach((e) => (e.textContent = (BP_UI.open[lang] || BP_UI.open.en).replace(/\[[^\]]+\]/g, "")));
   if (bp) bp.onLang();
+  document.querySelectorAll(".liver-lbl").forEach((e) => (e.textContent = (LIVER_UI.open[lang] || LIVER_UI.open.en).replace(/\[[^\]]+\]/g, "")));
+  if (liver) liver.onLang();
   if (us) us.onLang();
   if (!sim.active) return;
   const n = sim.stageCount, dots = $("#sim-dots");
@@ -737,6 +746,7 @@ function startSim(mode = "food") {
   if (anem && anem.info().active) anem.close();
   if (lymp && lymp.info().active) lymp.close();
   if (bp && bp.info().active) bp.close();
+  if (liver && liver.info().active) liver.close();
   vvStop();
   if (!audio.paused) audio.pause(); narrStop();
   if (typeof mode !== "string") mode = "food";
@@ -1051,6 +1061,7 @@ function frame() {
   if (anem3d.active) anem3d.update(dts, camera, lang);
   if (lymp3d.active) lymp3d.update(dts, camera, lang);
   if (bp3d.active) bp3d.update(dts, camera, lang);
+  if (liver3d.active) liver3d.update(dts, camera, lang);
   if (vvAnim.active) vvAnim.update(dts);
   narrTick();
   controls.update();
@@ -1074,7 +1085,7 @@ function hemFocus3D() {
 }
 hem = initHemorrhoids({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); if (liver && liver.info().active) liver.close(); closePanel(); },
   onOpen: () => { hem3d.start(A, lang); hemFocus3D(); },
   onStep: (i) => hem3d.setStep(i),
   onMini: () => hemFocus3D(),
@@ -1093,7 +1104,7 @@ function dmFocus3D() {
 }
 dm = initDiabetes({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); if (liver && liver.info().active) liver.close(); closePanel(); },
   onOpen: () => { dm3d.start(A, lang); dmFocus3D(); },
   onStep: (i) => dm3d.setStep(i),
   onMini: () => dmFocus3D(),
@@ -1112,7 +1123,7 @@ function colFocus3D() {
 }
 col = initColon({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); if (liver && liver.info().active) liver.close(); closePanel(); },
   onOpen: () => { colon3d.start(A, lang); colFocus3D(); },
   onStep: (i) => colon3d.setStep(i),
   onMini: () => colFocus3D(),
@@ -1131,7 +1142,7 @@ function xrFocus3D() {
 }
 xr = initXray({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); if (liver && liver.info().active) liver.close(); closePanel(); },
   onOpen: () => { xray3d.start(A, lang); xrFocus3D(); },
   onStep: (i) => xray3d.setStep(i),
   onMini: () => xrFocus3D(),
@@ -1155,7 +1166,7 @@ function usFocus3D(stepIdx) {
 }
 us = initUltrasound({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); if (liver && liver.info().active) liver.close(); closePanel(); },
   onOpen: (s) => { us3d.start(A, lang); us3d.setStep(s); usFocus3D(s); },
   onStep: (i) => { us3d.setStep(i); if (us3d.region(i) !== usLastReg) usFocus3D(i); },
   onMini: () => usFocus3D(us ? us.info().step : 0),
@@ -1175,7 +1186,7 @@ function cholFocus3D() {
 }
 ch = initCholesterol({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); if (liver && liver.info().active) liver.close(); closePanel(); },
   onOpen: (s) => { chol3d.start(A, lang); chol3d.setStep(s); cholFocus3D(); },
   onStep: (i) => chol3d.setStep(i),
   onMini: () => cholFocus3D(),
@@ -1200,7 +1211,7 @@ function uaFocus3D(stepIdx) {
 }
 ua = initUricAcid({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); if (liver && liver.info().active) liver.close(); closePanel(); },
   onOpen: (s) => { ua3d.start(A, lang); ua3d.setStep(s); uaFocus3D(s); },
   onStep: (i) => { ua3d.setStep(i); if (ua3d.region(i) !== uaLastReg) uaFocus3D(i); else { const v = ua3d.framing(ua.info().mini, i); } },
   onMini: () => uaFocus3D(ua ? ua.info().step : 0),
@@ -1220,7 +1231,7 @@ function anemFocus3D() {
 }
 anem = initAnemia({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); if (liver && liver.info().active) liver.close(); closePanel(); },
   onOpen: (s) => { anem3d.start(A, lang); anem3d.setStep(s); anemFocus3D(); },
   onStep: (i) => anem3d.setStep(i),
   onMini: () => anemFocus3D(),
@@ -1240,7 +1251,7 @@ function lympFocus3D() {
 }
 lymp = initLymphoma({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (bp && bp.info().active) bp.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (bp && bp.info().active) bp.close(); if (liver && liver.info().active) liver.close(); closePanel(); },
   onOpen: (s) => { lymp3d.start(A, lang); lymp3d.setStep(s); lympFocus3D(); },
   onStep: (i) => lymp3d.setStep(i),
   onMini: () => lympFocus3D(),
@@ -1260,7 +1271,7 @@ function bpFocus3D() {
 }
 bp = initHypertension({
   getLang: () => lang,
-  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); closePanel(); },
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (liver && liver.info().active) liver.close(); closePanel(); },
   onOpen: (s) => { bp3d.start(A, lang); bp3d.setStep(s); bpFocus3D(); },
   onStep: (i) => bp3d.setStep(i),
   onMini: () => bpFocus3D(),
@@ -1269,5 +1280,25 @@ bp = initHypertension({
 document.addEventListener("click", (e) => { if (bp.info().active && e.target.closest("[data-sim]")) bp.close(); }, true);
 initBpVocab(() => lang);
 
+
+// ---------- fatty liver topic ----------
+const LIVER_KEYS = ["liver", "gallbladder", "stomach", "pancreas", "kidneys", "ribcage", "spine"];
+function liverFocus3D() {
+  for (const k of LIVER_KEYS) if (ORGANS[k]) { state.organ[k] = true; state.sys[ORGANS[k].system] = true; }
+  isolateSet(LIVER_KEYS, "liver");
+  const v = liver3d.framing(liver ? liver.info().mini : false);
+  flyTo(v.pos, v.target);
+}
+liver = initFattyLiver({
+  getLang: () => lang,
+  beforeOpen: () => { vvStop(); if (!audio.paused) audio.pause(); narrStop(); if (sim.active) stopSim(); if (hem && hem.info().active) hem.close(); if (dm && dm.info().active) dm.close(); if (col && col.info().active) col.close(); if (xr && xr.info().active) xr.close(); if (us && us.info().active) us.close(); if (ch && ch.info().active) ch.close(); if (ua && ua.info().active) ua.close(); if (anem && anem.info().active) anem.close(); if (lymp && lymp.info().active) lymp.close(); if (bp && bp.info().active) bp.close(); closePanel(); },
+  onOpen: (s) => { liver3d.start(A, lang); liver3d.setStep(s); liverFocus3D(); },
+  onStep: (i) => liver3d.setStep(i),
+  onMini: () => liverFocus3D(),
+  onClose: () => { liver3d.stop(); showAll(true); setView("full"); },
+});
+document.addEventListener("click", (e) => { if (liver.info().active && e.target.closest("[data-sim]")) liver.close(); }, true);
+initLiverVocab(() => lang);
+
 // Hooks for automated checks
-window.__anatomy = { hem3d: () => ({ active: hem3d.active, step: hem3d.step, grade: hem3d.grade, R: hem3d.R, cushions: hem3d.cushions && hem3d.cushions.map((m) => [m.position.toArray().map((x) => +x.toFixed(4)), m.scale.toArray().map((x) => +x.toFixed(4)), m.visible]), ext: hem3d.external && [hem3d.external.position.toArray().map((x) => +x.toFixed(4)), hem3d.external.scale.toArray().map((x) => +x.toFixed(4))], ring: hem3d.ring && [hem3d.ring.position.toArray().map((x) => +x.toFixed(4)), +hem3d.ring.scale.x.toFixed(4)] }), hem: () => hem.info(), hemOpen: (i) => hem.open(i), dm: () => dm.info(), dmOpen: (i) => dm.open(i), dm3d: () => ({ active: dm3d.active, step: dm3d.step }), col: () => col.info(), colOpen: (i) => col.open(i), colon3d: () => ({ active: colon3d.active, step: colon3d.step }), xr: () => xr.info(), xrOpen: (i) => xr.open(i), xray3d: () => ({ active: xray3d.active, step: xray3d.step }), us: () => us.info(), usOpen: (i) => us.open(i), us3d: () => ({ active: us3d.active, step: us3d.step, region: us3d.region() }), ch: () => ch.info(), chOpen: (i) => ch.open(i), chol3d: () => ({ active: chol3d.active, step: chol3d.step, chapter: chol3d.chapter() }), ua: () => ua.info(), uaOpen: (i) => ua.open(i), ua3d: () => ({ active: ua3d.active, step: ua3d.step, region: ua3d.region(), leg: ua3d.leg, ur: ua3d.urPts }), anem: () => anem.info(), anemOpen: (i) => anem.open(i), lymp: () => lymp.info(), lympOpen: (i) => lymp.open(i), bp: () => bp.info(), bpOpen: (i) => bp.open(i), bp3d: () => ({ active: bp3d.active, step: bp3d.step, pts: bp3d.pts, C: bp3d.C }), lymp3d: () => ({ active: lymp3d.active, step: lymp3d.step, pts: lymp3d.pts, nodes: lymp3d.nodeList, C: lymp3d.C }), anem3d: () => ({ active: anem3d.active, step: anem3d.step, pts: anem3d.pts }), vv: () => ({ key: vvKey, tpl: vvP && vvP.tpl, ...vvAnim.info(), cam: camera.position.toArray(), target: controls.target.toArray(), tween: !!tween }), vvShow, vvStop, deck: () => curDeck(), setDeck: (d) => { setDeck(d); renderInfo(); }, syncState, rewind: () => rewindSec, narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
+window.__anatomy = { hem3d: () => ({ active: hem3d.active, step: hem3d.step, grade: hem3d.grade, R: hem3d.R, cushions: hem3d.cushions && hem3d.cushions.map((m) => [m.position.toArray().map((x) => +x.toFixed(4)), m.scale.toArray().map((x) => +x.toFixed(4)), m.visible]), ext: hem3d.external && [hem3d.external.position.toArray().map((x) => +x.toFixed(4)), hem3d.external.scale.toArray().map((x) => +x.toFixed(4))], ring: hem3d.ring && [hem3d.ring.position.toArray().map((x) => +x.toFixed(4)), +hem3d.ring.scale.x.toFixed(4)] }), hem: () => hem.info(), hemOpen: (i) => hem.open(i), dm: () => dm.info(), dmOpen: (i) => dm.open(i), dm3d: () => ({ active: dm3d.active, step: dm3d.step }), col: () => col.info(), colOpen: (i) => col.open(i), colon3d: () => ({ active: colon3d.active, step: colon3d.step }), xr: () => xr.info(), xrOpen: (i) => xr.open(i), xray3d: () => ({ active: xray3d.active, step: xray3d.step }), us: () => us.info(), usOpen: (i) => us.open(i), us3d: () => ({ active: us3d.active, step: us3d.step, region: us3d.region() }), ch: () => ch.info(), chOpen: (i) => ch.open(i), chol3d: () => ({ active: chol3d.active, step: chol3d.step, chapter: chol3d.chapter() }), ua: () => ua.info(), uaOpen: (i) => ua.open(i), ua3d: () => ({ active: ua3d.active, step: ua3d.step, region: ua3d.region(), leg: ua3d.leg, ur: ua3d.urPts }), anem: () => anem.info(), anemOpen: (i) => anem.open(i), lymp: () => lymp.info(), lympOpen: (i) => lymp.open(i), liver: () => liver.info(), liverOpen: (i) => liver.open(i), liver3d: () => ({ active: liver3d.active, step: liver3d.step, C: liver3d.C }), bp: () => bp.info(), bpOpen: (i) => bp.open(i), bp3d: () => ({ active: bp3d.active, step: bp3d.step, pts: bp3d.pts, C: bp3d.C }), lymp3d: () => ({ active: lymp3d.active, step: lymp3d.step, pts: lymp3d.pts, nodes: lymp3d.nodeList, C: lymp3d.C }), anem3d: () => ({ active: anem3d.active, step: anem3d.step, pts: anem3d.pts }), vv: () => ({ key: vvKey, tpl: vvP && vvP.tpl, ...vvAnim.info(), cam: camera.position.toArray(), target: controls.target.toArray(), tween: !!tween }), vvShow, vvStop, deck: () => curDeck(), setDeck: (d) => { setDeck(d); renderInfo(); }, syncState, rewind: () => rewindSec, narr, narrInfo: () => ({ ...narr.info(), key: narrKey, cues: narrCues, seg: narrIdx, follow: followText, pill: !$("#narr-pill").hidden }), narrTimes, bm: () => ({ keys: bmNewest(), items: BM.items }), bmGo,  matSnap: () => JSON.stringify(Object.entries(A.organMeshes).map(([k, ms]) => [k, ms.map((x) => (x.material.isShaderMaterial ? 0 : [x.material.opacity, x.material.transparent, x.material.depthWrite])), A.organs[k].scale.toArray(), A.organs[k].position.toArray()])), simText: () => [...document.querySelectorAll('#sim-stage,#sim-time,#sim-exp')].map((e) => e.textContent), sim, startSim, stopSim, giOpacity: () => ["esophagus", "stomach", "smallIntestine", "largeIntestine", "rectum", "liver"].map((k) => [A.organMeshes[k][0].material.opacity, A.organMeshes[k][0].material.transparent]), stomachScale: () => A.organs.stomach.scale.toArray(), vocabAudio, getVocab: () => vocabList.map((x) => x.v.word), openSystem, closePanel, getAudioSrc: () => audio.currentSrc || audio.src, audio, setLang, setSex, getSex: () => sex, getMeshCount: () => allMeshes.length, setView, select, isolate, showAll, state, getLang: () => lang, organs: Object.keys(ORGANS), renderer };
