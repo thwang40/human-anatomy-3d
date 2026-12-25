@@ -823,3 +823,23 @@ body.kidney-on #info{display:none}
   #kidney{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
   #kidney-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
 }
+
+/* thyroid topic */
+.sim-cta.thyroid{background:linear-gradient(180deg,#a855f7,#7e22ce);border-color:rgba(233,213,255,.75)}
+#thyroid{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:17;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(192,132,252,.6);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#thyroid[hidden]{display:none}
+#thyroid.mini .hm-art{display:none}
+#thyroid .hm-ch.on{background:rgba(126,34,206,.72);border-color:rgba(233,213,255,.85);color:#fff}
+#thyroid .hm-btn.main{background:linear-gradient(180deg,#a855f7,#7e22ce);border-color:rgba(233,213,255,.65)}
+#thyroid .hm-dot.on{background:#c084fc;transform:scale(1.25)}
+#thyroid .hm-dot.done{background:rgba(192,132,252,.45)}
+#thyroid .hm-term{color:#e9d5ff}
+body.thyroid-on #info{display:none}
+#thyroid3d-labels{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+.hem3d-lbl.thyroid{border-color:rgba(216,180,254,.9)}
+#thyroid-vocab{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:19;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(192,132,252,.6);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
+#thyroid-vocab[hidden]{display:none}
+@media (max-width:859px){
+  #thyroid{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+  #thyroid-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+}
