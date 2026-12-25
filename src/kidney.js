@@ -26,7 +26,7 @@ export function initKidney(ctx) {
     const chs = ["filter", "signs", "stones", "protect"];
     root.classList.toggle("mini", mini);
     root.innerHTML =
-      '<div class="hm-top"><b class="hm-title">🧪 ' + ui("title") + '</b><span class="hm-count">' + (step + 1) + " / " + n + "</span>" +
+      '<div class="hm-top"><b class="hm-title">🫘 ' + ui("title") + '</b><span class="hm-count">' + (step + 1) + " / " + n + "</span>" +
       '<span class="hm-tr"><button class="hm-btn" data-c="mini" title="' + esc(uiPlain(mini ? "hide3d" : "show3d")) + '">' + (mini ? "▣" : "▢") + ' 3D</button><button class="hm-btn" data-c="close" title="' + esc(uiPlain("close")) + '" aria-label="' + esc(uiPlain("close")) + '">✕</button></span></div>' +
       '<div class="hm-chs">' + chs.map((c) => '<button class="hm-ch' + (c === st.ch ? " on" : "") + '" data-ch="' + c + '">' + (l === "ja" ? rubyJa(KIDNEY_UI.chapters[c][l]) : esc(KIDNEY_UI.chapters[c][l] ?? KIDNEY_UI.chapters[c].en)) + "</button>").join("") + "</div>" +
       '<div class="hm-body"><div class="hm-art" id="kidney-art">' + kidneySvg(st.art, l) + "</div>" +
