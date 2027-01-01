@@ -389,8 +389,8 @@ export class Yellow3D {
 
     const mats = {
       0: new THREE.MeshPhysicalMaterial({ color: 0x8d3b32, roughness: 0.48, clearcoat: 0.15 }),
-      1: new THREE.MeshPhysicalMaterial({ color: 0x6b8f3a, roughness: 0.4, clearcoat: 0.25 }),
-      2: new THREE.MeshPhysicalMaterial({ color: 0xd6b25e, roughness: 0.42 }),
+      1: new THREE.MeshPhysicalMaterial({ color: 0x65d83a, emissive: 0x247d0b, emissiveIntensity: 0.85, roughness: 0.35, clearcoat: 0.25, transparent: false, opacity: 1, side: THREE.DoubleSide }),
+      2: new THREE.MeshPhysicalMaterial({ color: 0x35c9b0, emissive: 0x126b60, emissiveIntensity: 0.7, roughness: 0.42, side: THREE.DoubleSide }),
       3: new THREE.MeshPhysicalMaterial({ color: 0xd8a15a, roughness: 0.5 }),
       4: new THREE.MeshPhysicalMaterial({ color: 0xe0a090, roughness: 0.5, transparent: true, opacity: 0.85 }),
     };
@@ -400,52 +400,131 @@ export class Yellow3D {
     let ductCenter = liverSite.clone().add(V(0.01, -0.04, 0.03));
     let duoCenter = liverSite.clone().add(V(0.02, -0.07, 0.03));
 
+    let ductPoints = null;
+    let stoneAt = ductCenter.clone();
     if (bp) {
       const lb = boundsOf(bp, 0);
       const bpLiver = lb.getCenter(new THREE.Vector3());
       const offset = liverSite.clone().sub(bpLiver);
       abd.position.copy(offset);
+      // The biliary tract lies mostly behind the liver, duodenum and pancreas.
+      // Draw the same true-scale meshes again as a translucent overlay so its course can be followed.
+      const ghostBile = {
+        1: new THREE.MeshBasicMaterial({ color: 0x62d83b, transparent: true, opacity: 0.62, depthTest: false, depthWrite: false, side: THREE.FrontSide }),
+        2: new THREE.MeshBasicMaterial({ color: 0x35d6c0, transparent: true, opacity: 0.88, depthTest: false, depthWrite: false, side: THREE.DoubleSide }),
+      };
       for (const p of bp) {
         if (p.gid > 4) continue;
         const m = new THREE.Mesh(geoOf(p), mats[p.gid]);
+        m.userData.gid = p.gid;
         abd.add(m);
+        if (ghostBile[p.gid]) {
+          const overlay = new THREE.Mesh(m.geometry, ghostBile[p.gid]);
+          overlay.renderOrder = 12;
+          m.add(overlay);
+        }
       }
       const cOf = (gid) => boundsOf(bp, gid).getCenter(new THREE.Vector3()).add(offset);
       liverCenter = cOf(0);
-      gbCenter = cOf(1);
-      ductCenter = cOf(2);
       duoCenter = cOf(4);
+
+      // Label the exposed lower front (fundus) of the gallbladder, not its hidden bounding-box center.
+      const gbPart = bp.find((p) => p.gid === 1);
+      if (gbPart) {
+        const gbBox = boundsOf(bp, 1);
+        const size = gbBox.getSize(new THREE.Vector3());
+        const target = V(gbBox.min.x + size.x * 0.36, gbBox.min.y + size.y * 0.13, gbBox.max.z - size.z * 0.06);
+        let bestD = Infinity;
+        for (let i = 0; i < gbPart.pos.length; i += 3) {
+          const v = V(gbPart.pos[i], gbPart.pos[i + 1], gbPart.pos[i + 2]);
+          const d = v.distanceTo(target);
+          if (d < bestD) { bestD = d; gbCenter.copy(v).add(offset); }
+        }
+      }
+
+      // The longest biliary mesh (FJ3079) runs from the common hepatic duct down the common bile duct to the duodenum.
+      const ducts = bp.filter((p) => p.gid === 2);
+      let main = null, mainH = -1;
+      for (const p of ducts) {
+        let lo = Infinity, hi = -Infinity;
+        for (let i = 1; i < p.pos.length; i += 3) { lo = Math.min(lo, p.pos[i]); hi = Math.max(hi, p.pos[i]); }
+        if (hi - lo > mainH) { mainH = hi - lo; main = { p, lo, hi }; }
+      }
+      if (main) {
+        const slice = (f) => {
+          const y = main.hi + (main.lo - main.hi) * f;
+          const w = Math.max(0.0025, mainH * 0.045);
+          const c = new THREE.Vector3();
+          let n = 0;
+          for (let i = 0; i < main.p.pos.length; i += 3) {
+            if (Math.abs(main.p.pos[i + 1] - y) <= w) { c.add(V(main.p.pos[i], main.p.pos[i + 1], main.p.pos[i + 2])); n++; }
+          }
+          if (!n) return V(0, y, 0).add(offset);
+          return c.multiplyScalar(1 / n).add(offset);
+        };
+        ductPoints = [];
+        for (let i = 0; i <= 10; i++) ductPoints.push(slice(0.02 + 0.96 * i / 10));
+        ductCenter.copy(slice(0.36));
+        stoneAt = slice(0.65).clone();
+      }
     }
 
-    // bilirubin particles along old RBC → liver → duct → intestine
-    const rbc = liverCenter.clone().add(V(-0.055, 0.035, 0.055));
-    const path = new THREE.CatmullRomCurve3([
-      rbc,
-      liverCenter.clone().add(V(-0.02, 0.01, 0.04)),
-      gbCenter.clone(),
-      ductCenter.clone(),
-      duoCenter.clone(),
-    ]);
+    // Small old red blood cells turn into yellow bilirubin and travel liver → hepatic duct → common bile duct → duodenum.
+    const pathPts = ductPoints
+      ? [
+          liverCenter.clone().add(V(-0.070, 0.030, 0.075)),
+          liverCenter.clone().add(V(-0.035, 0.018, 0.060)),
+          ...ductPoints,
+          duoCenter.clone().add(V(-0.040, -0.008, 0.010)),
+        ]
+      : [liverCenter.clone().add(V(-0.055, 0.035, 0.055)), liverCenter.clone(), gbCenter.clone(), ductCenter.clone(), duoCenter.clone()];
+    const path = new THREE.CatmullRomCurve3(pathPts);
+    const curveT = (pt) => {
+      let best = Infinity, bt = 0;
+      for (let i = 0; i <= 400; i++) {
+        const t = i / 400;
+        const d = path.getPointAt(t).distanceToSquared(pt);
+        if (d < best) { best = d; bt = t; }
+      }
+      return bt;
+    };
+    const cellEnd = curveT(pathPts[1]);
+    const stoneT = ductPoints ? curveT(stoneAt) : 0.6;
+
     const particles = [];
-    const pMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 0.55, roughness: 0.35 });
+    const pMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 0.55, roughness: 0.35, depthTest: false, depthWrite: false, transparent: true, opacity: 0.95 });
+    const pGeo = new THREE.SphereGeometry(0.0021, 10, 8);
     for (let i = 0; i < 14; i++) {
-      const m = new THREE.Mesh(new THREE.SphereGeometry(0.0042, 10, 8), pMat);
+      const m = new THREE.Mesh(pGeo, pMat);
       m.userData.o = i / 14;
+      m.renderOrder = 14;
       this.grp.add(m);
       particles.push(m);
     }
-    const rbcMark = new THREE.Mesh(
-      new THREE.SphereGeometry(0.012, 16, 12),
-      new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.45 }),
-    );
-    rbcMark.position.copy(rbc);
+    const rbcMark = new THREE.Group();
+    const cellGeo = new THREE.SphereGeometry(0.0035, 16, 10);
+    const cellMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0x7f1d1d, emissiveIntensity: 0.55, roughness: 0.45, depthTest: false, depthWrite: false, transparent: true });
+    for (let i = 0; i < 3; i++) {
+      const cell = new THREE.Mesh(cellGeo, cellMat);
+      cell.scale.set(1, 1, 0.42);
+      cell.userData.o = i / 3;
+      cell.renderOrder = 14;
+      rbcMark.add(cell);
+    }
     this.grp.add(rbcMark);
 
-    const stone = new THREE.Mesh(
-      new THREE.SphereGeometry(0.007, 14, 10),
-      new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.7 }),
+    const stoneGeo = new THREE.IcosahedronGeometry(0.0052, 1);
+    const stoneMat = new THREE.MeshStandardMaterial({ color: 0x6b3518, emissive: 0x8a4b1f, transparent: true, depthTest: false, depthWrite: false, flatShading: true, roughness: 0.65 });
+    const stone = new THREE.Group();
+    stone.position.copy(stoneAt);
+    const stoneCore = new THREE.Mesh(stoneGeo, stoneMat);
+    stoneCore.renderOrder = 16;
+    const stoneRim = new THREE.Mesh(
+      new THREE.RingGeometry(0.0063, 0.0078, 32),
+      new THREE.MeshBasicMaterial({ color: 0xfff7ed, transparent: true, opacity: 0.95, depthTest: false, depthWrite: false, side: THREE.DoubleSide }),
     );
-    stone.position.copy(ductCenter);
+    stoneRim.renderOrder = 16;
+    stone.add(stoneCore, stoneRim);
     stone.visible = false;
     this.grp.add(stone);
 
@@ -516,7 +595,7 @@ export class Yellow3D {
       hand.add(boneHold);
     }
 
-    this.cues = { particles, path, stone, scleraMeshes, nails, rbcMark, abd, hand };
+    this.cues = { particles, path, stone, scleraMeshes, nails, rbcMark, abd, hand, cellEnd, stoneT };
     this.grp.updateMatrixWorld(true);
     this._dbg = nails.map((n) => { n.geometry.computeBoundingBox(); const b = n.geometry.boundingBox; const w = new THREE.Vector3(); n.getWorldPosition(w); A.root.worldToLocal(w); return { p: w.toArray().map((x)=>+x.toFixed(3)), by: [ +b.min.y.toFixed(4), +b.max.y.toFixed(4) ] }; });
     this._handPos = hand.position.toArray().map((x) => +x.toFixed(3));
@@ -644,6 +723,13 @@ export class Yellow3D {
       ln.setAttribute("stroke", "rgba(250, 204, 21, 0.8)");
       ln.setAttribute("stroke-width", "1.35");
       this.svg.appendChild(ln);
+      const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      dot.dataset.k = k;
+      dot.setAttribute("r", "3.2");
+      dot.setAttribute("fill", "#fef08a");
+      dot.setAttribute("stroke", "#1c1917");
+      dot.setAttribute("stroke-width", "1.2");
+      this.svg.appendChild(dot);
     }
   }
 
@@ -678,7 +764,8 @@ export class Yellow3D {
   viewKind() {
     const s = this.step;
     if (s >= 3 && s <= 5) return "hand";
-    if (s >= 6 && s <= 8) return "eyes";
+    // The three-types step shows the gallstone blocking the common bile duct.
+    if (s === 6 || s === 8) return "eyes";
     return "abdomen";
   }
 
@@ -713,15 +800,31 @@ export class Yellow3D {
 
     if (this.cues.abd) this.cues.abd.visible = kind !== "hand";
     if (this.cues.hand) this.cues.hand.visible = kind === "hand";
-    if (this.cues.rbcMark) this.cues.rbcMark.visible = kind === "abdomen" && ch !== 1;
+    if (this.cues.rbcMark) this.cues.rbcMark.visible = kind === "abdomen";
+    const blocked = kind === "abdomen" && (s === 2 || s === 7 || s === 8);
+    const cu = this.cues;
+    if (cu.rbcMark) {
+      for (const cell of cu.rbcMark.children) {
+        const f = (cell.userData.o + this.t * 0.16) % 1;
+        cell.position.copy(cu.path.getPointAt(Math.min(0.999, f * cu.cellEnd)));
+        const k = f > 0.75 ? Math.max(0.05, (1 - f) / 0.25) : Math.min(1, f / 0.08 + 0.15);
+        cell.scale.set(k, k, 0.42 * k);
+      }
+    }
 
     for (const m of this.cues.particles) {
-      const tt = (m.userData.o + this.t * 0.08) % 1;
-      const p = this.cues.path.getPointAt(tt);
-      m.position.copy(p);
+      let f = (m.userData.o + this.t * 0.08) % 1;
+      let tt = cu.cellEnd + f * (1 - cu.cellEnd);
+      if (blocked) {
+        // Backed-up bile collects above the gallstone instead of passing into the intestine.
+        const span = Math.max(0.001, cu.stoneT - 0.035 - cu.cellEnd);
+        tt = cu.cellEnd + Math.min(1, f / 0.8) * span;
+      }
+      m.position.copy(this.cues.path.getPointAt(Math.min(1, tt)));
       m.visible = kind === "abdomen" && (ch === 0 || ch === 2 || ch === 3);
     }
-    this.cues.stone.visible = kind === "abdomen" && (s === 2 || s === 7 || s === 8);
+    this.cues.stone.visible = blocked;
+    if (blocked) this.cues.stone.quaternion.copy(cam.quaternion);
 
     const yellowEye = ch === 2;
     for (const m of this.cues.scleraMeshes) {
@@ -747,9 +850,9 @@ export class Yellow3D {
     const mob = W <= 900;
     const kind = this.viewKind();
     const off = {
-      liver: [-90, -40],
-      gallbladder: [86, 28],
-      duct: [90, -28],
+      liver: [-150, -95],
+      gallbladder: mob ? [-115, 35] : [-145, 42],
+      duct: mob ? [65, -12] : [125, -70],
       sclera: [-80, -36],
       nail: [78, -30],
     };
@@ -765,24 +868,39 @@ export class Yellow3D {
       if (!relevant) {
         el.style.display = "none";
         if (ln) ln.style.display = "none";
+        const dot = this.svg?.querySelector('circle[data-k="' + k + '"]');
+        if (dot) dot.style.display = "none";
         continue;
       }
       const wp = this.C[k].clone();
       this.A.root.localToWorld(wp);
       const sp = proj(wp);
       const [ox, oy] = off[k];
-      const bx = sp.x + ox;
-      const by = sp.y + oy;
       el.style.display = "";
       el.innerHTML = this.labelText(k);
+      const w = el.offsetWidth || 0, h = el.offsetHeight || 0;
+      let bx = sp.x + ox;
+      let by = sp.y + oy;
+      if (mob && kind === "abdomen") {
+        bx = Math.max(8, Math.min(W - w - 8, bx));
+        by = Math.max(55, Math.min(H - h - 8, by));
+      }
       el.style.left = bx + "px";
       el.style.top = by + "px";
       if (ln) {
         ln.style.display = "";
         ln.setAttribute("x1", sp.x.toFixed(1));
         ln.setAttribute("y1", sp.y.toFixed(1));
-        ln.setAttribute("x2", bx.toFixed(1));
-        ln.setAttribute("y2", by.toFixed(1));
+        const ex = Math.max(bx, Math.min(bx + w, sp.x));
+        const ey = Math.max(by, Math.min(by + h, sp.y));
+        ln.setAttribute("x2", ex.toFixed(1));
+        ln.setAttribute("y2", ey.toFixed(1));
+      }
+      const dot = this.svg?.querySelector('circle[data-k="' + k + '"]');
+      if (dot) {
+        dot.style.display = "";
+        dot.setAttribute("cx", sp.x.toFixed(1));
+        dot.setAttribute("cy", sp.y.toFixed(1));
       }
     }
   }
