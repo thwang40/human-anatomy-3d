@@ -20528,5 +20528,823 @@
     "cat": "eye vocab collocations (eyid-*-c*)",
     "cue": false,
     "voice": 2
+  },
+  {
+    "out": "birth/id/s01",
+    "segs": [
+      "1. Rahim: Kantong Otot yang Bisa Melar Kayak Balon",
+      "Sebelum hamil, rahim cuma sebesar buah pir kecil, tapi pas hamil bisa melar banget kayak balon tebal biar muat bayi dan air ketuban.",
+      "Rahim itu bukan cuma kantong pelindung, tapi otot yang kuat banget.",
+      "Pas mau lahiran, otot ini bakal kontraksi teratur buat dorong bayi pelan-pelan ke bawah."
+    ],
+    "cat": "eye narration (birth/id/s*)",
+    "cue": true,
+    "voice": 3
+  },
+  {
+    "out": "birth/id/s02",
+    "segs": [
+      "2. Plasenta dan Tali Pusar: Jalur Makan buat Bayi",
+      "Plasenta nempel di dinding dalam rahim, kayak pos suplai khusus buat bayi.",
+      "Lewat tali pusar, oksigen dan makanan dari ibu dikirim terus ke bayi, sekaligus buang sisa-sisa yang nggak dipakai.",
+      "Habis bayi lahir, plasenta ini juga ikut keluar karena tugasnya sudah selesai."
+    ],
+    "cat": "eye narration (birth/id/s*)",
+    "cue": true,
+    "voice": 0
+  },
+  {
+    "out": "birth/id/s03",
+    "segs": [
+      "3. Leher Rahim dan Panggul: Pintu 10 cm dan Terowongan Lahir",
+      "Leher rahim itu kayak pintu di bawah rahim yang nutup rapat selama hamil biar bayi aman.",
+      "Pas mulai kontraksi, pintu ini pelan-pelan melunak, menipis, terus kebuka sampai sekitar 10 cm.",
+      "Habis pintunya kebuka penuh, bayi yang kepalanya di bawah bakal lewat terowongan panggul."
+    ],
+    "cat": "eye narration (birth/id/s*)",
+    "cue": true,
+    "voice": 1
+  },
+  {
+    "out": "birth/id/s04",
+    "segs": [
+      "4. Tiga Tanda Mau Lahiran: Flek, Ketuban Pecah, dan Kontraksi Teratur",
+      "Mau lahiran biasanya ada tiga tanda: keluar lendir bercampur darah (flek), air ketuban pecah, dan kontraksi teratur yang makin sering dan makin kencang.",
+      "Kalau cuma flek sedikit biasanya masih bisa tunggu dulu.",
+      "Tapi kalau air ketuban pecah, kontraksi teratur tiap sekitar 5 menit, atau gerakan bayi berkurang, langsung aja ke rumah sakit."
+    ],
+    "cat": "eye narration (birth/id/s*)",
+    "cue": true,
+    "voice": 2
+  },
+  {
+    "out": "birth/id/s05",
+    "segs": [
+      "5. Tiga Tahap Lahir Normal dan Bayi Mutar di Panggul",
+      "Lahir normal ada tiga tahap.",
+      "Pertama, leher rahim pelan-pelan buka sampai 10 cm—ini yang paling lama.",
+      "Kedua, ibu mengejan pas kontraksi, dan bayi mutar pelan kayak kunci masuk lubang biar pas lewat panggul sampai lahir.",
+      "Ketiga, habis bayi keluar, plasenta juga ikut keluar dalam beberapa menit sampai setengah jam."
+    ],
+    "cat": "eye narration (birth/id/s*)",
+    "cue": true,
+    "voice": 3
+  },
+  {
+    "out": "birth/id/s06",
+    "segs": [
+      "6. Bius Tanpa Sakit, Perawatan Jahitan, dan Kelebihan Lahir Normal",
+      "Kalau takut sakit banget, bisa pilih bius tanpa sakit (epidural) di punggung biar nggak terlalu sakit tapi tetap sadar buat mengejan.",
+      "Kadang jalan lahir robek sedikit atau perlu digunting lalu dijahit, tapi biasanya cepat sembuh.",
+      "Enaknya lahir normal itu pulihnya cepat, paru-paru bayi ikut terperas bersih, dan bayi dapat bakteri baik dari ibu."
+    ],
+    "cat": "eye narration (birth/id/s*)",
+    "cue": true,
+    "voice": 0
+  },
+  {
+    "out": "birth/id/s07",
+    "segs": [
+      "7. Kapan Perlu Operasi Caesar? Terencana vs Darurat",
+      "Operasi caesar disarankan kalau lahir normal kurang aman buat ibu atau bayi.",
+      "Caesar terencana biasanya karena bayi sungsang, plasenta nutupin jalan lahir, sebagian kehamilan kembar, atau pernah caesar sebelumnya.",
+      "Kalau lagi nunggu lahiran terus detak jantung bayi melemah atau bukaan nggak maju-maju, dokter bakal lakukan caesar darurat biar ibu dan bayi aman."
+    ],
+    "cat": "eye narration (birth/id/s*)",
+    "cue": true,
+    "voice": 1
+  },
+  {
+    "out": "birth/id/s08",
+    "segs": [
+      "8. Proses Operasi Caesar: Bius Separuh, Sadar, Sekitar 1 Jam",
+      "Kebanyakan operasi caesar pakai bius separuh badan, jadi ibu tetap sadar dan nggak sakit, langsung dengar tangisan pertama bayi.",
+      "Dokter bikin sayatan mendatar rendah di bawah perut (garis bikini), buka lapisan demi lapisan sampai rahim.",
+      "Bayinya cuma butuh beberapa menit buat keluar, habis itu plasenta diambil dan dijahit rapi, totalnya sekitar 1 jam."
+    ],
+    "cat": "eye narration (birth/id/s*)",
+    "cue": true,
+    "voice": 2
+  },
+  {
+    "out": "birth/id/s09",
+    "segs": [
+      "9. Risiko Operasi Caesar dan Kehamilan Berikutnya",
+      "Karena caesar itu operasi perut besar, risikonya lebih tinggi buat perdarahan, infeksi luka, atau penggumpalan darah di kaki kalau kelamaan nggak gerak.",
+      "Selain itu, bekas luka di rahim sedikit naikin risiko masalah plasenta di kehamilan berikutnya.",
+      "Makanya dokter selalu mikir matang-matang sebelum memutuskan caesar."
+    ],
+    "cat": "eye narration (birth/id/s*)",
+    "cue": true,
+    "voice": 3
+  },
+  {
+    "out": "birth/id/s10",
+    "segs": [
+      "10. Bandingan: Lama Rawat, Nyeri, dan Pemulihan",
+      "Di Taiwan, lahir normal biasanya rawat inap sekitar 3 hari, sakitnya pas sebelum lahir tapi habis itu cepat bisa jalan, 2 sampai 4 minggu sudah enak banget.",
+      "Kalau caesar biasanya rawat 5 sampai 6 hari, pas operasi nggak sakit tapi luka perutnya nyeri habis itu, dan pulih penuhnya sering butuh sekitar 6 minggu."
+    ],
+    "cat": "eye narration (birth/id/s*)",
+    "cue": true,
+    "voice": 0
+  },
+  {
+    "out": "birth/id/s11",
+    "segs": [
+      "11. Lahir Normal Habis Caesar (VBAC) dan Perawatan Nifas",
+      "Pernah caesar bukan berarti nggak bisa lahir normal lagi—sebagian ibu bisa coba VBAC habis ngobrol sama dokter.",
+      "Mau normal atau caesar, kalau badan sudah kuat, cepat bangun dan jalan pelan biar nggak ada gumpalan darah.",
+      "Jaga luka tetap kering dan bersih, lalu latihan senam Kegel pelan-pelan biar otot panggul kuat lagi."
+    ],
+    "cat": "eye narration (birth/id/s*)",
+    "cue": true,
+    "voice": 1
+  },
+  {
+    "out": "birth/id/s12",
+    "segs": [
+      "12. Tanda Bahaya Nifas dan Pesan Penting: Ibu dan Bayi Aman",
+      "Habis pulang ke rumah, langsung ke dokter kalau darah keluar banyak banget, demam, luka bengkak bernanah, betis sebelah bengkak dan nyeri, atau sedih terus lebih dari dua minggu (depresi pascamelahirkan).",
+      "Lahir normal atau caesar nggak ada yang lebih hebat—ngobrol bareng dokter, yang paling penting ibu dan bayi sama-sama selamat."
+    ],
+    "cat": "eye narration (birth/id/s*)",
+    "cue": true,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/brid-01-word",
+    "segs": [
+      "bayi"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/brid-01-ex1",
+    "segs": [
+      "Bayi bergerak pelan di dalam perut sebelum waktu lahir."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/brid-02-word",
+    "segs": [
+      "hamil"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/brid-02-ex1",
+    "segs": [
+      "Pas hamil, ibu rajin kontrol biar tahu kondisi bayi."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/brid-03-word",
+    "segs": [
+      "perut"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/brid-03-ex1",
+    "segs": [
+      "Perut ibu makin besar karena rahim ikut melar terus."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/brid-04-word",
+    "segs": [
+      "sakit"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/brid-04-ex1",
+    "segs": [
+      "Habis operasi, luka perut masih terasa sakit beberapa hari."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/brid-05-word",
+    "segs": [
+      "jalan"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/brid-05-ex1",
+    "segs": [
+      "Kalau badan sudah kuat, coba bangun dan jalan pelan di kamar."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/brid-06-word",
+    "segs": [
+      "darah"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/brid-06-ex1",
+    "segs": [
+      "Kalau darah keluar banyak banget habis pulang, langsung ke dokter."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/brid-07-word",
+    "segs": [
+      "aman"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/brid-07-ex1",
+    "segs": [
+      "Yang paling penting itu ibu dan bayi sama-sama aman."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/brid-08-word",
+    "segs": [
+      "rahim"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/brid-08-ex1",
+    "segs": [
+      "Rahim itu otot kuat banget yang dorong bayi pas lahiran."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/brid-09-word",
+    "segs": [
+      "kontraksi"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/brid-09-ex1",
+    "segs": [
+      "Kalau kontraksi makin sering tiap lima menit, segera berangkat ke rumah sakit."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/brid-10-word",
+    "segs": [
+      "air ketuban"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/brid-10-ex1",
+    "segs": [
+      "Begitu air ketuban pecah, jangan nunggu lama—langsung periksa."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/brid-11-word",
+    "segs": [
+      "lahir normal"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/brid-11-ex1",
+    "segs": [
+      "Lahir normal biasanya bikin ibu bisa pulang lebih cepat."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/brid-12-word",
+    "segs": [
+      "operasi caesar"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/brid-12-ex1",
+    "segs": [
+      "Operasi caesar butuh waktu sekitar satu jam dari awal sampai selesai."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/brid-13-word",
+    "segs": [
+      "bius"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/brid-13-ex1",
+    "segs": [
+      "Pakai bius separuh badan biar ibu nggak sakit tapi tetap sadar."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/brid-14-word",
+    "segs": [
+      "luka jahitan"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/brid-14-ex1",
+    "segs": [
+      "Jaga luka jahitan tetap kering biar nggak kena infeksi."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/brid-15-word",
+    "segs": [
+      "pemulihan"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/brid-15-ex1",
+    "segs": [
+      "Istirahat cukup dan makan bergizi bantu banget proses pemulihan."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/brid-01-c1",
+    "segs": [
+      "bayi sehat"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/brid-01-c2",
+    "segs": [
+      "bayi baru lahir"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/brid-01-c3",
+    "segs": [
+      "gerak bayi"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/brid-02-c1",
+    "segs": [
+      "ibu hamil"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/brid-02-c2",
+    "segs": [
+      "periksa hamil"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/brid-02-c3",
+    "segs": [
+      "hamil sembilan bulan"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/brid-03-c1",
+    "segs": [
+      "perut besar"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/brid-03-c2",
+    "segs": [
+      "perut kencang"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/brid-03-c3",
+    "segs": [
+      "bawah perut"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/brid-04-c1",
+    "segs": [
+      "sakit perut"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/brid-04-c2",
+    "segs": [
+      "nggak terlalu sakit"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/brid-04-c3",
+    "segs": [
+      "obat sakit"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/brid-05-c1",
+    "segs": [
+      "jalan pelan"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/brid-05-c2",
+    "segs": [
+      "mulai jalan"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/brid-05-c3",
+    "segs": [
+      "bisa jalan lagi"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/brid-06-c1",
+    "segs": [
+      "darah banyak"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/brid-06-c2",
+    "segs": [
+      "aliran darah"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/brid-06-c3",
+    "segs": [
+      "cek darah"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/brid-07-c1",
+    "segs": [
+      "tetap aman"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/brid-07-c2",
+    "segs": [
+      "cara paling aman"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/brid-07-c3",
+    "segs": [
+      "aman buat bayi"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/brid-08-c1",
+    "segs": [
+      "dinding rahim"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/brid-08-c2",
+    "segs": [
+      "otot rahim"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/brid-08-c3",
+    "segs": [
+      "leher rahim"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/brid-09-c1",
+    "segs": [
+      "kontraksi teratur"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/brid-09-c2",
+    "segs": [
+      "kontraksi kuat"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/brid-09-c3",
+    "segs": [
+      "hitung kontraksi"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/brid-10-c1",
+    "segs": [
+      "air ketuban pecah"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/brid-10-c2",
+    "segs": [
+      "air ketuban hangat"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/brid-10-c3",
+    "segs": [
+      "cek air ketuban"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/brid-11-c1",
+    "segs": [
+      "mau lahir normal"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/brid-11-c2",
+    "segs": [
+      "proses lahir normal"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/brid-11-c3",
+    "segs": [
+      "bisa lahir normal"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/brid-12-c1",
+    "segs": [
+      "jadwal operasi caesar"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/brid-12-c2",
+    "segs": [
+      "operasi caesar darurat"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/brid-12-c3",
+    "segs": [
+      "habis operasi caesar"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/brid-13-c1",
+    "segs": [
+      "bius separuh"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/brid-13-c2",
+    "segs": [
+      "obat bius"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/brid-13-c3",
+    "segs": [
+      "efek bius hilang"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/brid-14-c1",
+    "segs": [
+      "bersihkan luka jahitan"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/brid-14-c2",
+    "segs": [
+      "luka jahitan kering"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/brid-14-c3",
+    "segs": [
+      "cek luka jahitan"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/brid-15-c1",
+    "segs": [
+      "masa pemulihan"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/brid-15-c2",
+    "segs": [
+      "pemulihan cepat"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/brid-15-c3",
+    "segs": [
+      "bantu pemulihan"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
   }
 ]

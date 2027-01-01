@@ -906,24 +906,49 @@ body.tinnitus-on #info{display:none}
 
 /* glaucoma & macular degeneration topic (deep aqua / teal-blue accent) */
 .sim-cta.eye{background:linear-gradient(180deg,#0284c7,#0f766e);border-color:rgba(103,232,249,.82)}
-#eye{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:17;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(56,189,248,.68);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#eye, #birth{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:17;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(56,189,248,.68);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
 #eye[hidden]{display:none}
-#eye.mini .hm-art{display:none}
+#eye.mini, #birth.mini .hm-art{display:none}
 #eye .hm-ch.on{background:rgba(15,118,110,.86);border-color:rgba(103,232,249,.88);color:#fff}
-#eye .hm-btn.main{background:linear-gradient(180deg,#0284c7,#0f766e);border-color:rgba(103,232,249,.75)}
+#eye .hm-btn.main, #birth .hm-btn.main{background:linear-gradient(180deg,#0284c7,#0f766e);border-color:rgba(103,232,249,.75)}
 #eye .hm-dot.on{background:#38bdf8;transform:scale(1.25)}
 #eye .hm-dot.done{background:rgba(56,189,248,.45)}
 #eye .hm-term{color:#7dd3fc}
-body.eye-on #info{display:none}
+body.eye-on, body.birth-on #info{display:none}
 #eye3d-labels{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
 .hem3d-lbl.eye{border-color:rgba(56,189,248,.92)}
-#eye-vocab{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:19;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(56,189,248,.68);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
-#eye-vocab[hidden]{display:none}
+#eye-vocab, #birth-vocab{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:19;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(56,189,248,.68);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
+#eye-vocab, #birth-vocab[hidden]{display:none}
 @media (max-width:700px){
-  #eye{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
-  #eye-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+  #eye, #birth{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+  #eye-vocab, #birth-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
 }
 
 /* Keep launcher typography independent of styles embedded in topic diagrams. */
 .sim-launch button.sim-cta{font-size:13px;font-weight:600;line-height:normal}
 .sim-launch button.sim-cta > span{font-size:inherit;font-weight:inherit;line-height:inherit}
+
+/* Birth warm rose/peach accent overrides */
+#birth .hm-tab.on{background:linear-gradient(135deg,#e11d48,#f97316);border-color:#fda4af;color:#fff}
+#birth .hm-btn.main{background:linear-gradient(135deg,#e11d48,#f97316);border-color:#fb7185}
+#birth .hm-step.on{border-color:#fda4af;background:#fb7185}
+.hem3d-lbl.birth{border-color:rgba(253,164,175,.72);color:#ffe4e6}
+
+.sim-cta.birth{background:linear-gradient(180deg,#e11d48,#f97316);border-color:rgba(253,164,175,.85)}
+#birth{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:17;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(251,113,133,.68);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#birth[hidden]{display:none}
+#birth.mini .hm-art{display:none}
+#birth .hm-ch.on{background:linear-gradient(135deg,#be123c,#ea580c);border-color:rgba(253,164,175,.88);color:#fff}
+#birth .hm-btn.main{background:linear-gradient(180deg,#e11d48,#f97316);border-color:rgba(253,164,175,.78)}
+#birth .hm-dot.on{background:#fb7185;transform:scale(1.25)}
+#birth .hm-dot.done{background:rgba(251,113,133,.45)}
+#birth .hm-term{color:#fda4af}
+body.birth-on #info{display:none}
+#birth3d-labels{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+.hem3d-lbl.birth{border-color:rgba(253,164,175,.92)}
+#birth-vocab{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:19;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(251,113,133,.68);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
+#birth-vocab[hidden]{display:none}
+@media (max-width:900px){
+  #birth{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+  #birth-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+}
