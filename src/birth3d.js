@@ -258,51 +258,86 @@ export class Birth3D {
     uRim.position.copy(uCenter);
     this.grp.add(uRim);
 
-    // 3. Placenta: flat thick disc (~18 cm across, ~2.5 cm thick) pressed on the INSIDE of the
-    // upper back/side uterine wall, fully inside the translucent uterus. Cord runs to the baby's belly.
+    // 3. Placenta: thick disc curved to follow the INSIDE of the upper back/side uterine wall.
+    // A flat disc tangent to the inner wall pokes through it, so the disc is a shell patch
+    // whose outer face sits just inside the wall and whose inner face is ~2.5 cm inward.
     const rx = 0.105 * 0.96 * s, ry = 0.105 * 1.24 * s, rz = 0.105 * 0.86 * s;
-    // direction on the ellipsoid: upper, toward the back (-z) and slightly to the mother's right (+x)
-    const dir = V(0.42, 0.62, -0.66).normalize();
-    const surf = (d, inset) => {
-      // point on ellipsoid scaled inward by inset (meters)
-      const p = V(d.x * rx, d.y * ry, d.z * rz);
+    const dir = V(0.48, 0.58, -0.66).normalize();
+    const nrm = V(dir.x / rx, dir.y / ry, dir.z / rz).normalize();
+    const tmpAxis = Math.abs(nrm.y) < 0.9 ? V(0, 1, 0) : V(1, 0, 0);
+    const lx = new THREE.Vector3().crossVectors(tmpAxis, nrm).normalize();
+    const ly = new THREE.Vector3().crossVectors(nrm, lx).normalize();
+    const thick = 0.025 * s;
+    const angR = 0.92; // surface radius ~9 cm => disc about 18 cm across, as wide as fits inside this uterus
+    const outerK = 0.978;
+    const rings = 10, segs = 48;
+    const pos = [];
+    const idx = [];
+    const pointOn = (u, v, inward) => {
+      const ang = u * angR;
+      const d = dir.clone().multiplyScalar(Math.cos(ang))
+        .addScaledVector(lx, Math.sin(ang) * Math.cos(v))
+        .addScaledVector(ly, Math.sin(ang) * Math.sin(v))
+        .normalize();
+      const outer = V(d.x * rx, d.y * ry, d.z * rz).multiplyScalar(outerK);
       const n = V(d.x / rx, d.y / ry, d.z / rz).normalize();
-      return uCenter.clone().add(p).addScaledVector(n, -inset);
+      return outer.addScaledVector(n, -inward);
     };
-    const placOuter = surf(dir, 0.0015 * s);
-    const placInner = surf(dir, 0.026 * s);
-    const placCenter = surf(dir, 0.013 * s);
-    const nrm = V(dir.x / rx, dir.y / ry, dir.z / rz).normalize(); // outward normal
+    const pushV = (p) => { pos.push(p.x, p.y, p.z); return pos.length / 3 - 1; };
+    const outerIds = [], innerIds = [];
+    for (let i = 0; i <= rings; i++) {
+      const u = i / rings;
+      for (let j = 0; j <= segs; j++) {
+        const v = (j / segs) * Math.PI * 2;
+        outerIds.push(pushV(pointOn(u, v, 0.0015 * s)));
+        innerIds.push(pushV(pointOn(u, v, thick)));
+      }
+    }
+    const stride = segs + 1;
+    for (let i = 0; i < rings; i++) {
+      for (let j = 0; j < segs; j++) {
+        const a = i * stride + j, b = a + 1, c = a + stride, d = c + 1;
+        // outer face
+        idx.push(outerIds[a], outerIds[c], outerIds[b], outerIds[b], outerIds[c], outerIds[d]);
+        // inner face, opposite winding
+        idx.push(innerIds[a], innerIds[b], innerIds[c], innerIds[b], innerIds[d], innerIds[c]);
+      }
+    }
+    // rim wall
+    for (let j = 0; j < segs; j++) {
+      const a = rings * stride + j, b = a + 1;
+      idx.push(outerIds[a], innerIds[a], outerIds[b], outerIds[b], innerIds[a], innerIds[b]);
+    }
+    const placGeo = new THREE.BufferGeometry();
+    placGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    placGeo.setIndex(idx);
+    placGeo.computeVertexNormals();
     const placMat = new THREE.MeshPhysicalMaterial({
       color: 0xd6244a,
       emissive: 0x8f1233,
-      emissiveIntensity: 0.22,
-      roughness: 0.55,
+      emissiveIntensity: 0.28,
+      roughness: 0.5,
+      side: THREE.DoubleSide,
     });
-    // disc radius ~0.088 m => diameter ~17.6 cm; half thickness ~0.0125 m
-    const placenta = new THREE.Mesh(new THREE.SphereGeometry(0.088 * s, 40, 24), placMat);
-    placenta.scale.set(1, 1, 0.145);
-    placenta.quaternion.setFromUnitVectors(V(0, 0, 1), nrm);
-    placenta.position.copy(placCenter);
+    const placenta = new THREE.Mesh(placGeo, placMat);
+    placenta.position.copy(uCenter);
     this.grp.add(placenta);
 
-    // lobulated edge hint: slightly larger flattened rim so it reads as a disc, still inside
-    const placRim = new THREE.Mesh(new THREE.TorusGeometry(0.084 * s, 0.006 * s, 10, 48), placMat);
-    placRim.quaternion.copy(placenta.quaternion);
-    placRim.position.copy(placCenter);
-    this.grp.add(placRim);
+    const placCenter = pointOn(0, 0, thick * 0.5).add(uCenter);
+    const placInner = pointOn(0, 0, thick + 0.004 * s).add(uCenter);
 
     const cordMat = new THREE.MeshStandardMaterial({
-      color: 0x7dd3fc,
-      emissive: 0x6aa6c8,
-      emissiveIntensity: 0.18,
-      roughness: 0.4,
+      color: 0x67e8f9,
+      emissive: 0x22d3ee,
+      emissiveIntensity: 0.35,
+      roughness: 0.35,
     });
     const cord = new THREE.Mesh(new THREE.BufferGeometry(), cordMat);
     this.grp.add(cord);
     this._cordMat = cordMat;
     this._placInner = placInner.clone();
     this._uCenter = uCenter.clone();
+    this._uRadii = V(rx, ry, rz);
 
     // 4. Cervix (muscular ring at lower uterine pole) & Vaginal Birth Canal through pelvic outlet
     const cervixPos = c.clone().add(V(0, -0.006 * s, 0.016 * s));
@@ -462,14 +497,19 @@ export class Birth3D {
     if (!cord || !baby || !this._placInner) return;
     const s = this.cues.s;
     // baby's belly/navel in baby-local coords (front of torso, +x before the profile rotation)
-    const bellyLocal = V(0.030 * s, 0.030 * s, 0.0);
+    const bellyLocal = V(0.034 * s, 0.018 * s, 0.012 * s);
     const belly = baby.localToWorld(bellyLocal.clone());
     this.grp.worldToLocal(belly);
     const a = this._placInner;
-    const mid1 = a.clone().lerp(belly, 0.35).add(V(-0.02 * s, -0.03 * s, 0.055 * s));
-    const mid2 = a.clone().lerp(belly, 0.72).add(V(-0.01 * s, -0.01 * s, 0.050 * s));
-    const curve = new THREE.CatmullRomCurve3([a.clone(), mid1, mid2, belly]);
-    const geo = new THREE.TubeGeometry(curve, 40, 0.006 * s, 10, false);
+    // stay in front of the baby (+z) and inside the uterus, from the placenta's inner face to the belly
+    const mid1 = a.clone().lerp(belly, 0.28);
+    mid1.z = this._uCenter.z + 0.055 * s;
+    mid1.x = Math.min(mid1.x, this._uCenter.x + 0.055 * s);
+    const mid2 = a.clone().lerp(belly, 0.62);
+    mid2.z = this._uCenter.z + 0.062 * s;
+    const mid3 = belly.clone().add(V(0.006 * s, 0.020 * s, 0.040 * s));
+    const curve = new THREE.CatmullRomCurve3([a.clone(), mid1, mid2, mid3, belly]);
+    const geo = new THREE.TubeGeometry(curve, 48, 0.0075 * s, 10, false);
     cord.geometry.dispose();
     cord.geometry = geo;
   }
