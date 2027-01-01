@@ -43,6 +43,34 @@ function rightFootBounds(A) {
 function rightToeTips(A) {
   const toes = [];
   A?.root?.updateMatrixWorld(true);
+  const anatomical = (A?.organMeshes?.footBones || []).filter((m) => m.userData?.toeIndex && m.userData?.boneSide === "r");
+  if (anatomical.length === 5) {
+    for (const m of anatomical) {
+      m.updateWorldMatrix(true, false);
+      const pos = m.geometry.attributes.position;
+      const pts = [];
+      const v = new THREE.Vector3();
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i);
+        m.localToWorld(v);
+        pts.push(A.root.worldToLocal(v.clone()));
+      }
+      // Distal tip is the front-most point (+Z); proximal end is the back-most.
+      let tip = pts[0], prev = pts[0];
+      for (const q of pts) { if (q.z > tip.z) tip = q; if (q.z < prev.z) prev = q; }
+      // Seat the nail on the dorsal surface of the distal phalanx, just behind the tip.
+      const span = tip.z - prev.z;
+      let dorsal = tip;
+      for (const q of pts) {
+        if (q.z < tip.z - span * 0.45) continue;
+        if (q.y > dorsal.y) dorsal = q;
+      }
+      const end = dorsal.clone();
+      end.z = tip.z - span * 0.18;
+      toes.push({ end, prev: prev.clone(), radius: 0.0036, toe: m.userData.toeIndex });
+    }
+    return toes.sort((a, b) => a.toe - b.toe);
+  }
   for (const m of A?.organMeshes?.footBones || []) {
     const pos = m.geometry?.attributes?.position;
     // Toe bones: 20 segments, radial 6, with start and end caps.

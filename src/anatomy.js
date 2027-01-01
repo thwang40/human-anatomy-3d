@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { addLegBones } from "./legbones.js";
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 let seed = 7;
@@ -283,7 +284,8 @@ export function buildAnatomy(body) {
     addW("upperLimbBones", "skeletal", taper([off(L.el, 0, -0.006, 0.006), mid(L.el, L.wr).add(fw.clone().multiplyScalar(0.007 * kL)), off(L.wr, 0, 0, 0.007)], [0.006 * kL, 0.006 * kL, 0.008 * kL], { segments: 24, radial: 8 }), bone);
     addW("handBones", "skeletal", ellipsoid(L.wr.toArray(), [0.014 * kL, 0.011 * kL, 0.018 * kL], 16), bone);
     for (const ch of L.fingers) addW("handBones", "skeletal", taper([L.wr, ...ch], [0.0034 * kL, 0.0032 * kL, 0.0028 * kL, 0.0024 * kL, 0.002 * kL], { segments: 24, radial: 6 }), bone);
-    // leg bones
+    // leg bones (replaced below by anatomical BodyParts3D meshes when the asset is loaded)
+    if (!body.legBones) {
     addW("lowerLimbBones", "skeletal", ellipsoid(L.hip.toArray(), [0.02 * kL, 0.02 * kL, 0.02 * kL], 24), bone);
     const troch = off(L.hip, s * 0.03, -0.02, -0.005);
     addW("lowerLimbBones", "skeletal", taper([L.hip, troch, mid(troch, L.kn, 0.25), mid(troch, L.kn, 0.75), off(L.kn, 0, 0.01, 0)], [0.012 * kL, 0.016 * kL, 0.0135 * kL, 0.012 * kL, 0.019 * kL], { segments: 40 }), bone);
@@ -294,6 +296,12 @@ export function buildAnatomy(body) {
     addW("footBones", "skeletal", ellipsoid(off(L.an, 0, -0.035, -0.035).toArray(), [0.017 * kL, 0.02 * kL, 0.032 * kL], 16), bone);
     addW("footBones", "skeletal", ellipsoid(off(L.an, 0, -0.012, 0.0).toArray(), [0.016 * kL, 0.012 * kL, 0.02 * kL], 16), bone);
     for (const ch of L.toes) if (ch.length) addW("footBones", "skeletal", taper([off(L.an, 0, -0.02, 0.015), L.f1.clone().lerp(ch[0], 0.4), ...ch], 0.0036 * kL, { segments: 20, radial: 6 }), bone);
+    }
+  }
+  if (body.legBones) {
+    const boneMat = mat("lowerLimbBones", { ...bone, vertexColors: true });
+    boneMat.vertexColors = true;
+    addLegBones(body.legBones, J, (organ, geo, mtl) => addW(organ, "skeletal", geo, mtl), boneMat);
   }
 
   // ---------------- Circulatory ----------------

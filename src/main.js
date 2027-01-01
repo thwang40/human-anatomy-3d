@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { buildAnatomy } from "./anatomy.js";
+import { decodeLegBones } from "./legbones.js";
 import { LANGS, UI, SYSTEMS, ORGANS, SYSTEM_ORGANS } from "./i18n.js";
 import { SYS_EXTRA, ORGAN_FACT, UI3 } from "./explain.js";
 import { systemInfo, systemText, organText } from "./narration.js";
@@ -165,15 +166,18 @@ const rim2 = new THREE.DirectionalLight(0xff9a8a, 0.7); rim2.position.set(2.0, 0
 
 // ---------- Load real body meshes (MakeHuman CC0) ----------
 const BASE = import.meta.env.BASE_URL;
-const [meta, indexBuf, maleBuf, femaleBuf] = await Promise.all([
+const [meta, indexBuf, maleBuf, femaleBuf, legBoneBuf] = await Promise.all([
   fetch(BASE + "models/body-meta.json").then((r) => r.json()),
   fetch(BASE + "models/body-index.bin").then((r) => r.arrayBuffer()),
   fetch(BASE + "models/body-male.bin").then((r) => r.arrayBuffer()),
   fetch(BASE + "models/body-female.bin").then((r) => r.arrayBuffer()),
+  fetch(BASE + "models/leg-foot-bones.bin").then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null),
 ]);
+let legBones = null;
+try { if (legBoneBuf) legBones = decodeLegBones(legBoneBuf); } catch (e) { console.warn("leg bones", e); }
 const BODIES = {
-  male: { pos: new Float32Array(maleBuf), index: new Uint32Array(indexBuf), J: meta.male.joints, sex: "male", height: meta.male.height },
-  female: { pos: new Float32Array(femaleBuf), index: new Uint32Array(indexBuf), J: meta.female.joints, sex: "female", height: meta.female.height },
+  male: { pos: new Float32Array(maleBuf), index: new Uint32Array(indexBuf), J: meta.male.joints, sex: "male", height: meta.male.height, legBones },
+  female: { pos: new Float32Array(femaleBuf), index: new Uint32Array(indexBuf), J: meta.female.joints, sex: "female", height: meta.female.height, legBones },
 };
 let A = null, allMeshes = [];
 const sim = new DigestSim();
