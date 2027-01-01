@@ -93,7 +93,7 @@ export class Stroke3D {
 
     // 5 labels spread cleanly so zero overlap on mobile (428x926) or desktop (1280x800)
     this.pts = {
-      brain: brain.clone().add(V(-0.085, 0.06, 0.06)),
+      brain: brain.clone().add(V(-0.085, 0.02, 0.06)),
       vessel: brain.clone().add(V(0.085, 0.02, 0.06)),
       carotid: carotid.clone().add(V(-0.08, -0.005, 0.05)),
       vertebral: vertebral.clone().add(V(0.095, -0.015, 0.05)),
@@ -124,8 +124,8 @@ export class Stroke3D {
     const mobile = window.innerWidth < 860;
     const c = this.C ? this.C.brain.clone().lerp(this.C.heart, 0.42) : V(0, 1.48, 0.02);
     if (this.A && this.A.root) this.A.root.localToWorld(c);
-    const tgt = c.clone().add(V(mobile ? 0.0 : 0.10, mobile ? -0.44 : -0.045, 0));
-    const dist = mobile ? (mini ? 1.05 : 1.72) : (mini ? 0.85 : 1.18);
+    const tgt = c.clone().add(V(mobile ? 0.0 : 0.10, mobile ? -0.35 : -0.045, 0));
+    const dist = mobile ? (mini ? 1.15 : 2.05) : (mini ? 0.85 : 1.18);
     return { pos: tgt.clone().add(V(0.0, 0.03, dist)), target: tgt };
   }
 

@@ -18,7 +18,7 @@ export function initStrokeVocab(getLang) {
   const defDeck = () => (lang() === "id" ? "id" : lang() === "ja" ? "ja" : "en");
 
   const panel = document.createElement("section");
-  panel.id = "stroke-vocab"; panel.className = "hv-panel"; panel.hidden = true; panel.setAttribute("aria-live", "polite");
+  panel.id = "stroke-vocab"; panel.hidden = true; panel.className = "vocab";
   document.body.appendChild(panel);
 
   const audio = new Audio(); audio.preload = "none"; applyRate(audio);
@@ -35,62 +35,62 @@ export function initStrokeVocab(getLang) {
     audio.src = import.meta.env.BASE_URL + "audio/" + dir + id + ".mp3" + (dir === "vocab-id/" || dir === "colloc-id/" ? "?v=pt1" : "");
     applyRate(audio); mark(id);
     audio.play().catch(() => {
-      if (!window.speechSynthesis) return;
+      mark(null);
+      if (!("speechSynthesis" in window)) return;
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      applyRate(u);
       u.lang = id.startsWith("stid-") ? "id-ID" : id.startsWith("stja-") ? "ja-JP" : "en-US";
-      u.onend = () => mark(null);
       speechSynthesis.speak(u);
     });
   }
 
-  function copyText(text, btn) {
-    const ok = () => { const o = btn.textContent; btn.textContent = "✓"; btn.classList.add("ok"); setTimeout(() => { btn.textContent = o; btn.classList.remove("ok"); }, 1100); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok).catch(() => {});
-    else { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch {} ta.remove(); }
+  function copyText(txt, btn) {
+    const done = () => { const old = btn.textContent; btn.textContent = "✓"; setTimeout(() => { btn.textContent = old; }, 900); };
+    const fb = () => { const ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (err) {} ta.remove(); done(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fb); else fb();
   }
 
+  const num = (n) => '<span class="hv-num">' + n + "</span>";
   function begStep(x, st) { x.dataset.step = String(st); const tr = x.querySelector(".vtr-en"), h = x.querySelector(".ven-hint"); if (tr) tr.hidden = st !== 2; if (h) h.hidden = st === 2; }
 
   function collocBlock(v, boldId) {
     const list = v.colloc || []; if (!list.length) return "";
     const rows = list.map((c) => {
-      const shown = v.deck === "id" ? boldId(c.text) : c.html;
-      return '<div class="vcol-row"><button class="vplay sm" data-play="' + c.key + '" data-text="' + esc(c.text) + '" title="' + u4("playSentence") + '" aria-label="' + u4("playSentence") + '">🔊</button>' +
-        '<div class="vcol-tx"><div class="vcol-ph">' + shown + '<span class="vcol-dom ' + c.dom + '">' + vt("dom_" + c.dom) + '</span></div><div class="vcol-en">' + esc(c.en) + '</div></div>' +
-        '<button class="vcopy" data-copy="' + esc(c.text) + '" title="' + u4("copy") + '" aria-label="' + u4("copy") + '">📋</button></div>';
+      const html = v.deck === "ja" ? c.html : boldId(c.html);
+      return '<div class="vcol-row"><button class="vplay sm" data-play="' + c.key + '" data-text="' + esc(c.text) + '" title="' + u4("playWord") + '" aria-label="' + u4("playWord") + '">🔊</button>' +
+        '<div class="vcol-main"><span class="vcol-ph" lang="' + v.deck + '">' + html + '</span><span class="vcol-tag t-' + esc(c.dom) + '">' + esc(c.dom) + '</span><div class="vcol-en" lang="en">' + esc(c.en) + "</div></div>" +
+        '<button class="vcopy" data-copy="' + esc(c.text) + '" title="' + vt("copy") + '" aria-label="' + vt("copy") + '">📋</button></div>';
     }).join("");
     return '<div class="vcol"><button class="vcol-btn" data-act="colloc" aria-expanded="false"><span class="vcol-sign">＋</span> ' + vt("colloc") + " (" + list.length + ')</button><div class="vcol-list" hidden>' + rows + "</div></div>";
   }
 
-  const num = (n) => '<span class="hv-num">' + n + "</span>";
-
   function begCard(v) {
-    const sl = v.key, boldId = (s) => esc(s).replace(new RegExp("\\b(" + reEsc(v.word) + "[a-z]*)", "gi"), "<b>$1</b>");
+    const sl = v.key, rv = revealAll, zhUI = lang() === "zh-TW";
+    const mean = zhUI ? v.zh : v.en + " · " + v.zh;
+    const boldId = (h) => (v.deck === "id" ? h.replace(new RegExp("(^|[^\\p{L}])(" + reEsc(v.word) + ")(?![\\p{L}])", "giu"), "$1<b>$2</b>") : h);
     return '<div class="vcard beg ' + v.deck + '" id="stvc-' + sl + '"><div class="vrow">' + num(v.num) + '<button class="vplay" data-play="' + sl + '-word" data-text="' + esc(v.word) + '" title="' + u4("playWord") + '" aria-label="' + u4("playWord") + '">🔊</button>' +
-      '<div class="vmeta"><span class="vword">' + v.html + '</span><span class="vipa">' + esc(v.sub) + '</span></div>' +
-      '<button class="vbtn" data-act="mean">' + u4(revealAll ? "hideMeaning" : "showMeaning") + '</button></div>' +
-      '<div class="vmean"' + (revealAll ? "" : " hidden") + '><span class="vtr-en">' + esc(v.en) + "</span></div>" +
+      '<span class="vmain"><b class="vword" lang="' + v.deck + '">' + v.html + '</b><span class="vipa">' + esc(v.sub) + "</span></span>" +
+      '<span class="vacts"><button class="vmean-btn" data-act="mean">' + u4(rv ? "hideMeaning" : "showMeaning") + "</button></span></div>" +
+      '<div class="vmean"' + (rv ? "" : " hidden") + ">" + esc(mean) + "</div>" +
       v.ex.map((e, i) => '<div class="vex"><button class="vplay sm" data-play="' + sl + "-ex" + (i + 1) + '" data-text="' + esc(e[0]) + '" title="' + u4("playSentence") + '" aria-label="' + u4("playSentence") + '">🔊</button>' +
-        '<div class="vex-body"><button class="vrev" data-act="reveal"' + (revealAll ? " hidden" : "") + ">" + u4("listenFirst") + "</button>" +
-        '<div class="vtext" data-act="step" data-step="' + (revealAll ? "2" : "1") + '"' + (revealAll ? "" : " hidden") + '><div class="ven-row"><div class="ven">' + (v.deck === "id" ? boldId(e[0]) : e[3]) + '</div><button class="vcopy" data-copy="' + esc(e[0]) + '" title="' + u4("copy") + '" aria-label="' + u4("copy") + '">📋</button></div><div class="ven-hint"' + (revealAll ? " hidden" : "") + ">" + u4("tapEn") + '</div><div class="vtr vtr-en"' + (revealAll ? "" : " hidden") + ">" + esc(e[2]) + "</div></div></div></div>").join("") +
+        '<div class="vex-body"><button class="vmask" data-act="reveal"' + (rv ? " hidden" : "") + ">" + u4("tapReveal") + "</button>" +
+        '<div class="vtext step"' + (rv ? "" : " hidden") + ' data-act="step" data-step="' + (rv ? 2 : 1) + '"><button class="vcopy" data-copy="' + esc(e[0]) + '" title="' + vt("copy") + '" aria-label="' + vt("copy") + '">📋</button><div class="ven" lang="' + v.deck + '">' + boldId(e[3]) + '</div><div class="vtr vtr-en" lang="en"' + (rv ? "" : " hidden") + ">" + esc(e[2]) + '</div><span class="ven-hint"' + (rv ? " hidden" : "") + ">EN ▸</span></div></div></div>").join("") +
       collocBlock(v, boldId) + "</div>";
   }
 
   function enCard(v) {
-    const sl = v.key, l = lang(), trI = { "zh-TW": 2, id: 3, ja: 4, fr: 5 }[l] ?? -1;
-    const mean = l === "en" ? esc(v.meaning.en) : (l === "zh-TW" ? esc(v.zh) + " — " + esc(v.meaning.en) : esc(v.meaning.en));
+    const sl = v.key, rv = revealAll, l = lang();
+    const trIdx = { en: 1, "zh-TW": 2, id: 3, ja: 4, fr: 5 }[l] ?? 1;
     return '<div class="vcard" id="stvc-' + sl + '"><div class="vrow">' + num(v.num) + '<button class="vplay" data-play="' + sl + '-word" data-text="' + esc(v.word) + '" title="' + u4("playWord") + '" aria-label="' + u4("playWord") + '">🔊</button>' +
-      '<div class="vmeta"><span class="vword">' + esc(v.word) + '</span><span class="vipa">' + esc(v.ipa) + " · " + esc(v.pos) + '</span></div>' +
-      '<button class="vbtn" data-act="mean">' + u4(revealAll ? "hideMeaning" : "showMeaning") + '</button></div>' +
-      '<div class="vmean"' + (revealAll ? "" : " hidden") + ">" + mean + "</div>" +
+      '<span class="vmain"><b class="vword">' + esc(v.word) + '</b><span class="vipa">' + esc(v.ipa) + " · " + esc(v.pos) + "</span></span>" +
+      '<span class="vacts"><button class="vmean-btn" data-act="mean">' + u4(rv ? "hideMeaning" : "showMeaning") + "</button></span></div>" +
+      '<div class="vmean"' + (rv ? "" : " hidden") + ">" + esc(l === "zh-TW" ? v.zh : v.meaning.en + " · " + v.zh) + "</div>" +
       v.ex.map((e, i) => {
-        const hi = esc(e[0]).replace(new RegExp("\\b(" + v.match + ")\\b", "gi"), "<b>$1</b>");
-        const tr = trI >= 0 && e[trI] ? '<div class="vtr">' + (l === "ja" ? rubyJa(e[trI]) : esc(e[trI])) + "</div>" : (e[1] ? '<div class="vtr">' + esc(e[1]) + "</div>" : "");
+        const en = esc(e[0]).replace(new RegExp("\\b(" + v.match + ")\\b", "gi"), "<b>$1</b>");
+        const tr = l === "en" ? "(" + esc(e[1]) + ")" : esc(e[trIdx]);
         return '<div class="vex"><button class="vplay sm" data-play="' + sl + "-ex" + (i + 1) + '" data-text="' + esc(e[0]) + '" title="' + u4("playSentence") + '" aria-label="' + u4("playSentence") + '">🔊</button>' +
-          '<div class="vex-body"><button class="vrev" data-act="reveal"' + (revealAll ? " hidden" : "") + ">" + u4("listenFirst") + "</button>" +
-          '<div class="vtext" data-act="hide"' + (revealAll ? "" : " hidden") + '><div class="ven-row"><div class="ven">' + hi + '</div><button class="vcopy" data-copy="' + esc(e[0]) + '" title="' + u4("copy") + '" aria-label="' + u4("copy") + '">📋</button></div>' + tr + "</div></div></div>";
+          '<div class="vex-body"><button class="vmask" data-act="reveal"' + (rv ? " hidden" : "") + ">" + u4("tapReveal") + "</button>" +
+          '<div class="vtext"' + (rv ? "" : " hidden") + ' data-act="hide"><button class="vcopy" data-copy="' + esc(e[0]) + '" title="' + vt("copy") + '" aria-label="' + vt("copy") + '">📋</button><div class="ven">' + en + '</div><div class="vtr">' + tr + "</div></div></div></div>";
       }).join("") + "</div>";
   }
 
