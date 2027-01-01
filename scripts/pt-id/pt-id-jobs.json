@@ -19707,5 +19707,826 @@
     "cat": "tinnitus vocab collocations (tnid-*-c*)",
     "cue": false,
     "voice": 3
+  },
+  {
+    "out": "eye/id/s01",
+    "segs": [
+      "1. Mata kayak kamera: gimana cahaya jadi gambar",
+      "Mata kita mirip banget sama kamera.",
+      "Cahaya masuk lewat kornea yang bening, melewati iris dan pupil, lalu difokusin sama lensa ke retina di belakang kayak sensor kamera.",
+      "Di tengah retina ada makula buat lihat paling tajam, lalu saraf optik kirim gambar ke otak kayak kabel data."
+    ],
+    "cat": "eye narration (eye/id/s*)",
+    "cue": true,
+    "voice": 0
+  },
+  {
+    "out": "eye/id/s02",
+    "segs": [
+      "2. Cairan mata dan saluran buangnya: asal tekanan mata",
+      "Di bagian depan mata ada cairan mata bening yang terus mengalir buat kasih nutrisi, lalu keluar lewat saluran buang kecil, persis kayak air di wastafel.",
+      "Tekanan mata normal itu sekitar 10 sampai 21 mmHg.",
+      "Kalau salurannya mampet, tekanan naik dan bisa nekan saraf optik di belakang."
+    ],
+    "cat": "eye narration (eye/id/s*)",
+    "cue": true,
+    "voice": 1
+  },
+  {
+    "out": "eye/id/s03",
+    "segs": [
+      "3. Tengah buat detail, samping buat luas: makula vs tepi",
+      "Penglihatan kita punya dua tugas.",
+      "Makula yang kecil ngurus penglihatan tengah buat baca tulisan, kenal wajah, dan lihat warna jelas.",
+      "Retina di pinggir ngurus penglihatan samping biar kita sadar ada mobil atau tangga.",
+      "Glaukoma biasanya ganggu pinggir dulu, sedangkan makula bikin tengah jadi kabur."
+    ],
+    "cat": "eye narration (eye/id/s*)",
+    "cue": true,
+    "voice": 2
+  },
+  {
+    "out": "eye/id/s04",
+    "segs": [
+      "4. Glaukoma sudut terbuka: pencuri penglihatan yang diam-diam",
+      "Jenis paling sering itu glaukoma sudut terbuka.",
+      "Penyakit ini pelan-pelan rusak saraf optik tanpa rasa sakit, bikin penglihatan samping makin sempit kayak ngintip dari terowongan.",
+      "Karena otak pinter banget nutupin bagian yang hilang, banyak orang nggak sadar sampai kerusakannya udah lumayan parah."
+    ],
+    "cat": "eye narration (eye/id/s*)",
+    "cue": true,
+    "voice": 3
+  },
+  {
+    "out": "eye/id/s05",
+    "segs": [
+      "5. Glaukoma akut sudut tertutup: kondisi darurat, langsung ke IGD",
+      "Kalau saluran buang mata mendadak ketutup rapat, tekanan langsung melonjak tinggi.",
+      "Tandanya nyeri mata hebat mendadak, mata merah, pandangan kabur ada lingkaran pelangi di sekitar lampu, sakit kepala, mual dan muntah.",
+      "Sering dikira migrain atau masuk angin, padahal harus langsung ke IGD.",
+      "Risiko lebih tinggi pada orang Asia Timur dan rabun dekat tinggi."
+    ],
+    "cat": "eye narration (eye/id/s*)",
+    "cue": true,
+    "voice": 0
+  },
+  {
+    "out": "eye/id/s06",
+    "segs": [
+      "6. Siapa yang berisiko? Tekanan normal juga tetap bisa kena",
+      "Tekanan mata normal belum tentu aman!",
+      "Di Asia termasuk Taiwan, glaukoma tekanan normal sering banget terjadi, jadi saraf optik tetap bisa rusak walau angkanya normal.",
+      "Faktor risiko utamanya: umur di atas 40 tahun, riwayat keluarga, minus tinggi, pakai obat tetes steroid lama, dan diabetes."
+    ],
+    "cat": "eye narration (eye/id/s*)",
+    "cue": true,
+    "voice": 1
+  },
+  {
+    "out": "eye/id/s07",
+    "segs": [
+      "7. Makula kering vs basah: bagian tengah jadi bergelombang",
+      "Degenerasi makula (AMD) bikin bagian tengah kabur tapi pandangan samping tetap utuh.",
+      "Sekitar 85 sampai 90 persen itu AMD kering yang jalan pelan karena endapan drusen.",
+      "AMD basah tumbuh pembuluh darah bocor di bawah makula dan bisa bikin tengah cepat rusak: garis lurus jadi bergelombang, warna pudar, atau ada bercak gelap di tengah wajah."
+    ],
+    "cat": "eye narration (eye/id/s*)",
+    "cue": true,
+    "voice": 2
+  },
+  {
+    "out": "eye/id/s08",
+    "segs": [
+      "8. Tes kotak Amsler: cek mata sendiri di rumah tiap minggu",
+      "Tiap minggu cek mata pakai kotak Amsler dari jarak baca biasa, pakai kacamata baca kalau biasa pakai.",
+      "Tutup satu mata, fokus lihat titik tengah, habis itu ganti mata sebelahnya.",
+      "Kalau garis lurus kelihatan bergelombang, putus, kabur, atau ada kotak yang gelap, segera periksa ke dokter mata."
+    ],
+    "cat": "eye narration (eye/id/s*)",
+    "cue": true,
+    "voice": 3
+  },
+  {
+    "out": "eye/id/s09",
+    "segs": [
+      "9. Gula darah dan retina: jaga mata dengan cek tahunan",
+      "Gula darah tinggi yang lama bisa merusak pembuluh darah halus di retina, namanya retinopati diabetik.",
+      "Sama kayak glaukoma, awalnya sering nggak ada gejala sama sekali.",
+      "Makanya penting cek mata dilatasi setahun sekali biar dokter bisa lihat kebocoran sejak dini, sambil tetap jaga gula darah dan tekanan darah stabil."
+    ],
+    "cat": "eye narration (eye/id/s*)",
+    "cue": true,
+    "voice": 0
+  },
+  {
+    "out": "eye/id/s10",
+    "segs": [
+      "10. Empat tes mata penting dan kapan harus periksa",
+      "Pemeriksaan mata lengkap biasanya cek empat hal: tekanan mata, bentuk saraf optik lewat cek mata dilatasi, tes lapang pandang buat lihat sisi pinggir, dan scan OCT yang foto lapisan retina dalam hitungan detik.",
+      "Habis umur 40 tahun, periksa tiap 1 sampai 2 tahun, atau lebih awal kalau punya faktor risiko."
+    ],
+    "cat": "eye narration (eye/id/s*)",
+    "cue": true,
+    "voice": 1
+  },
+  {
+    "out": "eye/id/s11",
+    "segs": [
+      "11. Pengobatan modern: jaga penglihatan yang masih ada",
+      "Penglihatan yang udah hilang nggak bisa balik lagi, jadi deteksi dini dan pengobatan rutin itu penting banget biar nggak makin parah.",
+      "Glaukoma ditangani pakai obat tetes mata harian yang nggak boleh bolong, laser seperti SLT atau iridotomi, atau operasi.",
+      "Untuk AMD basah, dokter kasih suntikan anti-VEGF di mata secara berkala, makin cepat mulai makin bagus hasilnya."
+    ],
+    "cat": "eye narration (eye/id/s*)",
+    "cue": true,
+    "voice": 2
+  },
+  {
+    "out": "eye/id/s12",
+    "segs": [
+      "12. Kebiasaan harian biar mata tetap sehat",
+      "Berhenti merokok adalah langkah terbesar yang bisa kita kontrol buat cegah AMD.",
+      "Makan banyak sayur hijau tua yang kaya lutein dan ikan, pakai kacamata anti UV, jaga gula darah dan tekanan darah, serta jangan bolong pakai obat tetes.",
+      "Suplemen AREDS2 cuma bantu AMD sedang sampai lanjut atas saran dokter, bukan buat semua orang.",
+      "Aturan 20-20-20 saat lihat layar bagus buat mata nyaman, tapi bukan buat cegah glaukoma atau AMD."
+    ],
+    "cat": "eye narration (eye/id/s*)",
+    "cue": true,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/eyid-01-word",
+    "segs": [
+      "mata"
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/eyid-01-ex1",
+    "segs": [
+      "Jaga kesehatan mata sejak muda biar penglihatan awet."
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/eyid-02-word",
+    "segs": [
+      "melihat"
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/eyid-02-ex1",
+    "segs": [
+      "Coba tutup satu mata buat melihat titik di tengah."
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/eyid-03-word",
+    "segs": [
+      "jelas"
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/eyid-03-ex1",
+    "segs": [
+      "Makula bikin kita bisa melihat tulisan kecil dengan jelas."
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/eyid-04-word",
+    "segs": [
+      "kabur"
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/eyid-04-ex1",
+    "segs": [
+      "Kalau pandangan tengah mendadak kabur, langsung cek ke dokter."
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/eyid-05-word",
+    "segs": [
+      "gelap"
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/eyid-05-ex1",
+    "segs": [
+      "Ada bercak gelap di tengah halaman pas baca koran."
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/eyid-06-word",
+    "segs": [
+      "cahaya"
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/eyid-06-ex1",
+    "segs": [
+      "Cahaya masuk lewat kornea lalu jatuh tepat di retina."
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/eyid-07-word",
+    "segs": [
+      "kacamata"
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/eyid-07-ex1",
+    "segs": [
+      "Pakai kacamata hitam anti UV pas jalan di luar siang hari."
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/eyid-08-word",
+    "segs": [
+      "tekanan mata"
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/eyid-08-ex1",
+    "segs": [
+      "Tekanan mata yang tinggi bisa pelan-pelan nekan saraf optik."
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/eyid-09-word",
+    "segs": [
+      "obat tetes mata"
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/eyid-09-ex1",
+    "segs": [
+      "Pakai obat tetes mata tiap hari biar tekanan tetap stabil."
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/eyid-10-word",
+    "segs": [
+      "garis lurus"
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/eyid-10-ex1",
+    "segs": [
+      "Di kotak Amsler, semua garis lurus harus tetap kelihatan rapi."
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/eyid-11-word",
+    "segs": [
+      "bergelombang"
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/eyid-11-ex1",
+    "segs": [
+      "Kalau garis lurus kelihatan bergelombang, segera periksa makula."
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/eyid-12-word",
+    "segs": [
+      "periksa mata"
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/eyid-12-ex1",
+    "segs": [
+      "Habis umur 40 tahun, bagus banget periksa mata tiap satu sampai dua tahun."
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/eyid-13-word",
+    "segs": [
+      "dokter mata"
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/eyid-13-ex1",
+    "segs": [
+      "Tanya dokter mata dulu sebelum minum suplemen mata."
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/eyid-14-word",
+    "segs": [
+      "berhenti merokok"
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/eyid-14-ex1",
+    "segs": [
+      "Berhenti merokok bantu banget nurunin risiko penyakit makula."
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/eyid-15-word",
+    "segs": [
+      "sayur hijau"
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/eyid-15-ex1",
+    "segs": [
+      "Makan sayur hijau tua kayak bayam bagus buat kesehatan retina."
+    ],
+    "cat": "eye vocab (eyid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/eyid-01-c1",
+    "segs": [
+      "mata kanan"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/eyid-01-c2",
+    "segs": [
+      "mata kiri"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/eyid-01-c3",
+    "segs": [
+      "mata merah"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/eyid-02-c1",
+    "segs": [
+      "melihat jelas"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/eyid-02-c2",
+    "segs": [
+      "melihat jauh"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/eyid-02-c3",
+    "segs": [
+      "melihat dekat"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/eyid-03-c1",
+    "segs": [
+      "tulisan jelas"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/eyid-03-c2",
+    "segs": [
+      "gambar jelas"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/eyid-03-c3",
+    "segs": [
+      "warna jelas"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/eyid-04-c1",
+    "segs": [
+      "pandangan kabur"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/eyid-04-c2",
+    "segs": [
+      "agak kabur"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/eyid-04-c3",
+    "segs": [
+      "tengah kabur"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/eyid-05-c1",
+    "segs": [
+      "bercak gelap"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/eyid-05-c2",
+    "segs": [
+      "ruang gelap"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/eyid-05-c3",
+    "segs": [
+      "warna gelap"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/eyid-06-c1",
+    "segs": [
+      "cahaya terang"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/eyid-06-c2",
+    "segs": [
+      "cahaya lampu"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/eyid-06-c3",
+    "segs": [
+      "cahaya matahari"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/eyid-07-c1",
+    "segs": [
+      "kacamata baca"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/eyid-07-c2",
+    "segs": [
+      "kacamata hitam"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/eyid-07-c3",
+    "segs": [
+      "pakai kacamata"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/eyid-08-c1",
+    "segs": [
+      "tekanan mata tinggi"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/eyid-08-c2",
+    "segs": [
+      "tekanan mata normal"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/eyid-08-c3",
+    "segs": [
+      "cek tekanan mata"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/eyid-09-c1",
+    "segs": [
+      "pakai obat tetes mata"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/eyid-09-c2",
+    "segs": [
+      "obat tetes mata rutin"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/eyid-09-c3",
+    "segs": [
+      "bawa obat tetes mata"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/eyid-10-c1",
+    "segs": [
+      "garis lurus rapi"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/eyid-10-c2",
+    "segs": [
+      "lihat garis lurus"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/eyid-10-c3",
+    "segs": [
+      "cek garis lurus"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/eyid-11-c1",
+    "segs": [
+      "garis bergelombang"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/eyid-11-c2",
+    "segs": [
+      "kelihatan bergelombang"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/eyid-11-c3",
+    "segs": [
+      "mulai bergelombang"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/eyid-12-c1",
+    "segs": [
+      "periksa mata rutin"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/eyid-12-c2",
+    "segs": [
+      "periksa mata tahunan"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/eyid-12-c3",
+    "segs": [
+      "mau periksa mata"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/eyid-13-c1",
+    "segs": [
+      "ke dokter mata"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/eyid-13-c2",
+    "segs": [
+      "tanya dokter mata"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/eyid-13-c3",
+    "segs": [
+      "jadwal dokter mata"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/eyid-14-c1",
+    "segs": [
+      "mulai berhenti merokok"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/eyid-14-c2",
+    "segs": [
+      "bisa berhenti merokok"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/eyid-14-c3",
+    "segs": [
+      "niat berhenti merokok"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/eyid-15-c1",
+    "segs": [
+      "makan sayur hijau"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/eyid-15-c2",
+    "segs": [
+      "sayur hijau segar"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/eyid-15-c3",
+    "segs": [
+      "sayur hijau tua"
+    ],
+    "cat": "eye vocab collocations (eyid-*-c*)",
+    "cue": false,
+    "voice": 2
   }
 ]
