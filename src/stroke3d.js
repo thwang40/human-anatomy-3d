@@ -124,7 +124,7 @@ export class Stroke3D {
     const mobile = window.innerWidth < 860;
     const c = this.C ? this.C.brain.clone().lerp(this.C.heart, 0.42) : V(0, 1.48, 0.02);
     if (this.A && this.A.root) this.A.root.localToWorld(c);
-    const tgt = c.clone().add(V(mobile ? 0.0 : 0.10, mobile ? -0.35 : -0.045, 0));
+    const tgt = c.clone().add(V(mobile ? 0.0 : 0.10, mobile ? -0.56 : -0.045, 0));
     const dist = mobile ? (mini ? 1.15 : 2.05) : (mini ? 0.85 : 1.18);
     return { pos: tgt.clone().add(V(0.0, 0.03, dist)), target: tgt };
   }
