@@ -24,9 +24,13 @@ const T = {
   notJ: { "zh-TW": "只有黃指甲，通常不是黃疸", en: "Yellow nails alone ≠ jaundice", id: "Kuku kuning saja ≠ penyakit kuning", ja: "爪だけ黄色 ≠ 黄疸", fr: "Ongles jaunes seuls ≠ jaunisse" },
   eyes: { "zh-TW": "白天看眼白", en: "Eye whites in daylight", id: "Putih mata di siang", ja: "昼の光で白目", fr: "Blanc des yeux, jour" },
   carot: { "zh-TW": "紅蘿蔔：手掌黃，眼白不黃", en: "Carrots: palms yellow, eyes not", id: "Wortel: telapak kuning, mata tidak", ja: "にんじん：手のひら黄、白目は違う", fr: "Carottes : paumes oui, yeux non" },
-  before: { "zh-TW": "肝前：紅血球拆太快", en: "Before liver: cells break fast", id: "Sebelum hati: sel pecah cepat", ja: "肝の前：分解が速い", fr: "Avant : destruction rapide" },
-  inL: { "zh-TW": "肝內：肝炎、酒、脂肪肝", en: "In liver: hepatitis, alcohol, fat", id: "Di hati: hepatitis, alkohol, lemak", ja: "肝：肝炎・酒・脂肪肝", fr: "Foie : hépatite, alcool" },
-  after: { "zh-TW": "肝後：結石或腫瘤堵住", en: "After liver: stone or tumour", id: "Sesudah hati: batu atau tumor", ja: "肝のあと：結石・腫瘍", fr: "Après : calcul ou tumeur" },
+  threeTitle: { "zh-TW": "黃疸的三個位置", en: "Three places jaundice starts", id: "Tiga lokasi asal penyakit kuning", ja: "黄疸の三つの場所", fr: "Les trois origines de la jaunisse" },
+  beforeH: { "zh-TW": "肝前", en: "Before liver", id: "Sebelum hati", ja: "肝の前", fr: "Avant le foie" },
+  beforeC: { "zh-TW": "紅血球拆太快", en: "Red cells break down too fast", id: "Sel darah merah pecah terlalu cepat", ja: "赤血球の分解が速すぎる", fr: "Destruction trop rapide des globules" },
+  inH: { "zh-TW": "肝內", en: "In the liver", id: "Di dalam hati", ja: "肝の中", fr: "Dans le foie" },
+  inC: { "zh-TW": "肝炎、酒、脂肪肝", en: "Hepatitis, alcohol, fatty liver", id: "Hepatitis, alkohol, perlemakan hati", ja: "肝炎・酒・脂肪肝", fr: "Hépatite, alcool, foie gras" },
+  afterH: { "zh-TW": "肝後", en: "After liver", id: "Sesudah hati", ja: "肝のあと", fr: "Après le foie" },
+  afterC: { "zh-TW": "結石或腫瘤堵住", en: "Stone or tumour blocks the duct", id: "Batu empedu atau tumor menyumbat", ja: "結石や腫瘍が詰まらせる", fr: "Un calcul ou une tumeur bloque" },
   tea: { "zh-TW": "茶色尿", en: "Tea-coloured urine", id: "Urine warna teh", ja: "茶色い尿", fr: "Urine thé" },
   clay: { "zh-TW": "灰白大便", en: "Pale / clay stool", id: "Tinja pucat", ja: "白い便", fr: "Selles pâles" },
   itch: { "zh-TW": "皮膚癢", en: "Itchy skin", id: "Kulit gatal", ja: "皮膚のかゆみ", fr: "Peau qui gratte" },
@@ -45,6 +49,8 @@ const CSS = `<style>
 .yellow-svg{width:100%;height:auto;display:block;font-family:system-ui,sans-serif}
 .yellow-svg text{fill:#fef3c7;font-size:12px}
 .yellow-svg .ttl{font-size:14px;font-weight:700;fill:#fde68a}
+.yellow-svg .boxh{font-size:15px;font-weight:700;fill:#fde68a}
+.yellow-svg .boxc{font-size:11px;fill:#fff7ed}
 .yellow-svg .flow{stroke:#facc15;stroke-width:3;fill:none;stroke-dasharray:8 6;animation:ylflow 1.6s linear infinite}
 .yellow-svg .pulse{animation:ylpulse 1.8s ease-in-out infinite}
 .yellow-svg .bob{animation:ylbob 2.2s ease-in-out infinite}
@@ -56,6 +62,161 @@ const CSS = `<style>
 function tx(key, lang) {
   const row = T[key] || {};
   return row[lang] || row.en || key;
+}
+
+
+// Allowed text areas, in the same order as the <text> elements: [centerX, centerY, width, height].
+const FIT = {
+  rbc_break: [[190, 18, 364, 28], [78, 150, 150, 44], [286, 150, 172, 44]],
+  liver_bile: [[190, 16, 364, 26], [70, 78, 78, 34], [150, 144, 140, 22], [214, 76, 98, 34], [312, 104, 66, 32], [110, 168, 152, 26], [270, 168, 156, 26]],
+  jam: [[190, 20, 364, 32], [190, 123, 364, 28]],
+  nail_causes: [[190, 20, 364, 32], ...[49, 121, 193, 265, 337].map((x) => [x, 152, 66, 50])],
+  yns: [[190, 22, 364, 36], [78, 161, 140, 34], [250, 96, 118, 48]],
+  nail_doctor: [[190, 22, 364, 36], [264, 96, 214, 90]],
+  eyes_carotene: [[190, 20, 364, 32], [94, 153, 164, 50], [281, 153, 190, 50]],
+  three_types: [[190, 17, 364, 28], [68, 68, 96, 36], [68, 114, 96, 56], [190, 68, 96, 36], [190, 114, 96, 56], [312, 68, 96, 36], [312, 114, 96, 56]],
+  warnings: [[190, 17, 364, 28], [70, 68, 96, 44], [190, 68, 96, 44], [310, 68, 96, 44], [190, 132, 364, 44]],
+  tests: [[190, 20, 364, 32], [74, 90, 88, 66], [190, 90, 88, 66], [306, 90, 88, 66]],
+  hepatitis: [[190, 24, 364, 38], [120, 100, 56, 50], [230, 100, 56, 50], [190, 160, 364, 34]],
+  er_tips: [[190, 24, 364, 38], [190, 75, 302, 38], [190, 135, 302, 38]],
+};
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+let measureCtx = null;
+
+function tokenize(str) {
+  const cjk = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}、。：・＋／，]/u;
+  const closing = /[、。，．：・！？）」』】,.;:!?)]/u;
+  const out = [];
+  let latin = "", space = false;
+  const flush = () => {
+    if (latin) { out.push({ s: latin, space }); latin = ""; space = false; }
+  };
+  for (const ch of Array.from(str.trim())) {
+    if (/\s/u.test(ch)) { flush(); space = true; continue; }
+    if (closing.test(ch)) {
+      if (latin) latin += ch;
+      else if (out.length) out[out.length - 1].s += ch;
+      else latin += ch;
+      continue;
+    }
+    if (cjk.test(ch)) {
+      flush();
+      out.push({ s: ch, space });
+      space = false;
+    } else latin += ch;
+  }
+  flush();
+  return out;
+}
+
+function joinTokens(tokens, a, b) {
+  let s = "";
+  for (let i = a; i < b; i++) s += (i > a && tokens[i].space ? " " : "") + tokens[i].s;
+  return s;
+}
+
+function wrap(tokens, width, measure) {
+  const m = tokens.length;
+  if (!m) return [""];
+  let n = 1, start = 0;
+  for (let i = 0; i < m; i++) {
+    if (measure(tokens[i].s) > width) return null;
+    if (i > start && measure(joinTokens(tokens, start, i + 1)) > width) {
+      n++;
+      start = i;
+    }
+  }
+  if (n === 1) return [joinTokens(tokens, 0, m)];
+
+  // Balance the lines while keeping the minimum number of lines.
+  const dp = Array.from({ length: n + 1 }, () => Array(m + 1).fill(Infinity));
+  const prev = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
+  dp[0][0] = 0;
+  for (let k = 1; k <= n; k++) {
+    for (let j = k; j <= m; j++) {
+      for (let i = k - 1; i < j; i++) {
+        if (!Number.isFinite(dp[k - 1][i])) continue;
+        const w = measure(joinTokens(tokens, i, j));
+        if (w > width) continue;
+        const cost = dp[k - 1][i] + (width - w) ** 2;
+        if (cost < dp[k][j]) { dp[k][j] = cost; prev[k][j] = i; }
+      }
+    }
+  }
+  const result = [];
+  let end = m;
+  for (let k = n; k >= 1; k--) {
+    const i = prev[k][end];
+    result.unshift(joinTokens(tokens, i, end));
+    end = i;
+  }
+  return result;
+}
+
+// Wrap and, only if needed, reduce SVG text after the diagram is mounted.
+export function fitYellowSvg(root) {
+  if (!root) return;
+  if (!measureCtx) measureCtx = document.createElement("canvas").getContext("2d");
+  for (const el of root.querySelectorAll(".yellow-svg text[data-fit]")) {
+    if (el.dataset.full == null) {
+      el.dataset.full = el.textContent;
+      el.dataset.ox = el.getAttribute("x");
+      el.dataset.oy = el.getAttribute("y");
+    }
+    const [cx, cy, w, h] = el.dataset.fit.split(",").map(Number);
+    const full = el.dataset.full;
+    el.style.fontSize = "";
+    el.textContent = full;
+    el.setAttribute("x", el.dataset.ox);
+    el.setAttribute("y", el.dataset.oy);
+    const cs = getComputedStyle(el);
+    const base = parseFloat(cs.fontSize) || 12;
+    const family = cs.fontFamily || "system-ui, sans-serif";
+    const weight = cs.fontWeight || "400";
+    const tokens = tokenize(full);
+    const setFont = (size) => { measureCtx.font = weight + " " + size + "px " + family; };
+    const measure = (s) => measureCtx.measureText(s).width * 1.03;
+
+    setFont(base);
+    const fullWidth = measure(full);
+    const ox = Number(el.dataset.ox);
+    const forced = el.classList.contains("boxh") || el.classList.contains("boxc");
+    if (!forced && fullWidth <= w && ox - fullWidth / 2 >= cx - w / 2 - 0.5 && ox + fullWidth / 2 <= cx + w / 2 + 0.5) continue;
+
+    let chosen = null;
+    if (el.classList.contains("boxh")) {
+      for (let size = base; size >= 12.5; size -= 0.5) {
+        setFont(size);
+        if (measure(full) <= w) {
+          chosen = { size, lines: [full], lineHeight: size * 1.18 };
+          break;
+        }
+      }
+    }
+    for (let size = base; !chosen && size >= 6; size -= 0.5) {
+      setFont(size);
+      const lines = wrap(tokens, w, measure);
+      if (!lines) continue;
+      const lineHeight = size * 1.18;
+      const total = size * 1.2 + (lines.length - 1) * lineHeight;
+      if (total <= h) { chosen = { size, lines, lineHeight }; break; }
+    }
+    if (!chosen) chosen = { size: 6, lines: [full], lineHeight: 7 };
+    const { size, lines, lineHeight } = chosen;
+    el.style.fontSize = size + "px";
+    el.setAttribute("x", cx);
+    el.textContent = "";
+    const first = cy - ((lines.length - 1) * lineHeight) / 2 + size * 0.35;
+    el.setAttribute("y", first.toFixed(2));
+    lines.forEach((line, i) => {
+      const ts = document.createElementNS(SVG_NS, "tspan");
+      ts.setAttribute("x", cx);
+      ts.setAttribute("y", (first + i * lineHeight).toFixed(2));
+      ts.textContent = line;
+      el.appendChild(ts);
+    });
+  }
 }
 
 export function yellowSvg(key, lang) {
@@ -120,14 +281,12 @@ export function yellowSvg(key, lang) {
       <text x="110" y="150" text-anchor="middle">${t("eyes")}</text>
       <text x="270" y="150" text-anchor="middle" font-size="10">${t("carot")}</text>`;
   } else if (key === "three_types") {
-    body = `
-      <text x="190" y="20" text-anchor="middle" class="ttl">${t("liver")}</text>
-      <rect x="12" y="40" width="112" height="110" rx="10" fill="#3f2a0a" stroke="#facc15"/>
-      <text x="68" y="96" text-anchor="middle" font-size="11">${t("before")}</text>
-      <rect x="134" y="40" width="112" height="110" rx="10" fill="#3f2a0a" stroke="#f59e0b"/>
-      <text x="190" y="96" text-anchor="middle" font-size="11">${t("inL")}</text>
-      <rect x="256" y="40" width="112" height="110" rx="10" fill="#3f2a0a" stroke="#fb923c"/>
-      <text x="312" y="96" text-anchor="middle" font-size="11">${t("after")}</text>`;
+    body = '<text x="190" y="20" text-anchor="middle" class="ttl">' + t("threeTitle") + '</text>' +
+      [["before", 12, "#facc15"], ["in", 134, "#f59e0b"], ["after", 256, "#fb923c"]].map(([k, x, color]) =>
+        '<rect x="' + x + '" y="40" width="112" height="122" rx="10" fill="#3f2a0a" stroke="' + color + '"/>' +
+        '<text x="' + (x + 56) + '" y="72" text-anchor="middle" class="boxh">' + t(k + "H") + '</text>' +
+        '<text x="' + (x + 56) + '" y="108" text-anchor="middle" class="boxc">' + t(k + "C") + '</text>'
+      ).join("");
   } else if (key === "warnings") {
     body = `
       <text x="190" y="20" text-anchor="middle" class="ttl">${t("painless")}</text>
@@ -163,5 +322,8 @@ export function yellowSvg(key, lang) {
       <rect x="30" y="112" width="320" height="46" rx="10" fill="#713f12"/>
       <text x="190" y="140" text-anchor="middle" font-size="11">${t("tips")}</text>`;
   }
+  const fits = FIT[key] || FIT.er_tips;
+  let index = 0;
+  body = body.replace(/<text /g, () => '<text data-fit="' + fits[index++].join(",") + '" ');
   return `<svg class="yellow-svg" viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg" role="img">${CSS}${body}</svg>`;
 }

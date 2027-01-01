@@ -1,6 +1,6 @@
 // Glaucoma & Macular Degeneration: step-by-step animated explainer.
 import { YELLOW_UI, YELLOW_STEPS } from "./yellow_data.js";
-import { yellowSvg } from "./yellow_svg.js";
+import { yellowSvg, fitYellowSvg } from "./yellow_svg.js";
 import { splitSentences } from "./narrseg.js";
 import { plainJa, rubyJa } from "./vocab_beg.js";
 import { applyRate, mountSpeed, localizeSpeed } from "./speech_speed.js";
@@ -36,6 +36,11 @@ export function initYellow(ctx) {
       '<div class="hm-ctrl"><button class="hm-btn" data-c="prev"' + (step ? "" : " disabled") + ">◀ " + ui("prev") + "</button>" +
       '<button class="hm-btn main" data-c="play">' + (playing ? "⏸ " + ui("pause") : "▶ " + ui("play")) + "</button>" +
       '<button class="hm-btn" data-c="next"' + (step < n - 1 ? "" : " disabled") + ">" + ui("next") + ' ▶</button><span class="yellow-spd-slot"></span></div>';
+    fitYellowSvg(root);
+    if (document.fonts && document.fonts.status !== "loaded") {
+      const svg = root.querySelector(".yellow-svg");
+      document.fonts.ready.then(() => { if (svg && svg.isConnected) fitYellowSvg(root); });
+    }
     mountSpeed(root.querySelector(".yellow-spd-slot"));
   }
 
