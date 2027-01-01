@@ -1437,7 +1437,7 @@ document.addEventListener("click", (e) => { if (foot.info().active && e.target.c
 initFootVocab(() => lang);
 
 // ---------- understanding tinnitus topic ----------
-const TINNITUS_KEYS = ["brain", "skull", "nerves"];
+const TINNITUS_KEYS = ["skin", "skull", "cerebrum", "cerebellum", "brainstem"];
 function tinnitusFocus3D() {
   for (const k of TINNITUS_KEYS) if (ORGANS[k]) { state.organ[k] = true; state.sys[ORGANS[k].system] = true; }
   isolateSet(TINNITUS_KEYS, "tinnitus");
