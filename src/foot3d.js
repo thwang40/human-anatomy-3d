@@ -40,6 +40,75 @@ function rightFootBounds(A) {
   return { minX, maxX, minY, maxY, minZ, maxZ };
 }
 
+function rightToeTips(A) {
+  const toes = [];
+  A?.root?.updateMatrixWorld(true);
+  for (const m of A?.organMeshes?.footBones || []) {
+    const pos = m.geometry?.attributes?.position;
+    // Toe bones: 20 segments, radial 6, with start and end caps.
+    if (!pos || pos.count !== 163) continue;
+    const local = (i) => {
+      const v = new THREE.Vector3().fromBufferAttribute(pos, i);
+      m.localToWorld(v);
+      return A.root.worldToLocal(v);
+    };
+    const ring = (i) => {
+      const c = V(0, 0, 0);
+      for (let j = 0; j < 6; j++) c.add(local(i * 7 + j));
+      return c.multiplyScalar(1 / 6);
+    };
+    const end = ring(20), prev = ring(17);
+    if (end.x >= 0) continue;
+    toes.push({ end, prev, radius: end.distanceTo(local(20 * 7)) });
+  }
+  return toes.sort((a, b) => b.end.x - a.end.x); // medial big toe first
+}
+
+// Thin, rounded nail plate conforming to the rounded dorsal surface of a toe.
+// t = 0 at the cuticle; t = 1 at the free edge.
+function nailPlate(spec, thickness, t0 = 0, t1 = 1, lift = 0) {
+  const nu = 20, nv = 32;
+  const positions = [], indices = [];
+  const row = nu + 1, layer = (nv + 1) * row;
+  for (let side = 0; side < 2; side++) {
+    for (let j = 0; j <= nv; j++) {
+      const t = t0 + (t1 - t0) * j / nv;
+      const q = 2 * t - 1;
+      const n = q < 0 ? 2.7 : 3.8;
+      const half = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(q), n)), 1 / n);
+      const z = spec.z0 + (spec.z1 - spec.z0) * t;
+      for (let i = 0; i <= nu; i++) {
+        const u = -1 + 2 * i / nu;
+        const x = u * spec.hw * half * (0.90 + 0.10 * t);
+        const qv = 1 - (x / spec.rx) ** 2 - (z / spec.rz) ** 2;
+        const y = spec.ry * Math.sqrt(Math.max(0, qv));
+        const edge = Math.max(0, 1 - u * u) * Math.sin(Math.PI * t);
+        const th = thickness * (0.55 + 0.45 * Math.sqrt(edge));
+        positions.push(x, y + 0.00012 + lift + (side === 0 ? th : 0), z);
+      }
+    }
+  }
+  for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
+    const a = j * row + i, b = a + 1, c = a + row, d = c + 1;
+    indices.push(a, c, b, b, c, d);
+    indices.push(layer + a, layer + b, layer + c, layer + b, layer + d, layer + c);
+  }
+  const perimeter = [];
+  for (let i = 0; i <= nu; i++) perimeter.push(i);
+  for (let j = 1; j <= nv; j++) perimeter.push(j * row + nu);
+  for (let i = nu - 1; i >= 0; i--) perimeter.push(nv * row + i);
+  for (let j = nv - 1; j >= 0; j--) perimeter.push(j * row);
+  for (let k = 0; k < perimeter.length - 1; k++) {
+    const a = perimeter[k], b = perimeter[k + 1];
+    indices.push(a, b, layer + a, b, layer + b, layer + a);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  g.setIndex(indices);
+  g.computeVertexNormals();
+  return g;
+}
+
 export class Foot3D {
   constructor() {
     this.active = false; this.step = 0; this.lang = "en";
@@ -73,40 +142,72 @@ export class Foot3D {
     const center = V(cx, cy, cz);
     this.C = { bigtoe, nail, webs, sole, heel, center };
 
-    // Custom toenail overlays across all 5 right toes
+    // Rounded toe tips and thin curved nail plates located on the actual toe bones.
     this.nails = [];
-    const toeSpecs = [
-      { fx: 0.85, fz: 0.96, w: dx * 0.22, l: dz * 0.090, h: dy * 0.070, isBig: true },
-      { fx: 0.64, fz: 0.98, w: dx * 0.13, l: dz * 0.065, h: dy * 0.050 },
-      { fx: 0.46, fz: 0.93, w: dx * 0.12, l: dz * 0.058, h: dy * 0.045 },
-      { fx: 0.30, fz: 0.86, w: dx * 0.11, l: dz * 0.052, h: dy * 0.042 },
-      { fx: 0.14, fz: 0.77, w: dx * 0.10, l: dz * 0.046, h: dy * 0.038 },
-    ];
-    for (const ts of toeSpecs) {
-      const geo = new THREE.BoxGeometry(ts.w, ts.h, ts.l, 2, 1, 2);
-      const mat = new THREE.MeshStandardMaterial({
-        color: 0xfef3c7, roughness: 0.3, metalness: 0.06, transparent: true, opacity: 0.95,
+    let toeTips = rightToeTips(A);
+    if (toeTips.length !== 5) {
+      toeTips = [0, 1, 2, 3, 4].map((i) => {
+        const e = V(b.maxX - dx * (0.12 + i * 0.18), b.minY + 0.005, b.maxZ - dz * i * 0.045);
+        return { end: e, prev: e.clone().add(V(0, 0, -0.02)), radius: 0.0036 };
       });
-      const m = new THREE.Mesh(geo, mat);
-      m.position.set(b.minX + dx * ts.fx, b.minY + dy * (ts.isBig ? 0.38 : 0.30), b.minZ + dz * ts.fz);
-      m.rotation.x = 0.20;
-      m.renderOrder = 21;
-      this.grp.add(m);
+    }
+    const toeMat = new THREE.MeshStandardMaterial({ color: 0xc99a83, roughness: 0.78, metalness: 0 });
+    toeTips.forEach((toe, i) => {
+      const k = toe.radius / 0.0036;
+      const rx = [0.0090, 0.0066, 0.0062, 0.0058, 0.0052][i] * k;
+      const ry = [0.0060, 0.0047, 0.0045, 0.0043, 0.0039][i] * k;
+      const rz = [0.0180, 0.0135, 0.0125, 0.0115, 0.0098][i] * k;
+      const forward = toe.end.clone().sub(toe.prev).normalize();
+      // Keep the toe nearly horizontal, with its dorsal side facing upward.
+      forward.y *= 0.35;
+      forward.normalize();
+      const right = new THREE.Vector3().crossVectors(V(0, 1, 0), forward).normalize();
+      const up = new THREE.Vector3().crossVectors(forward, right).normalize();
+      const holder = new THREE.Group();
+      holder.name = "foot-toe-" + (i + 1);
+      holder.position.copy(toe.end).addScaledVector(forward, -rz * 0.65);
+      holder.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, up, forward));
+      this.grp.add(holder);
+
+      const pad = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), toeMat);
+      pad.scale.set(rx, ry, rz);
+      holder.add(pad);
+
+      const spec = { rx, ry, rz, hw: rx * 0.76, z0: -rz * 0.28, z1: rz * 0.80 };
+      const thick = 0.00075 * k;
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0xfff1e8, emissive: 0x5c4b43, roughness: 0.32, metalness: 0,
+        side: THREE.DoubleSide,
+      });
+      const m = new THREE.Mesh(nailPlate(spec, thick), mat);
+      m.name = "foot-nail-" + (i + 1);
+      m.userData = { spec, thick, state: 1 };
+      holder.add(m);
       this.nails.push(m);
-      if (ts.isBig) {
+      if (i === 0) {
         this.bigNail = m;
-        const baseGeo = new THREE.BoxGeometry(ts.w * 0.98, ts.h * 1.18, ts.l * 0.56);
         const baseMat = new THREE.MeshStandardMaterial({
-          color: 0x5eead4, emissive: 0x14b8a6, emissiveIntensity: 0.55, roughness: 0.22, transparent: true, opacity: 0.96,
+          color: 0xe5faf3, emissive: 0x526b64, roughness: 0.22,
+          transparent: true, opacity: 0.96, depthWrite: false, side: THREE.DoubleSide,
         });
-        this.clearNewNail = new THREE.Mesh(baseGeo, baseMat);
-        this.clearNewNail.position.copy(m.position).add(V(0, ts.h * 0.15, -ts.l * 0.24));
-        this.clearNewNail.rotation.x = 0.20;
+        this.clearNewNail = new THREE.Mesh(nailPlate(spec, thick * 0.35, 0, 0.5, thick * 1.5), baseMat);
+        this.clearNewNail.name = "foot-clear-new-nail";
         this.clearNewNail.renderOrder = 23;
         this.clearNewNail.visible = false;
-        this.grp.add(this.clearNewNail);
+        holder.add(this.clearNewNail);
       }
-    }
+    });
+    A.root.updateMatrixWorld(true);
+    const nailCenters = this.nails.map((m) => {
+      m.geometry.computeBoundingBox();
+      const pt = m.geometry.boundingBox.getCenter(new THREE.Vector3());
+      m.localToWorld(pt);
+      return A.root.worldToLocal(pt);
+    });
+    this.C.nail.copy(nailCenters[0]);
+    this.C.bigtoe.copy(A.root.worldToLocal(this.nails[0].parent.getWorldPosition(new THREE.Vector3())));
+    this.C.webs.copy(nailCenters[3]).lerp(nailCenters[4], 0.5).add(V(0, 0, -0.012));
+    const front = nailCenters.reduce((acc, pt) => acc.add(pt), V(0, 0, 0)).multiplyScalar(1 / nailCenters.length);
 
     // Ch.1: humid mist & floating spore particles around the toes
     this.mistGroup = new THREE.Group();
@@ -119,9 +220,9 @@ export class Foot3D {
       );
       const frac = i / 18;
       m.userData = {
-        bx: b.minX + dx * (0.08 + frac * 0.86),
-        by: b.minY + dy * (0.20 + (i % 4) * 0.15),
-        bz: b.maxZ - dz * (0.02 + (i % 5) * 0.06),
+        bx: toeTips[i % 5].end.x + Math.sin(i * 2.4) * 0.004,
+        by: toeTips[i % 5].end.y + 0.008 + (i % 4) * 0.004,
+        bz: toeTips[i % 5].end.z - (i % 5) * 0.003,
         ph: i * 0.7,
       };
       m.position.set(m.userData.bx, m.userData.by, m.userData.bz);
@@ -133,17 +234,17 @@ export class Foot3D {
       new THREE.SphereGeometry(dx * 0.75, 18, 14),
       new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.16, depthWrite: false })
     );
-    this.mistHalo.position.set(cx, b.minY + dy * 0.34, b.maxZ - dz * 0.14);
-    this.mistHalo.scale.set(1.2, 0.7, 0.9);
+    this.mistHalo.position.copy(front);
+    this.mistHalo.scale.set(1.2, 0.35, 0.65);
     this.mistGroup.add(this.mistHalo);
     this.grp.add(this.mistGroup);
 
     // Ch.2: yellow thickening aura on the big toenail
     this.thickGlow = new THREE.Mesh(
-      new THREE.SphereGeometry(dx * 0.36, 16, 14),
-      new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.30, depthWrite: false })
+      new THREE.SphereGeometry(dx * 0.16, 16, 14),
+      new THREE.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.12, depthWrite: false })
     );
-    this.thickGlow.position.copy(this.bigNail.position);
+    this.thickGlow.position.copy(this.C.nail);
     this.thickGlow.visible = false;
     this.grp.add(this.thickGlow);
 
@@ -152,8 +253,8 @@ export class Foot3D {
       new THREE.SphereGeometry(dx * 0.62, 18, 14),
       new THREE.MeshBasicMaterial({ color: 0x2dd4bf, transparent: true, opacity: 0.24, depthWrite: false })
     );
-    this.treatGlow.position.set(cx + dx * 0.14, b.minY + dy * 0.36, b.maxZ - dz * 0.10);
-    this.treatGlow.scale.set(1.15, 0.7, 0.9);
+    this.treatGlow.position.copy(front);
+    this.treatGlow.scale.set(1.05, 0.30, 0.55);
     this.treatGlow.visible = false;
     this.grp.add(this.treatGlow);
 
@@ -207,20 +308,36 @@ export class Foot3D {
   }
 
   framing(mini) {
-    const c = this.C ? this.C.center : V(-0.10, 0.05, 0.05);
-    const mob = window.innerWidth <= 700;
+    const c = (this.C ? this.C.center : V(-0.10, 0.05, 0.05)).clone();
+    if (this.C) c.lerp(this.C.webs, 0.10);
+    const w = window.innerWidth, h = window.innerHeight;
+    const mob = w <= 700;
+    // Elevated lateral view shows the tops of all five toenails.
+    const back = V(-0.48, 0.70, 0.53).normalize();
+    const right = new THREE.Vector3().crossVectors(V(0, 1, 0), back).normalize();
+    const up = new THREE.Vector3().crossVectors(back, right).normalize();
+    const effective = mob ? (mini ? 0.80 : 0.94) : (mini ? 0.50 : 0.58);
+    const aspect = w / h;
+    const aspectK = aspect < 0.75 ? Math.min(1.45, 0.62 / Math.max(aspect, 0.4)) : 1;
+    const panel = document.getElementById("foot")?.getBoundingClientRect();
+    const sidebar = document.getElementById("sidebar")?.getBoundingClientRect();
+    let fx, fy;
     if (mob) {
-      // Pull back & shift target down so the entire right foot, toes, big toenail & all 5 labels sit cleanly above the drawer.
-      return {
-        pos: V(c.x - 0.35, c.y + 0.26, c.z + 0.48),
-        target: V(c.x + 0.01, c.y - (mini ? 0.03 : 0.115), c.z + 0.02),
-      };
+      fx = 0.50;
+      const bottom = !mini && panel && panel.height ? panel.top : h - 80;
+      fy = (60 + bottom) / 2 / h;
+    } else {
+      const left = sidebar && sidebar.right > 0 ? sidebar.right : 0;
+      const end = !mini && panel && panel.width ? panel.left : w;
+      fx = (left + end) / 2 / w;
+      fy = 0.54;
     }
-    // Desktop: frame foot cleanly in the open middle canvas between left sidebar and right panel.
-    return {
-      pos: V(c.x - 0.27, c.y + 0.22, c.z + 0.42),
-      target: V(c.x + (mini ? 0.02 : 0.095), c.y + 0.005, c.z + 0.015),
-    };
+    const halfH = effective * Math.tan(THREE.MathUtils.degToRad(35 / 2));
+    const halfW = halfH * aspect;
+    const target = c.clone()
+      .addScaledVector(right, -(2 * fx - 1) * halfW)
+      .addScaledVector(up, -(1 - 2 * fy) * halfH);
+    return { pos: target.clone().addScaledVector(back, effective / aspectK), target };
   }
 
   setStep(i) {
@@ -233,18 +350,31 @@ export class Foot3D {
     this.clearNewNail.visible = ch === 3;
     this.airGroup.visible = ch === 4;
     if (this.bigNail) {
-      if (ch === 2) {
-        this.bigNail.material.color.setHex(0xd97706);
-        this.bigNail.scale.set(1.12, 2.2, 1.08);
-      } else if (ch === 3) {
-        this.bigNail.material.color.setHex(0xfbbf24);
-        this.bigNail.scale.set(1.04, 1.35, 1.02);
-      } else {
-        this.bigNail.material.color.setHex(0xfef3c7);
-        this.bigNail.scale.set(1, 1, 1);
+      const { spec, thick } = this.bigNail.userData;
+      const factor = ch === 2 ? 2.8 : ch === 3 ? 1.7 : 1;
+      this.bigNail.scale.set(1, 1, 1);
+      this.bigNail.material.color.setHex(ch === 2 ? 0xe8c43c : ch === 3 ? 0xe5c65a : 0xf8e6dc);
+      this.bigNail.material.emissive.setHex(ch === 2 ? 0x4d3b05 : ch === 3 ? 0x3e3209 : 0x332622);
+      this.bigNail.material.roughness = ch === 2 ? 0.72 : 0.32;
+      if (this.bigNail.userData.state !== ch) {
+        this.bigNail.geometry.dispose();
+        this.bigNail.geometry = nailPlate(spec, thick * factor);
+        this.bigNail.userData.state = ch;
       }
+      this.growth = -1;
+      if (ch === 3) this.setGrowth(this.step === 8 ? 0.68 : this.step === 7 ? 0.50 : 0.36);
     }
   }
+
+  setGrowth(t) {
+    if (!this.clearNewNail || Math.abs(t - this.growth) < 0.025) return;
+    const { spec, thick } = this.bigNail.userData;
+    this.growth = t;
+    this.clearNewNail.scale.set(1, 1, 1);
+    this.clearNewNail.geometry.dispose();
+    this.clearNewNail.geometry = nailPlate(spec, thick * 0.35, 0, t, thick * 1.7);
+  }
+
 
   update(dt, camera, lang) {
     if (!this.active || !this.grp || !this.C) return;
@@ -260,11 +390,14 @@ export class Foot3D {
       this.mistHalo.material.opacity = 0.12 + Math.sin(this.t * 2.4) * 0.05;
     }
     if (this.thickGlow.visible) {
-      this.thickGlow.scale.setScalar(1 + Math.sin(this.t * 3.0) * 0.12);
+      const pulse = 1 + Math.sin(this.t * 3.0) * 0.08;
+      this.thickGlow.scale.set(pulse, 0.45 * pulse, 1.25 * pulse);
     }
     if (this.treatGlow.visible) {
       this.treatGlow.material.opacity = 0.18 + Math.sin(this.t * 2.6) * 0.08;
-      this.clearNewNail.scale.z = 0.55 + ((Math.sin(this.t * 1.3) + 1) * 0.5) * 0.55;
+      const initial = this.step === 8 ? 0.68 : this.step === 7 ? 0.50 : 0.36;
+      const growth = initial + (0.88 - initial) * ((this.t % 8) / 8);
+      this.setGrowth(growth);
     }
     if (this.airGroup.visible) {
       for (const d of this.airDots) {
@@ -277,40 +410,98 @@ export class Foot3D {
     const w = window.innerWidth, h = window.innerHeight;
     const mob = w <= 700;
     const off = mob ? {
-      nail:   [ 18, -56],
-      bigtoe: [ 36,  14],
-      webs:   [-44, -34],
-      sole:   [-36,  30],
-      heel:   [-24, -44],
+      nail:   [  0, -48],
+      bigtoe: [ 15,  43],
+      webs:   [-10,  43],
+      sole:   [-45,  40],
+      heel:   [ -5, -45],
     } : {
-      nail:   [ 18, -56],
-      bigtoe: [ 32,  26],
-      webs:   [-54, -28],
-      sole:   [-44,  38],
-      heel:   [-34, -48],
+      nail:   [ 15, -55],
+      bigtoe: [ 35,  50],
+      webs:   [-20,  50],
+      sole:   [-45,  48],
+      heel:   [ -5, -48],
     };
 
     const p = new THREE.Vector3();
-    const maxY = mob ? Math.min(h * 0.39, h - 540) : h - 54;
-    const maxX = mob ? w - 56 : w - 510;
+    const panel = document.getElementById("foot");
+    const pr = panel && !panel.hidden ? panel.getBoundingClientRect() : null;
+    const menu = document.getElementById("sidebar");
+    const sr = menu?.getBoundingClientRect();
+    const drawerOpen = document.body.classList.contains("drawer-open");
+    const left = !mob && sr && sr.right > 0 ? sr.right + 8 : 8;
+    const bottom = mob && pr && pr.height ? Math.min(h - 65, pr.top - 6) : h - 65;
+    const obstacles = [];
+    if (pr && pr.width && pr.height) obstacles.push({ l: pr.left - 5, t: pr.top - 5, r: pr.right + 5, b: pr.bottom + 5 });
+    if (mob && drawerOpen && sr) obstacles.push({ l: sr.left, t: sr.top, r: sr.right, b: sr.bottom });
+
+    // Avoid covering the big toenail, especially while showing its growth.
+    const nailProtect = this.nails.map((m, i) => {
+      const v = new THREE.Vector3();
+      m.getWorldPosition(v);
+      // The nail mesh itself is centered on its toe holder.
+      v.project(camera);
+      const x = (v.x * 0.5 + 0.5) * w, y = (-v.y * 0.5 + 0.5) * h;
+      const r = i === 0 ? (mob ? 19 : 25) : (mob ? 11 : 15);
+      return { l: x - r, t: y - r, r: x + r, b: y + r };
+    });
+    obstacles.push(...nailProtect);
+
+    const hit = (a, c) => a.l < c.r + 4 && a.r + 4 > c.l && a.t < c.b + 4 && a.b + 4 > c.t;
+    const placed = [];
+    const candidates = [[0, 0]];
+    for (let dx = -240; dx <= 240; dx += 16) {
+      for (let dy = -160; dy <= 160; dy += 12) {
+        if (dx || dy) candidates.push([dx, dy]);
+      }
+    }
+    candidates.sort((a, c) => (a[0] * a[0] + a[1] * a[1]) - (c[0] * c[0] + c[1] * c[1]));
+
     for (const e of this.lab.children) {
       const k = e.dataset.k;
       const pt = this.C[k];
       if (!pt) continue;
       const raw = LBL[k][this.lang] || LBL[k].en;
-      if (this.lang === "ja") e.innerHTML = rubyJa(raw); else e.textContent = raw;
+      const content = this.lang + ":" + raw;
+      if (e.dataset.content !== content) {
+        if (this.lang === "ja") e.innerHTML = rubyJa(raw); else e.textContent = raw;
+        e.dataset.content = content;
+      }
       p.copy(pt);
       if (this.A?.root) this.A.root.localToWorld(p);
       p.project(camera);
       if (p.z > 1) { e.style.display = "none"; continue; }
       e.style.display = "";
+      const ew = e.offsetWidth, eh = e.offsetHeight;
       const [ox, oy] = off[k] || [0, 0];
-      let x = (p.x * 0.5 + 0.5) * w + ox;
-      let y = (-p.y * 0.5 + 0.5) * h + oy;
-      x = Math.max(mob ? 48 : 300, Math.min(maxX, x));
-      y = Math.max(58, Math.min(maxY, y));
-      e.style.left = x.toFixed(1) + "px";
-      e.style.top = y.toFixed(1) + "px";
+      const px = (p.x * 0.5 + 0.5) * w + ox;
+      const py = (-p.y * 0.5 + 0.5) * h + oy;
+      let chosen = null;
+      for (const [dx, dy] of candidates) {
+        let x = px + dx - ew / 2, y = py + dy - eh / 2;
+        x = Math.max(left, Math.min(w - ew - 8, x));
+        y = Math.max(58, Math.min(bottom - eh, y));
+        const box = { l: x, t: y, r: x + ew, b: y + eh };
+        if (placed.some(c => hit(box, c)) || obstacles.some(c => hit(box, c))) continue;
+        chosen = box;
+        break;
+      }
+      if (!chosen) {
+        // Relax the nail protection only if the visible area is very constrained.
+        for (const [dx, dy] of candidates) {
+          const x = Math.max(left, Math.min(w - ew - 8, px + dx - ew / 2));
+          const y = Math.max(58, Math.min(bottom - eh, py + dy - eh / 2));
+          const box = { l: x, t: y, r: x + ew, b: y + eh };
+          if (!placed.some(c => hit(box, c)) && !(pr && hit(box, { l: pr.left, t: pr.top, r: pr.right, b: pr.bottom }))) {
+            chosen = box; break;
+          }
+        }
+      }
+      if (chosen) {
+        placed.push(chosen);
+        e.style.left = chosen.l.toFixed(1) + "px";
+        e.style.top = chosen.t.toFixed(1) + "px";
+      }
     }
   }
 }

@@ -883,3 +883,7 @@ body.foot-on #info{display:none}
   #foot{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
   #foot-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
 }
+
+/* Keep launcher typography independent of styles embedded in topic diagrams. */
+.sim-launch button.sim-cta{font-size:13px;font-weight:600;line-height:normal}
+.sim-launch button.sim-cta > span{font-size:inherit;font-weight:inherit;line-height:inherit}

@@ -64,7 +64,7 @@ export function uaSvg(art, l = "en") {
     '<svg viewBox="0 0 360 220" width="100%" height="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs>' +
     '<linearGradient id="uaBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#15102a"/><stop offset="100%" stop-color="#080612"/></linearGradient>' +
     '<radialGradient id="uaGlow"><stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.45"/><stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>' +
-    '<style>.ut{font:600 10.5px system-ui,-apple-system,sans-serif;fill:#ede9fe}.us{font:500 9.2px system-ui,-apple-system,sans-serif;fill:#c4b5fd}.up{animation:uap 2s ease-in-out infinite}@keyframes uap{0%,100%{opacity:.5}50%{opacity:1}}.ud{stroke-dasharray:6 6;animation:uad 1.6s linear infinite}@keyframes uad{to{stroke-dashoffset:-24}}.utw{transform-box:fill-box;transform-origin:center;animation:uat 3s ease-in-out infinite}@keyframes uat{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}</style>' +
+    '<style>.ut{font:600 10.5px system-ui,-apple-system,sans-serif;fill:#ede9fe}svg text.us{font:500 9.2px system-ui,-apple-system,sans-serif;fill:#c4b5fd}.up{animation:uap 2s ease-in-out infinite}@keyframes uap{0%,100%{opacity:.5}50%{opacity:1}}.ud{stroke-dasharray:6 6;animation:uad 1.6s linear infinite}@keyframes uad{to{stroke-dashoffset:-24}}.utw{transform-box:fill-box;transform-origin:center;animation:uat 3s ease-in-out infinite}@keyframes uat{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}</style>' +
     '<rect width="360" height="220" rx="12" fill="url(#uaBg)"/></defs>' + inner + "</svg>";
 
   if (art === "ua_waste") {

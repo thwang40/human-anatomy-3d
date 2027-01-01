@@ -18,11 +18,11 @@ const WRAP = (inner) => `<svg viewBox="0 0 360 156" width="100%" height="100%" x
       <stop offset="100%" stop-color="#f59e0b"/>
     </linearGradient>
     <style>
-      .lb{font:600 10px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#e2f8f1}
-      .sm{font:500 8.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#99d5c9}
-      .hi{font:700 11px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#5eead4}
-      .wa{font:700 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#fcd34d}
-      .rd{font:700 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#fda4af}
+      svg text.lb{font:600 10px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#e2f8f1}
+      svg text.sm{font:500 8.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#99d5c9}
+      svg text.hi{font:700 11px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#5eead4}
+      svg text.wa{font:700 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#fcd34d}
+      svg text.rd{font:700 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#fda4af}
       @keyframes ftFloat{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-6px);opacity:.95}}
       @keyframes ftPulse{0%,100%{opacity:.5;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
       @keyframes ftFlow{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}

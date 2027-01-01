@@ -42,7 +42,7 @@ export function usSvg(art, l = "en") {
     '<svg viewBox="0 0 360 220" width="100%" height="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs>' +
     '<linearGradient id="usBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#071217"/><stop offset="100%" stop-color="#04090c"/></linearGradient>' +
     '<radialGradient id="usSector" cx="50%" cy="6%" r="92%"><stop offset="0%" stop-color="#2c444d"/><stop offset="65%" stop-color="#142329"/><stop offset="100%" stop-color="#070e12"/></radialGradient>' +
-    '<style>.ut{font:600 10.2px system-ui,-apple-system,sans-serif;fill:#d6f5f2}.us{font:500 9.2px system-ui,-apple-system,sans-serif;fill:#8ecac4}.up{animation:usp 2s ease-in-out infinite}@keyframes usp{0%,100%{opacity:.45}50%{opacity:1}}.uw{stroke-dasharray:5 5;animation:usw 1.6s linear infinite}@keyframes usw{to{stroke-dashoffset:-20}}</style>' +
+    '<style>.ut{font:600 10.2px system-ui,-apple-system,sans-serif;fill:#d6f5f2}svg text.us{font:500 9.2px system-ui,-apple-system,sans-serif;fill:#8ecac4}.up{animation:usp 2s ease-in-out infinite}@keyframes usp{0%,100%{opacity:.45}50%{opacity:1}}.uw{stroke-dasharray:5 5;animation:usw 1.6s linear infinite}@keyframes usw{to{stroke-dashoffset:-20}}</style>' +
     '</defs><rect width="360" height="220" rx="12" fill="url(#usBg)"/>' + inner + "</svg>";
 
   if (art === "us_sonar") {
