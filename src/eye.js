@@ -126,7 +126,7 @@ export function initEye(ctx) {
     else if (+b.dataset.ch) { const idx = EYE_STEPS.findIndex((s) => s.ch === +b.dataset.ch); if (idx >= 0) go(idx); }
   });
 
-  document.addEventListener("click", (e) => { if (e.target.closest("[data-tinnitus]")) open(0); });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-eye]")) { document.body.classList.remove("drawer-open"); open(0); } });
 
   return {
     open, close, go,

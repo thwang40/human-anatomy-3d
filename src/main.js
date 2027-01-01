@@ -1482,7 +1482,6 @@ eye = initEye({
   onClose: () => { eye3d.stop(); showAll(true); setView("full"); },
 });
 document.addEventListener("click", (e) => { if (eye.info().active && e.target.closest("[data-sim]")) eye.close(); }, true);
-document.querySelectorAll("[data-eye]").forEach((b) => b.addEventListener("click", () => { document.body.classList.remove("drawer-open"); eye.open(0); }));
 initEyeVocab(() => lang);
 
 // Hooks for automated checks
