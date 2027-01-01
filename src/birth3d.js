@@ -68,6 +68,34 @@ function loadBpPelvis() {
 
 loadBpPelvis();
 
+let fetusPromise = null;
+let fetusCache = null;
+function loadFetus() {
+  if (fetusCache) return Promise.resolve(fetusCache);
+  if (!fetusPromise) {
+    fetusPromise = fetch(import.meta.env.BASE_URL + "models/birth-fetus.bin")
+      .then((r) => (r.ok ? r.arrayBuffer() : null))
+      .then((buf) => {
+        if (!buf) return null;
+        const dv = new DataView(buf);
+        const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
+        if (magic !== "BFET") return null;
+        const nv = dv.getUint32(4, true), ni = dv.getUint32(8, true);
+        const pos = new Float32Array(buf.slice(12, 12 + nv * 12));
+        const idx = new Uint32Array(buf.slice(12 + nv * 12, 12 + nv * 12 + ni * 4));
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        geo.setIndex(new THREE.BufferAttribute(idx, 1));
+        geo.computeVertexNormals();
+        fetusCache = geo;
+        return geo;
+      })
+      .catch(() => null);
+  }
+  return fetusPromise;
+}
+loadFetus();
+
 export class Birth3D {
   constructor() {
     this.active = false;
@@ -121,72 +149,45 @@ export class Birth3D {
         if (bp && this.active && this.A === A) this.buildScene(bp);
       });
     }
+    if (!fetusCache) {
+      loadFetus().then((g) => {
+        if (g && this.active && this.A === A) this.buildScene(bpCache);
+      });
+    }
   }
 
   buildBaby(s) {
     const baby = new THREE.Group();
     const skinMat = new THREE.MeshPhysicalMaterial({
-      color: 0xf6c9a8,
-      roughness: 0.45,
-      metalness: 0.02,
-      clearcoat: 0.15,
+      color: 0xf3c3a5,
+      roughness: 0.52,
+      metalness: 0.0,
+      clearcoat: 0.08,
+      sheen: 0.25,
+      sheenColor: new THREE.Color(0xffd8c4),
     });
-    const hairMat = new THREE.MeshStandardMaterial({ color: 0x3b2820, roughness: 0.8 });
-
-    // Head-down cranium (slightly ovoid, vertex pointing downward)
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.041 * s, 28, 22), skinMat);
-    head.scale.set(0.92, 1.08, 1.0);
-    head.position.set(0, -0.056 * s, 0.008 * s);
-    baby.add(head);
-
-    // Subtle hair cap at vertex
-    const cap = new THREE.Mesh(
-      new THREE.SphereGeometry(0.0418 * s, 20, 14, 0, Math.PI * 2, Math.PI * 0.58, Math.PI * 0.42),
-      hairMat,
-    );
-    cap.scale.set(0.92, 1.08, 1.0);
-    cap.position.copy(head.position);
-    baby.add(cap);
-
-    // Curled fetal spine/torso curving up into the uterine fundus
-    const spineCurve = new THREE.CatmullRomCurve3([
-      V(0, -0.018 * s, 0.006 * s),
-      V(-0.014 * s, 0.024 * s, -0.012 * s),
-      V(-0.008 * s, 0.072 * s, -0.016 * s),
-      V(0.012 * s, 0.105 * s, 0.004 * s),
-    ]);
-    const torso = new THREE.Mesh(new THREE.TubeGeometry(spineCurve, 22, 0.036 * s, 16, false), skinMat);
-    baby.add(torso);
-
-    // Rounded fetal rump at the fundus
-    const rump = new THREE.Mesh(new THREE.SphereGeometry(0.038 * s, 20, 16), skinMat);
-    rump.scale.set(1.05, 0.95, 0.95);
-    rump.position.set(0.012 * s, 0.106 * s, 0.004 * s);
-    baby.add(rump);
-
-    // Flexed arms tucked gently across chest
-    for (const side of [-1, 1]) {
-      const armCurve = new THREE.CatmullRomCurve3([
-        V(side * 0.034 * s, 0.008 * s, 0.004 * s),
-        V(side * 0.032 * s, 0.026 * s, 0.034 * s),
-        V(side * 0.010 * s, 0.018 * s, 0.044 * s),
-      ]);
-      baby.add(new THREE.Mesh(new THREE.TubeGeometry(armCurve, 14, 0.011 * s, 10, false), skinMat));
-      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.012 * s, 12, 10), skinMat); hand.position.set(side * 0.010 * s, 0.018 * s, 0.044 * s); baby.add(hand);
+    if (fetusCache) {
+      const m = new THREE.Mesh(fetusCache, skinMat);
+      m.scale.setScalar(s);
+      baby.add(m);
+    } else {
+      // temporary placeholder until the smooth fetus mesh arrives
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.046 * s, 28, 22), skinMat);
+      head.scale.set(0.95, 1.18, 1.0);
+      head.position.set(-0.004 * s, -0.066 * s, 0.004 * s);
+      baby.add(head);
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.042 * s, 24, 18), skinMat);
+      body.scale.set(1.0, 1.55, 0.95);
+      body.position.set(-0.012 * s, 0.045 * s, 0);
+      baby.add(body);
     }
-
-    // Flexed thighs & legs folded neatly against the belly
-    for (const side of [-1, 1]) {
-      const legCurve = new THREE.CatmullRomCurve3([
-        V(side * 0.024 * s, 0.098 * s, 0.010 * s),
-        V(side * 0.034 * s, 0.076 * s, 0.044 * s),
-        V(side * 0.012 * s, 0.056 * s, 0.038 * s),
-      ]);
-      baby.add(new THREE.Mesh(new THREE.TubeGeometry(legCurve, 14, 0.014 * s, 10, false), skinMat));
-      const foot = new THREE.Mesh(new THREE.SphereGeometry(0.0145 * s, 12, 10), skinMat); foot.position.set(side * 0.012 * s, 0.056 * s, 0.038 * s); baby.add(foot);
-    }
-
-    return baby;
+    // rotate so the fetal profile (back on -x, belly/limbs on +x) faces the camera (+z):
+    // rotate -90 deg about Y maps +x -> +z
+    baby.rotation.y = 0;
+    const wrap = new THREE.Group();
+    wrap.add(baby);
+    wrap.userData.inner = baby;
+    return wrap;
   }
 
   buildScene(bp) {
@@ -257,34 +258,51 @@ export class Birth3D {
     uRim.position.copy(uCenter);
     this.grp.add(uRim);
 
-    // 3. Placenta (attached to upper right-posterior uterine wall) + Coiled Umbilical Cord
-    const placPos = uCenter.clone().add(V(0.056 * s, 0.072 * s, -0.022 * s));
+    // 3. Placenta: flat thick disc (~18 cm across, ~2.5 cm thick) pressed on the INSIDE of the
+    // upper back/side uterine wall, fully inside the translucent uterus. Cord runs to the baby's belly.
+    const rx = 0.105 * 0.96 * s, ry = 0.105 * 1.24 * s, rz = 0.105 * 0.86 * s;
+    // direction on the ellipsoid: upper, toward the back (-z) and slightly to the mother's right (+x)
+    const dir = V(0.42, 0.62, -0.66).normalize();
+    const surf = (d, inset) => {
+      // point on ellipsoid scaled inward by inset (meters)
+      const p = V(d.x * rx, d.y * ry, d.z * rz);
+      const n = V(d.x / rx, d.y / ry, d.z / rz).normalize();
+      return uCenter.clone().add(p).addScaledVector(n, -inset);
+    };
+    const placOuter = surf(dir, 0.0015 * s);
+    const placInner = surf(dir, 0.026 * s);
+    const placCenter = surf(dir, 0.013 * s);
+    const nrm = V(dir.x / rx, dir.y / ry, dir.z / rz).normalize(); // outward normal
     const placMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe11d48,
-      emissive: 0x9f1239,
-      emissiveIntensity: 0.25,
-      roughness: 0.45,
+      color: 0xd6244a,
+      emissive: 0x8f1233,
+      emissiveIntensity: 0.22,
+      roughness: 0.55,
     });
-    const placenta = new THREE.Mesh(new THREE.SphereGeometry(0.044 * s, 24, 18), placMat);
-    placenta.scale.set(0.45, 1.0, 0.92);
-    placenta.rotation.z = 0.55;
-    placenta.position.copy(placPos);
+    // disc radius ~0.088 m => diameter ~17.6 cm; half thickness ~0.0125 m
+    const placenta = new THREE.Mesh(new THREE.SphereGeometry(0.088 * s, 40, 24), placMat);
+    placenta.scale.set(1, 1, 0.145);
+    placenta.quaternion.setFromUnitVectors(V(0, 0, 1), nrm);
+    placenta.position.copy(placCenter);
     this.grp.add(placenta);
 
-    const cordCurve = new THREE.CatmullRomCurve3([
-      placPos.clone().add(V(-0.015 * s, -0.012 * s, 0.012 * s)),
-      uCenter.clone().add(V(0.036 * s, 0.042 * s, 0.028 * s)),
-      uCenter.clone().add(V(0.024 * s, 0.016 * s, 0.036 * s)),
-      uCenter.clone().add(V(0.008 * s, 0.022 * s, 0.022 * s)),
-    ]);
+    // lobulated edge hint: slightly larger flattened rim so it reads as a disc, still inside
+    const placRim = new THREE.Mesh(new THREE.TorusGeometry(0.084 * s, 0.006 * s, 10, 48), placMat);
+    placRim.quaternion.copy(placenta.quaternion);
+    placRim.position.copy(placCenter);
+    this.grp.add(placRim);
+
     const cordMat = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      emissive: 0x0284c7,
-      emissiveIntensity: 0.3,
-      roughness: 0.35,
+      color: 0x7dd3fc,
+      emissive: 0x6aa6c8,
+      emissiveIntensity: 0.18,
+      roughness: 0.4,
     });
-    const cord = new THREE.Mesh(new THREE.TubeGeometry(cordCurve, 24, 0.0055 * s, 10, false), cordMat);
+    const cord = new THREE.Mesh(new THREE.BufferGeometry(), cordMat);
     this.grp.add(cord);
+    this._cordMat = cordMat;
+    this._placInner = placInner.clone();
+    this._uCenter = uCenter.clone();
 
     // 4. Cervix (muscular ring at lower uterine pole) & Vaginal Birth Canal through pelvic outlet
     const cervixPos = c.clone().add(V(0, -0.006 * s, 0.016 * s));
@@ -312,7 +330,7 @@ export class Birth3D {
 
     // 5. Head-Down Baby seated inside the uterus & pelvic inlet
     const baby = this.buildBaby(s);
-    const babyBase = uCenter.clone().add(V(0, -0.018 * s, 0.002 * s));
+    const babyBase = uCenter.clone().add(V(0.004 * s, -0.078 * s, 0.004 * s));
     baby.position.copy(babyBase);
     this.grp.add(baby);
 
@@ -339,11 +357,12 @@ export class Birth3D {
     this.grp.add(calm);
 
     this.cues = { uterus, uRim, placenta, cord, cervix, baby, babyBase, incision, calm, s };
+    this.updateCord();
 
     // 5 anatomical label anchors in root-local coordinates
     this.C = {
       uterus:   uCenter.clone().add(V(-0.095 * s, 0.048 * s, 0.02 * s)),
-      placenta: placPos.clone(),
+      placenta: placCenter.clone(),
       cervix:   cervixPos.clone(),
       pelvis:   c.clone().add(V(0.125 * s, -0.015 * s, 0.01 * s)),
       baby:     babyBase.clone().add(V(-0.015 * s, -0.035 * s, 0.035 * s)),
@@ -437,6 +456,24 @@ export class Birth3D {
     return { pos, target: tgt, tgt };
   }
 
+  updateCord() {
+    const cord = this.cues?.cord;
+    const baby = this.cues?.baby;
+    if (!cord || !baby || !this._placInner) return;
+    const s = this.cues.s;
+    // baby's belly/navel in baby-local coords (front of torso, +x before the profile rotation)
+    const bellyLocal = V(0.030 * s, 0.030 * s, 0.0);
+    const belly = baby.localToWorld(bellyLocal.clone());
+    this.grp.worldToLocal(belly);
+    const a = this._placInner;
+    const mid1 = a.clone().lerp(belly, 0.35).add(V(-0.02 * s, -0.03 * s, 0.055 * s));
+    const mid2 = a.clone().lerp(belly, 0.72).add(V(-0.01 * s, -0.01 * s, 0.050 * s));
+    const curve = new THREE.CatmullRomCurve3([a.clone(), mid1, mid2, belly]);
+    const geo = new THREE.TubeGeometry(curve, 40, 0.006 * s, 10, false);
+    cord.geometry.dispose();
+    cord.geometry = geo;
+  }
+
   setStep(idx) {
     this.step = Math.max(0, Math.min(11, idx | 0));
     if (!this.active || !this.cues?.baby) return;
@@ -480,6 +517,7 @@ export class Birth3D {
       this.cues.baby.rotation.y = prog * 0.65;
       this.cues.cervix.scale.setScalar(1.0 + prog * 0.85);
       this.cues.uterus.scale.set(1 - 0.02 * prog, 1 - 0.03 * prog, 1 - 0.02 * prog);
+      this.updateCord();
     } else if (ch === 2) {
       this.cues.incision.material.opacity = 0.55 + 0.45 * pulse;
       this.cues.incision.scale.setScalar(1 + 0.03 * pulse);
