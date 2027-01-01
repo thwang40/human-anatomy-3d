@@ -1,0 +1,822 @@
+[
+  {
+    "out": "tinnitus/id/s01",
+    "segs": [
+      "1. Perjalanan suara dari telinga sampai ke otak",
+      "Gelombang suara masuk lewat saluran telinga luar dan bikin gendang telinga bergetar.",
+      "Tiga tulang kecil di telinga tengah meneruskan getaran itu ke koklea yang bentuknya kayak rumah siput.",
+      "Di dalamnya ada sel rambut halus yang kayak tuts piano, mengubah getaran jadi sinyal listrik lewat saraf pendengaran ke otak."
+    ],
+    "cat": "tinnitus narration (tinnitus/id/s*)",
+    "cue": true,
+    "voice": 1
+  },
+  {
+    "out": "tinnitus/id/s02",
+    "segs": [
+      "2. Apa itu tinitus, dan seberapa sering kejadiannya?",
+      "Tinitus itu saat kita dengar bunyi padahal di luar nggak ada sumber suaranya—bisa berdenging, mendengung, mendesis, atau kayak suara tonggeret.",
+      "Sekitar 10 sampai 15% orang dewasa pernah ngalamin, dan kebanyakan nggak berbahaya walau ganggu banget.",
+      "Kalau bunyinya berdenyut ikut detak jantung (tinitus pulsatil), wajib diperiksa dokter."
+    ],
+    "cat": "tinnitus narration (tinnitus/id/s*)",
+    "cue": true,
+    "voice": 2
+  },
+  {
+    "out": "tinnitus/id/s03",
+    "segs": [
+      "3. Kenapa bisa muncul? Otak memutar tombol volume lebih keras",
+      "Kalau sel rambut di koklea rusak atau rebah kayak rumput yang keinjek, sinyal suara yang sampai ke otak jadi makin sedikit.",
+      "Otak lalu memutar tombol volume ke atas biar tetap jelas, kayak radio yang nyari sinyal terus keluar suara desis.",
+      "Makanya tinitus kerasa kenceng banget pas malam di kamar sepi karena suara latar hilang."
+    ],
+    "cat": "tinnitus narration (tinnitus/id/s*)",
+    "cue": true,
+    "voice": 3
+  },
+  {
+    "out": "tinnitus/id/s04",
+    "segs": [
+      "4. Penyebab paling sering: suara bising dan faktor usia",
+      "Dua penyebab paling sering itu paparan suara bising dan penurunan pendengaran karena usia.",
+      "Konser, mesin keras, atau earphone kenceng bikin sel rambut rebah kayak rumput keinjek.",
+      "Seiring bertambahnya umur, sel buat nada tinggi juga pelan-pelan aus, jadi kadang bunyi denging muncul duluan sebelum kita sadar pendengaran menurun."
+    ],
+    "cat": "tinnitus narration (tinnitus/id/s*)",
+    "cue": true,
+    "voice": 0
+  },
+  {
+    "out": "tinnitus/id/s05",
+    "segs": [
+      "5. Kotoran telinga, infeksi, penyakit Ménière, dan obat tertentu",
+      "Kadang penyebabnya simpel dan gampang beres: kotoran telinga numpuk atau cairan infeksi di telinga tengah bikin suara luar ketutup.",
+      "Penyakit Ménière bikin pusing berputar, pendengaran naik-turun, dan telinga terasa penuh.",
+      "Aspirin dosis tinggi serta beberapa antibiotik, diuretik, atau obat kemo juga bisa memicu tinitus—jangan hentiin obat dokter sendiri ya, tanya dulu."
+    ],
+    "cat": "tinnitus narration (tinnitus/id/s*)",
+    "cue": true,
+    "voice": 1
+  },
+  {
+    "out": "tinnitus/id/s06",
+    "segs": [
+      "6. Yang bikin makin kenceng: stres, kurang tidur, kafein, rahang & leher tegang",
+      "Walau asalnya dari telinga, kondisi badan ikut nentuin seberapa kenceng bunyinya.",
+      "Stres dan kurang tidur bikin alarm otak ekstra waspada sampai terus fokus ke dengingnya.",
+      "Kebanyakan kafein atau alkohol bisa bikin makin jelas.",
+      "Sendi rahang dan leher tegang juga punya jalur saraf dekat telinga, jadi rahang sering mengatup atau bahu kaku bisa bikin tinitus naik."
+    ],
+    "cat": "tinnitus narration (tinnitus/id/s*)",
+    "cue": true,
+    "voice": 2
+  },
+  {
+    "out": "tinnitus/id/s07",
+    "segs": [
+      "7. Tiba-tiba nggak bisa dengar di satu telinga itu darurat!",
+      "Kalau satu telinga tiba-tiba nggak bisa dengar jelas—sering bareng tinitus kenceng atau rasa penuh—itu darurat THT (tuli mendadak).",
+      "Jangan tunggu sembuh sendiri kayak flu biasa.",
+      "Segera ke dokter THT idealnya dalam 72 jam: pengobatan steroid paling efektif kalau dimulai cepat, dalam 2 minggu pertama, biar peluang pulihnya paling besar."
+    ],
+    "cat": "tinnitus narration (tinnitus/id/s*)",
+    "cue": true,
+    "voice": 3
+  },
+  {
+    "out": "tinnitus/id/s08",
+    "segs": [
+      "8. Tanda bahaya lain yang perlu cepat dicek dokter",
+      "Segera periksa ke dokter THT kalau tinitus cuma di satu sisi terus-terusan atau pendengaran beda jauh (bisa dicek MRI buat pastiin bukan tumor jinak saraf), tinitus pulsatil ikut detak jantung, bareng pusing berputar, wajah lemah, atau gejala saraf lain.",
+      "Kalau sampai cemas berat, susah tidur, atau sedih terus, cari bantuan juga ya."
+    ],
+    "cat": "tinnitus narration (tinnitus/id/s*)",
+    "cue": true,
+    "voice": 0
+  },
+  {
+    "out": "tinnitus/id/s09",
+    "segs": [
+      "9. Pemeriksaan apa saja di dokter THT? Cepat dan nggak sakit",
+      "Periksa ke dokter THT itu gampang dan nggak sakit.",
+      "Pertama dokter lihat saluran telinga dan gendang telinga pakai otoskop buat cek kotoran atau cairan.",
+      "Habis itu ada tes pendengaran di ruang kedap suara dan timpanometri buat cek gerak gendang telinga.",
+      "Foto MRI cuma diminta kalau ada tanda bahaya—kebanyakan orang nggak perlu."
+    ],
+    "cat": "tinnitus narration (tinnitus/id/s*)",
+    "cue": true,
+    "voice": 1
+  },
+  {
+    "out": "tinnitus/id/s10",
+    "segs": [
+      "10. Atasi penyebabnya, alat bantu dengar, dan terapi suara",
+      "Pertama, beresin penyebab yang jelas—bersihin kotoran telinga atau obatin infeksi sering langsung bikin lega.",
+      "Kalau ada gangguan dengar, alat bantu dengar yang pas bikin suara luar masuk lagi biar otak nggak terus naikin volume.",
+      "Pas malam, jangan di ruang sepi total: pakai terapi suara pelan kayak kipas angin, musik lembut, atau suara hujan sebagai suara latar."
+    ],
+    "cat": "tinnitus narration (tinnitus/id/s*)",
+    "cue": true,
+    "voice": 2
+  },
+  {
+    "out": "tinnitus/id/s11",
+    "segs": [
+      "11. Tenangin alarm otak—dan hati-hati produk 'obat ajaib'",
+      "CBT (terapi perilaku kognitif) dan latihan adaptasi punya bukti paling kuat buat bikin tenang: otak dilatih biar nggak lagi nganggep denging sebagai bahaya.",
+      "Tidur cukup, kelola stres, dan olahraga rutin juga ngebantu banget—lama-lama otak kebanyakan orang terbiasa dalam hitungan bulan.",
+      "Belum ada pil atau suplemen yang terbukti menyembuhkan tinitus, jadi hati-hati iklan obat ajaib mahal."
+    ],
+    "cat": "tinnitus narration (tinnitus/id/s*)",
+    "cue": true,
+    "voice": 3
+  },
+  {
+    "out": "tinnitus/id/s12",
+    "segs": [
+      "12. Jaga pendengaran: aturan 60/60, penyumbat telinga, dan peredam bising",
+      "Sel rambut telinga nggak bisa tumbuh lagi, jadi jaga pendengaran itu penting banget.",
+      "Pakai aturan 60/60 buat earphone: volume maksimal 60% dan maksimal 60 menit sekali pakai, habis itu istirahatin telinga.",
+      "Pakai penyumbat telinga di konser atau tempat kerja bising, dan pilih headphone peredam bising biar nggak perlu gedein volume di jalan."
+    ],
+    "cat": "tinnitus narration (tinnitus/id/s*)",
+    "cue": true,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/tnid-01-word",
+    "segs": [
+      "telinga"
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/tnid-01-ex1",
+    "segs": [
+      "Jaga telinga baik-baik biar pendengaran tetap sehat."
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/tnid-02-word",
+    "segs": [
+      "suara"
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/tnid-02-ex1",
+    "segs": [
+      "Suara yang terlalu keras bisa bikin telinga sakit."
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/tnid-03-word",
+    "segs": [
+      "mendengar"
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/tnid-03-ex1",
+    "segs": [
+      "Kalau tiba-tiba susah mendengar di satu sisi, cepat ke dokter."
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/tnid-04-word",
+    "segs": [
+      "keras"
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/tnid-04-ex1",
+    "segs": [
+      "Jangan dengerin musik terlalu keras lewat earphone."
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/tnid-05-word",
+    "segs": [
+      "sepi"
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/tnid-05-ex1",
+    "segs": [
+      "Pas kamar sepi banget malam hari, dengingnya makin jelas."
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/tnid-06-word",
+    "segs": [
+      "tidur"
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/tnid-06-ex1",
+    "segs": [
+      "Tidur yang cukup bantu otak lebih tenang."
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/tnid-07-word",
+    "segs": [
+      "pusing"
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/tnid-07-ex1",
+    "segs": [
+      "Kalau telinga berdenging bareng pusing berputar, langsung periksa."
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/tnid-08-word",
+    "segs": [
+      "berdenging"
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/tnid-08-ex1",
+    "segs": [
+      "Habis dari tempat bising, telingaku sempat berdenging."
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/tnid-09-word",
+    "segs": [
+      "bising"
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/tnid-09-ex1",
+    "segs": [
+      "Tempat kerja yang bising perlu pelindung telinga."
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/tnid-10-word",
+    "segs": [
+      "gendang telinga"
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/tnid-10-ex1",
+    "segs": [
+      "Dokter cek gendang telinga pakai lampu kecil."
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/tnid-11-word",
+    "segs": [
+      "kotoran telinga"
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/tnid-11-ex1",
+    "segs": [
+      "Kotoran telinga yang numpuk gampang dibersihin dokter."
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/tnid-12-word",
+    "segs": [
+      "mendadak"
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/tnid-12-ex1",
+    "segs": [
+      "Kalau pendengaran turun mendadak, jangan tunggu lama."
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/tnid-13-word",
+    "segs": [
+      "terbiasa"
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/tnid-13-ex1",
+    "segs": [
+      "Lama-lama otak bisa terbiasa sama bunyi dengingnya."
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/tnid-14-word",
+    "segs": [
+      "penyumbat telinga"
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/tnid-14-ex1",
+    "segs": [
+      "Bawa penyumbat telinga tiap kali nonton konser."
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/tnid-15-word",
+    "segs": [
+      "suara latar"
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/tnid-15-ex1",
+    "segs": [
+      "Putar suara latar pelan kayak hujan biar gampang tidur."
+    ],
+    "cat": "tinnitus vocab (tnid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/tnid-01-c1",
+    "segs": [
+      "telinga kanan"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/tnid-01-c2",
+    "segs": [
+      "sakit telinga"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/tnid-01-c3",
+    "segs": [
+      "cek telinga"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/tnid-02-c1",
+    "segs": [
+      "suara keras"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/tnid-02-c2",
+    "segs": [
+      "suara pelan"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/tnid-02-c3",
+    "segs": [
+      "suara hujan"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/tnid-03-c1",
+    "segs": [
+      "susah mendengar"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/tnid-03-c2",
+    "segs": [
+      "bisa mendengar"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/tnid-03-c3",
+    "segs": [
+      "mendengar musik"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/tnid-04-c1",
+    "segs": [
+      "musik keras"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/tnid-04-c2",
+    "segs": [
+      "volume keras"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/tnid-04-c3",
+    "segs": [
+      "bunyi keras"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/tnid-05-c1",
+    "segs": [
+      "kamar sepi"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/tnid-05-c2",
+    "segs": [
+      "malam sepi"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/tnid-05-c3",
+    "segs": [
+      "tempat sepi"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/tnid-06-c1",
+    "segs": [
+      "tidur cukup"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/tnid-06-c2",
+    "segs": [
+      "susah tidur"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/tnid-06-c3",
+    "segs": [
+      "mau tidur"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/tnid-07-c1",
+    "segs": [
+      "pusing berputar"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/tnid-07-c2",
+    "segs": [
+      "rasa pusing"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/tnid-07-c3",
+    "segs": [
+      "agak pusing"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/tnid-08-c1",
+    "segs": [
+      "telinga berdenging"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/tnid-08-c2",
+    "segs": [
+      "sering berdenging"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/tnid-08-c3",
+    "segs": [
+      "mulai berdenging"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/tnid-09-c1",
+    "segs": [
+      "tempat bising"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/tnid-09-c2",
+    "segs": [
+      "suara bising"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/tnid-09-c3",
+    "segs": [
+      "kerja bising"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/tnid-10-c1",
+    "segs": [
+      "cek gendang telinga"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/tnid-10-c2",
+    "segs": [
+      "gendang telinga sehat"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/tnid-10-c3",
+    "segs": [
+      "getar gendang telinga"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/tnid-11-c1",
+    "segs": [
+      "kotoran telinga numpuk"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/tnid-11-c2",
+    "segs": [
+      "bersihin kotoran telinga"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/tnid-11-c3",
+    "segs": [
+      "ada kotoran telinga"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/tnid-12-c1",
+    "segs": [
+      "turun mendadak"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/tnid-12-c2",
+    "segs": [
+      "hilang mendadak"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/tnid-12-c3",
+    "segs": [
+      "tuli mendadak"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/tnid-13-c1",
+    "segs": [
+      "otak terbiasa"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/tnid-13-c2",
+    "segs": [
+      "mulai terbiasa"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/tnid-13-c3",
+    "segs": [
+      "jadi terbiasa"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/tnid-14-c1",
+    "segs": [
+      "pakai penyumbat telinga"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/tnid-14-c2",
+    "segs": [
+      "bawa penyumbat telinga"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/tnid-14-c3",
+    "segs": [
+      "penyumbat telinga lembut"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/tnid-15-c1",
+    "segs": [
+      "putar suara latar"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/tnid-15-c2",
+    "segs": [
+      "suara latar pelan"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/tnid-15-c3",
+    "segs": [
+      "suara latar malam"
+    ],
+    "cat": "tinnitus vocab collocations (tnid-*-c*)",
+    "cue": false,
+    "voice": 3
+  }
+]

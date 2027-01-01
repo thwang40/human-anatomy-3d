@@ -884,6 +884,26 @@ body.foot-on #info{display:none}
   #foot-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
 }
 
+/* tinnitus topic (warm amber-gold / coral-peach accent) */
+.sim-cta.tinnitus{background:linear-gradient(180deg,#f59e0b,#c2410c);border-color:rgba(253,230,138,.78)}
+#tinnitus{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:17;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(251,191,36,.65);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#tinnitus[hidden]{display:none}
+#tinnitus.mini .hm-art{display:none}
+#tinnitus .hm-ch.on{background:rgba(194,65,12,.82);border-color:rgba(253,230,138,.88);color:#fff}
+#tinnitus .hm-btn.main{background:linear-gradient(180deg,#f59e0b,#c2410c);border-color:rgba(253,230,138,.7)}
+#tinnitus .hm-dot.on{background:#fbbf24;transform:scale(1.25)}
+#tinnitus .hm-dot.done{background:rgba(251,191,36,.45)}
+#tinnitus .hm-term{color:#fde68a}
+body.tinnitus-on #info{display:none}
+#tinnitus3d-labels{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+.hem3d-lbl.tinnitus{border-color:rgba(253,224,71,.92)}
+#tinnitus-vocab{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:19;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(251,191,36,.65);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
+#tinnitus-vocab[hidden]{display:none}
+@media (max-width:700px){
+  #tinnitus{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+  #tinnitus-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+}
+
 /* Keep launcher typography independent of styles embedded in topic diagrams. */
 .sim-launch button.sim-cta{font-size:13px;font-weight:600;line-height:normal}
 .sim-launch button.sim-cta > span{font-size:inherit;font-weight:inherit;line-height:inherit}
