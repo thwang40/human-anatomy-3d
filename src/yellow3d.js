@@ -692,6 +692,8 @@ export class Yellow3D {
     const dist = kind === "hand" ? (mobile ? 0.78 : 0.58) : kind === "eyes" ? (mobile ? 0.62 : 0.46) : (mobile ? (mini ? 1.5 : 1.15) : (mini ? 0.72 : 0.62));
     const tgt = c.clone();
     if (mobile && kind === "abdomen") tgt.y -= 0.18;
+    if (mobile && kind === "hand") tgt.y -= 0.28;
+    if (mobile && kind === "eyes") tgt.y -= 0.16;
     const pos = tgt.clone().add(V(0.0, 0.02, dist));
     if (kind === "hand" && this.C && this.C.dorsal) {
       const d = this.C.dorsal.clone().normalize();
