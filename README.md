@@ -16,6 +16,7 @@ npm run build   # base path /human-anatomy-3d/
 
 ## v2
 - Realistic sculpted male and female bodies from the **MakeHuman** base mesh (hm08) with the young-adult male/female macro targets (averaged African/Asian/Caucasian), released under **CC0 1.0** (see public/models/LICENSE-MakeHuman-CC0.md). Preprocessed into compact binary buffers in public/models/ (~0.65 MB total).
+- Anatomical femur, patella, tibia, fibula and foot bones from **BodyParts3D 4.0**, "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International" (see public/models/LICENSE-BodyParts3D-CC-BY-4.0.md). Stored as public/models/leg-foot-bones.bin (~0.4 MB) and fitted to each body's hip, knee, ankle and big-toe joints.
 - Organs are authored in a canonical frame and warped onto each body using its joints and back-surface profile; limbs, limb vessels, nerves and lymphatics follow the mesh joints.
 - Male / Female switch (saved in localStorage) changes body, skeleton fit (shoulders, pelvis) and the new Reproductive System.
 - Procedural bump textures (brain gyri, cerebellar folia, myocardium, tissue, bone), clearcoat/sheen wet-organ materials, Fresnel glass skin shader.
