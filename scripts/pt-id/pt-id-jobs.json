@@ -21346,5 +21346,834 @@
     "cat": "eye vocab collocations (brid-*-c*)",
     "cue": false,
     "voice": 1
+  },
+  {
+    "out": "yellow/id/s01",
+    "segs": [
+      "1. Sel darah merah tua dibongkar, sisanya pigmen kuning",
+      "Sel darah merah itu kayak mobil kecil yang antar oksigen.",
+      "Kalau sudah tua, tubuh daur ulang, dan sisanya pigmen kuning namanya bilirubin.",
+      "Mirip pewarna yang tertinggal waktu baju lama dibongkar: warnanya sendiri bukan penyakit, cuma hasil daur ulang yang biasa."
+    ],
+    "cat": "eye narration (yellow/id/s*)",
+    "cue": true,
+    "voice": 2
+  },
+  {
+    "out": "yellow/id/s02",
+    "segs": [
+      "2. Hati olah pigmen kuning, empedu bawa ke usus",
+      "Hati itu kayak pabrik pengolahan.",
+      "Bilirubin dirapikan lalu dimasukkan ke empedu.",
+      "Empedu disimpan di kantung empedu, lalu lewat saluran empedu masuk ke usus dua belas jari, yaitu awal usus kecil.",
+      "Setelah sampai di usus, empedu bikin tinja jadi cokelat.",
+      "Sebagian kecil pigmen keluar lewat urine, makanya urine kuning muda."
+    ],
+    "cat": "eye narration (yellow/id/s*)",
+    "cue": true,
+    "voice": 3
+  },
+  {
+    "out": "yellow/id/s03",
+    "segs": [
+      "3. Kalau jalur ini macet, warna kuning menumpuk di tubuh",
+      "Kalau sel darah merah pecah terlalu cepat, hati kewalahan, atau saluran empedu tersumbat, pigmen kuning menumpuk kayak air di pipa yang mampet.",
+      "Kulit dan bagian putih mata jadi kuning: itu penyakit kuning.",
+      "Kuku kuning biasanya beda cerita.",
+      "Bisa karena noda, atau kukunya sendiri menebal dan berubah warna, dan itu belum tentu nyambung ke jalur empedu."
+    ],
+    "cat": "eye narration (yellow/id/s*)",
+    "cue": true,
+    "voice": 0
+  },
+  {
+    "out": "yellow/id/s04",
+    "segs": [
+      "4. Penyebab umum kuku jadi kuning",
+      "Penyebab umum kuku kuning antara lain jamur kuku, yang dibahas di topik kaki, noda kuteks, warna nikotin dari rokok, psoriasis, serta kuku menebal karena usia atau diabetes.",
+      "Kebanyakan ini perubahan di permukaan atau di kuku itu sendiri, bukan saluran empedu yang mampet."
+    ],
+    "cat": "eye narration (yellow/id/s*)",
+    "cue": true,
+    "voice": 1
+  },
+  {
+    "out": "yellow/id/s05",
+    "segs": [
+      "5. Sindrom kuku kuning itu jarang",
+      "Sindrom kuku kuning itu jarang.",
+      "Kukunya menebal dan tumbuh pelan, dan bisa disertai bengkak serta cairan di paru atau dada.",
+      "Ini beda dari noda kuteks biasa.",
+      "Kalau kuku tebal dan tumbuh lambat, plus bengkak atau napas nggak enak, minta dokter lihat semuanya."
+    ],
+    "cat": "eye narration (yellow/id/s*)",
+    "cue": true,
+    "voice": 2
+  },
+  {
+    "out": "yellow/id/s06",
+    "segs": [
+      "6. Ke dokter kalau kuku tebal, rapuh, atau ada garis gelap",
+      "Ke dokter kalau kuku menebal, gampang remuk, atau mulai lepas dari dasar kuku.",
+      "Garis gelap di kuku juga perlu dicek, jangan dianggap cuma noda.",
+      "Kuku kuning saja biasanya bukan penyakit kuning.",
+      "Penyakit kuning dilihat terutama dari bagian putih mata dan kulit, bukan dari warna kuku saja."
+    ],
+    "cat": "eye narration (yellow/id/s*)",
+    "cue": true,
+    "voice": 3
+  },
+  {
+    "out": "yellow/id/s07",
+    "segs": [
+      "7. Cek bagian putih mata di siang hari; banyak wortel tidak bikin putih mata kuning",
+      "Kalau curiga penyakit kuning, lihat bagian putih mata dulu di cahaya siang.",
+      "Putih mata yang kuning lebih mengarah ke bilirubin yang menumpuk.",
+      "Makan banyak wortel, pepaya, atau labu bisa bikin telapak tangan dan kulit kekuningan, namanya karotenemia, tapi bagian putih mata tidak ikut kuning.",
+      "Jadi putih mata itu pembeda yang penting."
+    ],
+    "cat": "eye narration (yellow/id/s*)",
+    "cue": true,
+    "voice": 0
+  },
+  {
+    "out": "yellow/id/s08",
+    "segs": [
+      "8. Tiga tempat awal penyakit kuning: sebelum, di, atau sesudah hati",
+      "Penyakit kuning bisa dibagi dari tempat masalahnya.",
+      "Sebelum hati: sel darah merah pecah terlalu cepat, jadi pigmen kuning datang sekaligus terlalu banyak;",
+      "ini nyambung ke topik anemia.",
+      "Di hati: hepatitis B atau C, alkohol, perlemakan hati, serta beberapa obat atau jamu bisa bikin hati kewalahan.",
+      "Sesudah hati: batu empedu atau tumor bisa menyumbat saluran empedu, jadi empedu nggak bisa mengalir."
+    ],
+    "cat": "eye narration (yellow/id/s*)",
+    "cue": true,
+    "voice": 1
+  },
+  {
+    "out": "yellow/id/s09",
+    "segs": [
+      "9. Tiga tanda bahaya, dan penyakit kuning tanpa nyeri tetap perlu dicek segera",
+      "Perhatikan tiga tanda: urine warna teh, tinja pucat atau warna tanah liat, dan kulit gatal.",
+      "Penyakit kuning tanpa nyeri pada orang dewasa tetap perlu dicek segera;",
+      "jangan ditunda hanya karena tidak sakit.",
+      "Penyakit kuning pada bayi baru lahir sering terjadi dan biasanya memudar, tapi tetap dipantau sesuai saran dokter.",
+      "Sindrom Gilbert juga umum: ringan dan tidak berbahaya, dan bisa lebih kelihatan saat lapar atau lelah."
+    ],
+    "cat": "eye narration (yellow/id/s*)",
+    "cue": true,
+    "voice": 2
+  },
+  {
+    "out": "yellow/id/s10",
+    "segs": [
+      "10. Tes darah bilirubin dan enzim hati, plus USG perut bila perlu",
+      "Cek penyakit kuning sering mulai dari tes darah bilirubin, yaitu bilirubin total dan direk, untuk bantu lihat dari bagian mana warna kuning datang.",
+      "Tes hati seperti GOT dan GPT juga sering dicek;",
+      "ini nyambung ke topik perlemakan hati.",
+      "Kalau dicurigai saluran empedu tersumbat, dokter bisa minta USG perut untuk melihat kantung empedu dan saluran empedu."
+    ],
+    "cat": "eye narration (yellow/id/s*)",
+    "cue": true,
+    "voice": 3
+  },
+  {
+    "out": "yellow/id/s11",
+    "segs": [
+      "11. Cek hepatitis B dan C, dan ketahui status sendiri",
+      "Hepatitis B dan hepatitis C bisa bikin hati kurang mampu mengolah bilirubin, lalu muncul penyakit kuning.",
+      "Hepatitis B umum di Taiwan, jadi penting tahu apakah kamu pembawa, dan ikut kontrol sesuai anjuran dokter.",
+      "Merasa sehat bukan berarti status itu tidak penting."
+    ],
+    "cat": "eye narration (yellow/id/s*)",
+    "cue": true,
+    "voice": 0
+  },
+  {
+    "out": "yellow/id/s12",
+    "segs": [
+      "12. Kapan harus ke IGD, dan kebiasaan harian yang membantu",
+      "Segera ke IGD kalau penyakit kuning disertai demam, menggigil, dan nyeri perut kanan atas, atau disertai bingung atau perdarahan.",
+      "Sehari-hari: batasi alkohol, jangan minum jamu yang tidak jelas asalnya, dan jaga kuku tetap bersih dan kering.",
+      "Kalau kuku menebal, bisa minta dokter kulit melihatnya."
+    ],
+    "cat": "eye narration (yellow/id/s*)",
+    "cue": true,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/ylid-01-word",
+    "segs": [
+      "kuning"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/ylid-01-ex1",
+    "segs": [
+      "Kalau putih mata kelihatan kuning, lebih baik dicek ke dokter."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/ylid-02-word",
+    "segs": [
+      "kuku"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/ylid-02-ex1",
+    "segs": [
+      "Kuku yang kuning belum tentu tanda penyakit kuning."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/ylid-03-word",
+    "segs": [
+      "hati"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/ylid-03-ex1",
+    "segs": [
+      "Hati olah pigmen kuning lalu kirim lewat empedu ke usus."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/ylid-04-word",
+    "segs": [
+      "mata"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/ylid-04-ex1",
+    "segs": [
+      "Lihat bagian putih mata di cahaya siang biar lebih jelas."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/ylid-05-word",
+    "segs": [
+      "kulit"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/ylid-05-ex1",
+    "segs": [
+      "Kulit bisa kelihatan kuning, tapi cek juga bagian putih mata."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/ylid-06-word",
+    "segs": [
+      "darah"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/ylid-06-ex1",
+    "segs": [
+      "Tes darah bisa lihat kadar bilirubin dan fungsi hati."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/ylid-07-word",
+    "segs": [
+      "dokter"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/ylid-07-ex1",
+    "segs": [
+      "Kalau kuku tebal atau rapuh, lebih baik tanya dokter."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/ylid-08-word",
+    "segs": [
+      "empedu"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/ylid-08-ex1",
+    "segs": [
+      "Empedu bawa bilirubin dari hati ke usus."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/ylid-09-word",
+    "segs": [
+      "kantung empedu"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/ylid-09-ex1",
+    "segs": [
+      "Kantung empedu nyimpen empedu di bawah hati."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/ylid-10-word",
+    "segs": [
+      "saluran empedu"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/ylid-10-ex1",
+    "segs": [
+      "Kalau saluran empedu tersumbat, empedu nggak bisa mengalir."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/ylid-11-word",
+    "segs": [
+      "penyakit kuning"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/ylid-11-ex1",
+    "segs": [
+      "Penyakit kuning bikin kulit dan putih mata jadi kuning."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/ylid-12-word",
+    "segs": [
+      "bilirubin"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/ylid-12-ex1",
+    "segs": [
+      "Bilirubin itu pigmen kuning dari sel darah merah yang tua."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/ylid-13-word",
+    "segs": [
+      "batu empedu"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/ylid-13-ex1",
+    "segs": [
+      "Batu empedu bisa nyumbat saluran empedu."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "vocab-id/ylid-14-word",
+    "segs": [
+      "hepatitis"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "vocab-id/ylid-14-ex1",
+    "segs": [
+      "Hepatitis B atau C bisa ganggu kerja hati."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "vocab-id/ylid-15-word",
+    "segs": [
+      "jamur kuku"
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "vocab-id/ylid-15-ex1",
+    "segs": [
+      "Jamur kuku bisa bikin kuku kuning dan menebal."
+    ],
+    "cat": "eye vocab (brid-*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/ylid-01-c1",
+    "segs": [
+      "warna kuning"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/ylid-01-c2",
+    "segs": [
+      "kuku kuning"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/ylid-01-c3",
+    "segs": [
+      "putih mata kuning"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/ylid-02-c1",
+    "segs": [
+      "kuku tangan"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/ylid-02-c2",
+    "segs": [
+      "potong kuku"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/ylid-02-c3",
+    "segs": [
+      "kuku tebal"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/ylid-03-c1",
+    "segs": [
+      "hati sehat"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/ylid-03-c2",
+    "segs": [
+      "fungsi hati"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/ylid-03-c3",
+    "segs": [
+      "sakit hati"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/ylid-04-c1",
+    "segs": [
+      "putih mata"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/ylid-04-c2",
+    "segs": [
+      "mata kuning"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/ylid-04-c3",
+    "segs": [
+      "cek mata"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/ylid-05-c1",
+    "segs": [
+      "kulit kuning"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/ylid-05-c2",
+    "segs": [
+      "kulit gatal"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/ylid-05-c3",
+    "segs": [
+      "warna kulit"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/ylid-06-c1",
+    "segs": [
+      "tes darah"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/ylid-06-c2",
+    "segs": [
+      "cek darah"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/ylid-06-c3",
+    "segs": [
+      "sel darah merah"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/ylid-07-c1",
+    "segs": [
+      "tanya dokter"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/ylid-07-c2",
+    "segs": [
+      "ke dokter"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/ylid-07-c3",
+    "segs": [
+      "dokter kulit"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/ylid-08-c1",
+    "segs": [
+      "cairan empedu"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/ylid-08-c2",
+    "segs": [
+      "empedu kuning"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/ylid-08-c3",
+    "segs": [
+      "aliran empedu"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/ylid-09-c1",
+    "segs": [
+      "batu kantung empedu"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/ylid-09-c2",
+    "segs": [
+      "kantung empedu sakit"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/ylid-09-c3",
+    "segs": [
+      "cek kantung empedu"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/ylid-10-c1",
+    "segs": [
+      "saluran empedu tersumbat"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/ylid-10-c2",
+    "segs": [
+      "saluran empedu sempit"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/ylid-10-c3",
+    "segs": [
+      "cek saluran empedu"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/ylid-11-c1",
+    "segs": [
+      "gejala penyakit kuning"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/ylid-11-c2",
+    "segs": [
+      "bayi penyakit kuning"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/ylid-11-c3",
+    "segs": [
+      "cek penyakit kuning"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/ylid-12-c1",
+    "segs": [
+      "kadar bilirubin"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/ylid-12-c2",
+    "segs": [
+      "bilirubin tinggi"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/ylid-12-c3",
+    "segs": [
+      "tes bilirubin"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/ylid-13-c1",
+    "segs": [
+      "batu empedu kecil"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/ylid-13-c2",
+    "segs": [
+      "nyeri batu empedu"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/ylid-13-c3",
+    "segs": [
+      "operasi batu empedu"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/ylid-14-c1",
+    "segs": [
+      "tes hepatitis"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/ylid-14-c2",
+    "segs": [
+      "hepatitis B"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
+  },
+  {
+    "out": "colloc-id/ylid-14-c3",
+    "segs": [
+      "hepatitis C"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 1
+  },
+  {
+    "out": "colloc-id/ylid-15-c1",
+    "segs": [
+      "obat jamur kuku"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 2
+  },
+  {
+    "out": "colloc-id/ylid-15-c2",
+    "segs": [
+      "kuku kena jamur"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 3
+  },
+  {
+    "out": "colloc-id/ylid-15-c3",
+    "segs": [
+      "cegah jamur kuku"
+    ],
+    "cat": "eye vocab collocations (brid-*-c*)",
+    "cue": false,
+    "voice": 0
   }
 ]

@@ -952,3 +952,24 @@ body.birth-on #info{display:none}
   #birth{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
   #birth-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
 }
+
+
+/* Yellow nails & jaundice topic (golden-yellow / amber accent) */
+.sim-cta.yellow{background:linear-gradient(180deg,#ca8a04,#d97706);border-color:rgba(250,204,21,.85)}
+#yellow{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:17;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(250,204,21,.68);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#yellow[hidden]{display:none}
+#yellow.mini .hm-art{display:none}
+#yellow .hm-ch.on{background:linear-gradient(135deg,#a16207,#d97706);border-color:rgba(253,224,71,.88);color:#fff}
+#yellow .hm-btn.main{background:linear-gradient(180deg,#ca8a04,#d97706);border-color:rgba(253,224,71,.78)}
+#yellow .hm-dot.on{background:#facc15;transform:scale(1.25)}
+#yellow .hm-dot.done{background:rgba(250,204,21,.45)}
+#yellow .hm-term{color:#fde047}
+body.yellow-on #info{display:none}
+#yellow3d-labels{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+.hem3d-lbl.yellow{border-color:rgba(250,204,21,.92);color:#fef9c3}
+#yellow-vocab{position:fixed;top:64px;right:12px;width:470px;max-height:calc(100vh - 84px);overflow:auto;z-index:19;background:var(--panel);backdrop-filter:blur(16px);border:1px solid rgba(250,204,21,.68);border-radius:16px;padding:12px 14px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
+#yellow-vocab[hidden]{display:none}
+@media (max-width:900px){
+  #yellow{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+  #yellow-vocab{top:auto;bottom:62px;left:8px;right:8px;width:auto;max-height:72vh;padding:9px 10px;border-radius:14px}
+}

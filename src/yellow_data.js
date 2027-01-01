@@ -1,0 +1,240 @@
+// Yellow Nails & Jaundice (黃指甲與黃疸) — 4 chapters, 12 steps, 5 languages.
+// Medical basis: NHS jaundice, MedlinePlus, DermNet yellow nail syndrome. No invented statistics.
+
+export const YELLOW_UI = {
+  open: {
+    en: "Yellow Nails & Jaundice",
+    "zh-TW": "黃指甲與黃疸",
+    id: "Kuku Kuning & Penyakit Kuning",
+    ja: "黄色[きいろ]い爪[つめ]と黄疸[おうだん]",
+    fr: "Ongles jaunes & jaunisse",
+  },
+  title: {
+    en: "Yellow Nails & Jaundice",
+    "zh-TW": "黃指甲與黃疸",
+    id: "Kuku Kuning & Penyakit Kuning",
+    ja: "黄色[きいろ]い爪[つめ]と黄疸[おうだん]",
+    fr: "Ongles jaunes et jaunisse",
+  },
+  chapters: {
+    1: { en: "1. Why Yellow", "zh-TW": "1. 身體為什麼變黃", id: "1. Kenapa Jadi Kuning", ja: "1. なぜ黄色[きいろ]くなる", fr: "1. Pourquoi jaune" },
+    2: { en: "2. Yellow Nails", "zh-TW": "2. 黃指甲", id: "2. Kuku Kuning", ja: "2. 黄色[きいろ]い爪[つめ]", fr: "2. Ongles jaunes" },
+    3: { en: "3. Jaundice", "zh-TW": "3. 黃疸", id: "3. Penyakit Kuning", ja: "3. 黄疸[おうだん]", fr: "3. Jaunisse" },
+    4: { en: "4. Tests & Care", "zh-TW": "4. 檢查與日常照護", id: "4. Tes & Perawatan", ja: "4. 検査[けんさ]とケア", fr: "4. Examens & soins" },
+  },
+  prev: { en: "Prev", "zh-TW": "上一步", id: "Mundur", ja: "前[まえ]へ", fr: "Préc." },
+  next: { en: "Next", "zh-TW": "下一步", id: "Lanjut", ja: "次[つぎ]へ", fr: "Suiv." },
+  play: { en: "Play audio guide", "zh-TW": "播放語音解說", id: "Putar panduan suara", ja: "音声[おんせい]ガイドを再生[さいせい]", fr: "Lire le guide audio" },
+  pause: { en: "Pause", "zh-TW": "暫停", id: "Jeda", ja: "一時停止[いちじていし]", fr: "Pause" },
+  close: { en: "Close", "zh-TW": "關閉", id: "Tutup", ja: "閉[と]じる", fr: "Fermer" },
+  show3d: { en: "3D", "zh-TW": "3D", id: "3D", ja: "3D", fr: "3D" },
+  hide3d: { en: "Full", "zh-TW": "展開", id: "Penuh", ja: "戻[もど]す", fr: "Plein" },
+  vocab: { en: "Vocab", "zh-TW": "單字", id: "Kosakata", ja: "単語[たんご]", fr: "Vocab." },
+};
+
+export const YELLOW_STEPS = [
+  {
+    ch: 1, key: "rbc_break",
+    t: {
+      "zh-TW": "1. 老紅血球拆掉後，會留下黃色色素",
+      en: "1. Worn-out red blood cells leave behind a yellow pigment",
+      id: "1. Sel darah merah tua dibongkar, sisanya pigmen kuning",
+      ja: "1. 古[ふる]い赤血球[せっけっきゅう]が分解[ぶんかい]されると黄色[きいろ]い色素[しきそ]が残[のこ]る",
+      fr: "1. Les vieux globules rouges laissent un pigment jaune",
+    },
+    x: {
+      "zh-TW": "紅血球就像送氧氣的小貨車，用久了會被身體回收拆解。拆開之後，會留下一種黃色的色素，叫做*膽紅素*。這很像舊衣服拆掉後留下的染料：顏色本身不代表生病，只是回收過程的正常產物。",
+      en: "Red blood cells work like tiny delivery vans carrying oxygen. When they wear out, the body recycles them, and one leftover is a yellow pigment called *bilirubin*. Think of dye left behind when an old garment is taken apart: the colour itself is not an illness, just a normal product of recycling.",
+      id: "Sel darah merah itu kayak mobil kecil yang antar oksigen. Kalau sudah tua, tubuh daur ulang, dan sisanya pigmen kuning namanya *bilirubin*. Mirip pewarna yang tertinggal waktu baju lama dibongkar: warnanya sendiri bukan penyakit, cuma hasil daur ulang yang biasa.",
+      ja: "赤血球[せっけっきゅう]は酸素[さんそ]を運[はこ]ぶ小[ちい]さな配達車[はいたつしゃ]のようなものです。古[ふる]くなると体[からだ]が分解[ぶんかい]して再利用[さいりよう]し、そのとき黄色[きいろ]い色素[しきそ]の*ビリルビン*が残[のこ]ります。古[ふる]い服[ふく]をほどいたあとに染料[せんりょう]が残[のこ]るようなもので、色[いろ]そのものが病気[びょうき]というわけではありません。",
+      fr: "Les globules rouges sont comme de petits camions qui transportent l'oxygène. Quand ils s'usent, le corps les recycle, et il reste un pigment jaune appelé *bilirubine*. Comme la teinture laissée quand on défait un vieux vêtement : la couleur n'est pas une maladie, seulement un produit normal du recyclage.",
+    },
+  },
+  {
+    ch: 1, key: "liver_bile",
+    t: {
+      "zh-TW": "2. 肝臟處理黃色色素，膽汁把它送到腸子",
+      en: "2. The liver processes the yellow pigment, and bile carries it to the gut",
+      id: "2. Hati olah pigmen kuning, empedu bawa ke usus",
+      ja: "2. 肝臓[かんぞう]が黄色[きいろ]い色素[しきそ]を処理[しょり]し、胆汁[たんじゅう]が腸[ちょう]へ運[はこ]ぶ",
+      fr: "2. Le foie traite le pigment jaune, et la bile l'emmène vers l'intestin",
+    },
+    x: {
+      "zh-TW": "肝臟像一座處理廠，把膽紅素整理好，再放進*膽汁*裡。膽汁先存在膽囊，再經由膽管流到十二指腸，也就是小腸的開頭。膽汁進到腸子後，會讓大便變成棕色；一小部分色素從尿排出，所以尿是淡黃色。",
+      en: "The liver is like a processing plant. It prepares bilirubin and packs it into *bile*. Bile is stored in the gallbladder, then travels through the bile duct into the duodenum, the start of the small intestine. Once bile reaches the gut, it helps make stool brown. A small share of the pigment leaves in urine, which is why urine is light yellow.",
+      id: "Hati itu kayak pabrik pengolahan. Bilirubin dirapikan lalu dimasukkan ke *empedu*. Empedu disimpan di kantung empedu, lalu lewat saluran empedu masuk ke usus dua belas jari, yaitu awal usus kecil. Setelah sampai di usus, empedu bikin tinja jadi cokelat. Sebagian kecil pigmen keluar lewat urine, makanya urine kuning muda.",
+      ja: "肝臓[かんぞう]は処理工場[しょりこうじょう]のようなものです。ビリルビンを整[ととの]えて*胆汁[たんじゅう]*に入[い]れます。胆汁[たんじゅう]は胆[たん]のうにためられ、胆管[たんかん]を通[とお]って小腸[しょうちょう]の入口[いりぐち]である十二指腸[じゅうにしちょう]へ流[なが]れます。腸[ちょう]に届[とど]くと便[べん]が茶色[ちゃいろ]になります。色素[しきそ]の一部[いちぶ]は尿[にょう]に出[で]るので、尿[にょう]は薄[うす]い黄色[きいろ]です。",
+      fr: "Le foie est comme une usine de traitement. Il prépare la bilirubine et la met dans la *bile*. La bile est stockée dans la vésicule, puis passe par le canal biliaire jusqu'au duodénum, le début de l'intestin grêle. Dans l'intestin, elle contribue à la couleur brune des selles. Une petite part du pigment sort dans l'urine, d'où sa couleur jaune clair.",
+    },
+  },
+  {
+    ch: 1, key: "jam",
+    t: {
+      "zh-TW": "3. 這條路線塞住，黃色就會積在身上",
+      en: "3. If this route jams, the yellow pigment builds up in the body",
+      id: "3. Kalau jalur ini macet, warna kuning menumpuk di tubuh",
+      ja: "3. この流[なが]れが詰[つ]まると、黄色[きいろ]が体[からだ]にたまっていく",
+      fr: "3. Si ce trajet se bloque, le jaune s'accumule dans le corps",
+    },
+    x: {
+      "zh-TW": "如果紅血球拆得太快、肝臟處理不及，或膽管被堵住，黃色色素就像水管堵住一樣積起來，皮膚和眼白會變黃，這就是*黃疸*。指甲變黃通常是另一回事：可能是染色，或指甲本身變厚、變色，不一定跟這條膽汁路線有關。",
+      en: "If red cells break down too fast, if the liver cannot keep up, or if the bile duct is blocked, the yellow pigment builds up like water behind a blocked pipe. The skin and the whites of the eyes turn yellow: that is *jaundice*. Yellow nails are usually a different story. They may be stained, or the nail itself may thicken and change colour, and that is not necessarily linked to the bile route.",
+      id: "Kalau sel darah merah pecah terlalu cepat, hati kewalahan, atau saluran empedu tersumbat, pigmen kuning menumpuk kayak air di pipa yang mampet. Kulit dan bagian putih mata jadi kuning: itu *penyakit kuning*. Kuku kuning biasanya beda cerita. Bisa karena noda, atau kukunya sendiri menebal dan berubah warna, dan itu belum tentu nyambung ke jalur empedu.",
+      ja: "赤血球[せっけっきゅう]の分解[ぶんかい]が速[はや]すぎる、肝臓[かんぞう]の処理[しょり]が追[お]いつかない、または胆管[たんかん]が詰[つ]まると、黄色[きいろ]い色素[しきそ]が詰[つ]まった水道[すいどう]のようにたまります。皮膚[ひふ]と白目[しろめ]が黄色[きいろ]くなるのが*黄疸[おうだん]*です。爪[つめ]が黄色[きいろ]いのはたいてい別[べつ]の話[はなし]で、染[そ]みや爪[つめ]そのものの厚[あつ]さや色[いろ]の変化[へんか]によることが多[おお]く、胆汁[たんじゅう]の流[なが]れとは限[かぎ]りません。",
+      fr: "Si les globules rouges se détruisent trop vite, si le foie ne suit pas, ou si le canal biliaire est bouché, le pigment jaune s'accumule comme l'eau derrière un tuyau bouché. La peau et le blanc des yeux jaunissent : c'est la *jaunisse*. Des ongles jaunes sont en général une autre histoire : une coloration, ou un ongle qui s'épaissit et change de couleur, sans lien obligatoire avec la bile.",
+    },
+  },
+  {
+    ch: 2, key: "nail_causes",
+    t: {
+      "zh-TW": "4. 指甲變黃的常見原因",
+      en: "4. Common reasons nails turn yellow",
+      id: "4. Penyebab umum kuku jadi kuning",
+      ja: "4. 爪[つめ]が黄色[きいろ]くなるよくある理由[りゆう]",
+      fr: "4. Causes fréquentes des ongles jaunes",
+    },
+    x: {
+      "zh-TW": "指甲變黃，常見原因有：灰指甲（黴菌感染，可對照腳的主題）、指甲油染色、抽菸留下的尼古丁顏色、乾癬，以及年紀增長或糖尿病讓指甲變厚變黃。這些多半是指甲表面或指甲本身的變化，不是膽汁塞住。",
+      en: "Common causes of yellow nails include nail fungus, which is covered in the foot topic, staining from nail polish, nicotine colour from smoking, psoriasis, and thickening with age or diabetes. Most of these are changes on the nail surface or in the nail itself, not a blocked bile route.",
+      id: "Penyebab umum kuku kuning antara lain jamur kuku, yang dibahas di topik kaki, noda kuteks, warna nikotin dari rokok, psoriasis, serta kuku menebal karena usia atau diabetes. Kebanyakan ini perubahan di permukaan atau di kuku itu sendiri, bukan saluran empedu yang mampet.",
+      ja: "爪[つめ]が黄色[きいろ]くなるよくある理由[りゆう]は、爪水虫[つめみずむし]（足[あし]のテーマ参照[さんしょう]）、マニキュアの染[そ]み、たばこのニコチン、乾癬[かんせん]、年齢[ねんれい]や糖尿病[とうにょうびょう]による厚[あつ]さの変化[へんか]です。多[おお]くは爪[つめ]の表面[ひょうめん]や爪[つめ]そのものの変化[へんか]で、胆汁[たんじゅう]の詰[つ]まりではありません。",
+      fr: "Les causes fréquentes d'ongles jaunes sont la mycose de l'ongle, traitée dans le sujet du pied, les taches de vernis, la nicotine du tabac, le psoriasis, et l'épaississement lié à l'âge ou au diabète. Ce sont surtout des changements de l'ongle lui-même, pas un blocage de la bile.",
+    },
+  },
+  {
+    ch: 2, key: "yns",
+    t: {
+      "zh-TW": "5. 黃甲症候群很少見",
+      en: "5. Yellow nail syndrome is rare",
+      id: "5. Sindrom kuku kuning itu jarang",
+      ja: "5. 黄色爪症候群[おうしょくそうしょうこうぐん]はまれ",
+      fr: "5. Le syndrome des ongles jaunes est rare",
+    },
+    x: {
+      "zh-TW": "有一種少見的情況叫*黃甲症候群*：指甲變厚、長得很慢，同時可能有水腫，以及肺部或胸口積水。它不是一般指甲油染色那種黃。如果指甲又厚又長得慢，還合併腫脹或呼吸不舒服，應該請醫師一起評估。",
+      en: "*Yellow nail syndrome* is rare. The nails become thick and grow slowly, and there may also be swelling and fluid around the lungs or in the chest. This is not the same as ordinary polish staining. If nails are thick and slow-growing, together with swelling or breathing trouble, a doctor should look at the whole picture.",
+      id: "*Sindrom kuku kuning* itu jarang. Kukunya menebal dan tumbuh pelan, dan bisa disertai bengkak serta cairan di paru atau dada. Ini beda dari noda kuteks biasa. Kalau kuku tebal dan tumbuh lambat, plus bengkak atau napas nggak enak, minta dokter lihat semuanya.",
+      ja: "*黄色爪症候群[おうしょくそうしょうこうぐん]*はまれです。爪[つめ]が厚[あつ]くなり、伸[の]びるのが遅[おそ]く、むくみや肺[はい]・胸[むね]の水[みず]を伴[ともな]うことがあります。普通[ふつう]のマニキュアの染[そ]みとは違[ちが]います。爪[つめ]が厚[あつ]く伸[の]びが遅[おそ]く、むくみや息苦[いきぐる]しさがあるときは、医師[いし]に全体[ぜんたい]をみてもらいましょう。",
+      fr: "Le *syndrome des ongles jaunes* est rare. Les ongles s'épaississent et poussent lentement, avec parfois un gonflement et du liquide autour des poumons ou dans le thorax. Ce n'est pas une simple tache de vernis. Si les ongles sont épais et lents, avec un gonflement ou une gêne respiratoire, un médecin doit regarder l'ensemble.",
+    },
+  },
+  {
+    ch: 2, key: "nail_doctor",
+    t: {
+      "zh-TW": "6. 指甲變厚、碎裂或出現黑線時要看醫師",
+      en: "6. See a doctor if a nail is thick, crumbly, or shows a dark streak",
+      id: "6. Ke dokter kalau kuku tebal, rapuh, atau ada garis gelap",
+      ja: "6. 爪[つめ]が厚[あつ]い、もろい、黒[くろ]い線[せん]があるときは受診[じゅしん]",
+      fr: "6. Consultez si un ongle est épais, friable, ou montre une ligne sombre",
+    },
+    x: {
+      "zh-TW": "如果指甲變厚、容易碎，或從甲床分離，建議看醫師。指甲上若出現一條深色直線，也要檢查，不要自己當成只是染色。只有指甲變黃，通常*不是*黃疸。黃疸要看的是眼白和皮膚，不是單看指甲顏色。",
+      en: "See a doctor if a nail becomes thick, crumbly, or starts to separate from the nail bed. A dark streak on a nail should also be checked, rather than assumed to be a stain. Yellow nails alone are usually *not* jaundice. Jaundice is judged mainly from the whites of the eyes and the skin, not from nail colour alone.",
+      id: "Ke dokter kalau kuku menebal, gampang remuk, atau mulai lepas dari dasar kuku. Garis gelap di kuku juga perlu dicek, jangan dianggap cuma noda. Kuku kuning saja biasanya *bukan* penyakit kuning. Penyakit kuning dilihat terutama dari bagian putih mata dan kulit, bukan dari warna kuku saja.",
+      ja: "爪[つめ]が厚[あつ]い、もろい、または爪[つめ]の床[とこ]から離[はな]れるときは受診[じゅしん]しましょう。爪[つめ]に濃[こ]い線[せん]があるときも、染[そ]みだと決[き]めつけずに確認[かくにん]します。爪[つめ]が黄色[きいろ]いだけなら、たいてい*黄疸[おうだん]ではありません*。黄疸[おうだん]は主[おも]に白目[しろめ]と皮膚[ひふ]で判断[はんだん]し、爪[つめ]の色[いろ]だけでは決[き]めません。",
+      fr: "Consultez si un ongle devient épais, friable, ou se décolle. Une ligne sombre sur un ongle doit aussi être examinée, sans la prendre pour une simple tache. Des ongles jaunes seuls ne sont en général *pas* une jaunisse. La jaunisse se juge surtout au blanc des yeux et à la peau, pas à la couleur des ongles seule.",
+    },
+  },
+  {
+    ch: 3, key: "eyes_carotene",
+    t: {
+      "zh-TW": "7. 先在白天看眼白；吃太多紅蘿蔔不會讓眼白變黃",
+      en: "7. Check the whites of the eyes in daylight; lots of carrots do not yellow them",
+      id: "7. Cek bagian putih mata di siang hari; banyak wortel tidak bikin putih mata kuning",
+      ja: "7. まず昼[ひる]の光[ひかり]で白目[しろめ]を見[み]る。にんじんを多[おお]く食[た]べても白目[しろめ]は黄色[きいろ]くならない",
+      fr: "7. Regardez le blanc des yeux à la lumière du jour ; beaucoup de carottes ne le jaunissent pas",
+    },
+    x: {
+      "zh-TW": "懷疑黃疸時，先在白天的自然光下看*眼白*。如果眼白變黃，比較像膽紅素積起來。吃很多紅蘿蔔、木瓜或南瓜，可能讓手掌和皮膚偏黃，這叫*胡蘿蔔素血症*，但眼白不會因此變黃。所以眼白是分辨的重點。",
+      en: "If you suspect jaundice, look at the *whites of the eyes* first, in daylight. Yellow eye whites point more toward a build-up of bilirubin. Eating a lot of carrots, papaya, or pumpkin can yellow the palms and skin, a harmless colour change called *carotenemia*, but it does not turn the whites of the eyes yellow. That is why the eye whites are the useful check.",
+      id: "Kalau curiga penyakit kuning, lihat *bagian putih mata* dulu di cahaya siang. Putih mata yang kuning lebih mengarah ke bilirubin yang menumpuk. Makan banyak wortel, pepaya, atau labu bisa bikin telapak tangan dan kulit kekuningan, namanya *karotenemia*, tapi bagian putih mata tidak ikut kuning. Jadi putih mata itu pembeda yang penting.",
+      ja: "黄疸[おうだん]が心配[しんぱい]なときは、まず昼[ひる]の自然光[しぜんこう]で*白目[しろめ]*を見[み]ます。白目[しろめ]が黄色[きいろ]ければ、ビリルビンがたまっている可能性[かのうせい]が高[たか]めです。にんじん、パパイヤ、かぼちゃをたくさん食[た]べると手[て]のひらや皮膚[ひふ]が黄色[きいろ]っぽくなることがあり、これを*カロテン血症[けっしょう]*といいますが、白目[しろめ]は黄色[きいろ]くなりません。だから白目[しろめ]が区別[くべつ]のポイントです。",
+      fr: "Si vous suspectez une jaunisse, regardez d'abord le *blanc des yeux*, à la lumière du jour. Un blanc d'œil jaune oriente plutôt vers une accumulation de bilirubine. Manger beaucoup de carottes, de papaye ou de citrouille peut jaunir les paumes et la peau, ce qu'on appelle la *caroténémie*, mais le blanc des yeux ne jaunit pas. C'est pourquoi le blanc des yeux est le bon repère.",
+    },
+  },
+  {
+    ch: 3, key: "three_types",
+    t: {
+      "zh-TW": "8. 黃疸的三個位置：肝臟之前、肝臟本身、肝臟之後",
+      en: "8. Three places jaundice can start: before, in, or after the liver",
+      id: "8. Tiga tempat awal penyakit kuning: sebelum, di, atau sesudah hati",
+      ja: "8. 黄疸[おうだん]の3つの場所[ばしょ]：肝臓[かんぞう]の前[まえ]、肝臓[かんぞう]、肝臓[かんぞう]のあと",
+      fr: "8. Trois endroits : avant, dans, ou après le foie",
+    },
+    x: {
+      "zh-TW": "黃疸可以想成三個位置。第一，在肝臟之前：紅血球拆得太快，黃色色素一下子太多，可對照貧血主題。第二，在肝臟本身：B型或C型肝炎、喝酒、脂肪肝，以及某些藥物或草藥，讓肝臟處理不及。第三，在肝臟之後：膽結石或腫瘤堵住膽管，膽汁流不出去。",
+      en: "Jaundice can be grouped by where the problem sits. Before the liver, red blood cells break down too fast, so too much yellow pigment arrives at once; this links to the anemia topic. In the liver, hepatitis B or C, alcohol, fatty liver, and some medicines or herbal remedies can stop the liver from keeping up. After the liver, a gallstone or a tumour can block the bile duct, so bile cannot flow out.",
+      id: "Penyakit kuning bisa dibagi dari tempat masalahnya. Sebelum hati: sel darah merah pecah terlalu cepat, jadi pigmen kuning datang sekaligus terlalu banyak; ini nyambung ke topik anemia. Di hati: hepatitis B atau C, alkohol, perlemakan hati, serta beberapa obat atau jamu bisa bikin hati kewalahan. Sesudah hati: batu empedu atau tumor bisa menyumbat saluran empedu, jadi empedu nggak bisa mengalir.",
+      ja: "黄疸[おうだん]は問題[もんだい]の場所[ばしょ]で3つに分[わ]けられます。肝臓[かんぞう]の前[まえ]では、赤血球[せっけっきゅう]が壊[こわ]れるのが速[はや]すぎて黄色[きいろ]い色素[しきそ]が一気[いっき]に増[ふ]えます。貧血[ひんけつ]のテーマとつながります。肝臓[かんぞう]そのものでは、B型[がた]・C型肝炎[がたかんえん]、アルコール、脂肪肝[しぼうかん]、一部[いちぶ]の薬[くすり]や漢方[かんぽう]・民間薬[みんかんやく]で処理[しょり]が追[お]いつかなくなります。肝臓[かんぞう]のあとでは、胆石[たんせき]や腫瘍[しゅよう]が胆管[たんかん]をふさぎ、胆汁[たんじゅう]が流[なが]れなくなります。",
+      fr: "On peut classer la jaunisse selon l'endroit du problème. Avant le foie, les globules rouges se détruisent trop vite et trop de pigment jaune arrive d'un coup ; cela rejoint le sujet de l'anémie. Dans le foie, l'hépatite B ou C, l'alcool, la stéatose, et certains médicaments ou remèdes à base de plantes peuvent empêcher le foie de suivre. Après le foie, un calcul ou une tumeur peut boucher le canal biliaire, et la bile ne peut plus s'écouler.",
+    },
+  },
+  {
+    ch: 3, key: "warnings",
+    t: {
+      "zh-TW": "9. 三個警訊，以及不痛的黃疸也要快檢查",
+      en: "9. Three warning signs, and painless jaundice still needs checking soon",
+      id: "9. Tiga tanda bahaya, dan penyakit kuning tanpa nyeri tetap perlu dicek segera",
+      ja: "9. 3つの注意[ちゅうい]サイン。痛[いた]みのない黄疸[おうだん]も早[はや]めに確認[かくにん]",
+      fr: "9. Trois signes d'alerte, et une jaunisse sans douleur doit aussi être vérifiée vite",
+    },
+    x: {
+      "zh-TW": "要注意三件事：尿變成茶色、大便變淡或像黏土色，以及皮膚發癢。大人如果出現不痛的黃疸，也要儘快檢查，不要因為不痛就拖著。新生兒黃疸很常見，多半會自己退，但仍要依醫師指示觀察。*吉爾伯特症候群*也很常見，程度輕、無害，餓了或累了時可能比較明顯。",
+      en: "Watch for three signs: tea-coloured urine, pale or clay-coloured stools, and itchy skin. Painless jaundice in an adult still needs checking soon; the lack of pain is not a reason to wait. Newborn jaundice is common and often fades, but it should be watched as the clinician advises. *Gilbert syndrome* is also common: it is mild and harmless, and it can show more when a person is hungry or tired.",
+      id: "Perhatikan tiga tanda: urine warna teh, tinja pucat atau warna tanah liat, dan kulit gatal. Penyakit kuning tanpa nyeri pada orang dewasa tetap perlu dicek segera; jangan ditunda hanya karena tidak sakit. Penyakit kuning pada bayi baru lahir sering terjadi dan biasanya memudar, tapi tetap dipantau sesuai saran dokter. *Sindrom Gilbert* juga umum: ringan dan tidak berbahaya, dan bisa lebih kelihatan saat lapar atau lelah.",
+      ja: "注意[ちゅうい]したいのは3つです。尿[にょう]が茶[ちゃ]色[いろ]になる、便[べん]が薄[うす]いまたは粘土[ねんど]のような色[いろ]になる、皮膚[ひふ]がかゆい。大人[おとな]で痛[いた]みのない黄疸[おうだん]でも、早[はや]めに確認[かくにん]が必要[ひつよう]です。痛[いた]くないからと待[ま]たないでください。新生児[しんせいじ]の黄疸[おうだん]はよくあり、多[おお]くは自然[しぜん]に薄[うす]れますが、医師[いし]の指示[しじ]どおり様子[ようす]を見[み]ます。*ジルベール症候群[しょうこうぐん]*もよくあり、軽[かる]く害[がい]はなく、空腹[くうふく]や疲[つか]れのときに目立[めだ]つことがあります。",
+      fr: "Surveillez trois signes : une urine couleur thé, des selles pâles ou couleur argile, et une peau qui gratte. Une jaunisse sans douleur chez l'adulte doit quand même être vérifiée bientôt ; l'absence de douleur n'est pas une raison d'attendre. La jaunisse du nouveau-né est fréquente et s'estompe souvent, mais elle doit être suivie selon l'avis médical. Le *syndrome de Gilbert* est aussi fréquent : il est léger et sans danger, et peut se voir davantage en cas de faim ou de fatigue.",
+    },
+  },
+  {
+    ch: 4, key: "tests",
+    t: {
+      "zh-TW": "10. 抽血看膽紅素和肝指數，必要時做腹部超音波",
+      en: "10. Blood tests for bilirubin and liver enzymes, plus an abdominal ultrasound if needed",
+      id: "10. Tes darah bilirubin dan enzim hati, plus USG perut bila perlu",
+      ja: "10. ビリルビンと肝[きも]の数値[すうち]の血液検査[けつえきけんさ]、必要[ひつよう]なら腹部[ふくぶ]エコー",
+      fr: "10. Prise de sang pour la bilirubine et les enzymes du foie, et échographie si besoin",
+    },
+    x: {
+      "zh-TW": "檢查黃疸，常先抽血看*膽紅素*，分成總膽紅素和直接膽紅素，幫助判斷黃色是從哪一段來的。也會看肝功能指數 GOT 和 GPT，可對照脂肪肝主題。如果懷疑膽管堵住，醫師可能安排腹部超音波，看看膽囊和膽管。",
+      en: "A jaundice check often starts with a blood test for *bilirubin*, reported as total and direct bilirubin, which helps show where along the route the yellow is coming from. Liver tests such as GOT and GPT, also called AST and ALT, are often added; these link to the fatty liver topic. If a blocked bile duct is suspected, an abdominal ultrasound can look at the gallbladder and bile ducts.",
+      id: "Cek penyakit kuning sering mulai dari tes darah *bilirubin*, yaitu bilirubin total dan direk, untuk bantu lihat dari bagian mana warna kuning datang. Tes hati seperti GOT dan GPT juga sering dicek; ini nyambung ke topik perlemakan hati. Kalau dicurigai saluran empedu tersumbat, dokter bisa minta USG perut untuk melihat kantung empedu dan saluran empedu.",
+      ja: "黄疸[おうだん]の確認[かくにん]は、まず*ビリルビン*の血液検査[けつえきけんさ]から始[はじ]まることが多[おお]く、総[そう]ビリルビンと直接[ちょくせつ]ビリルビンを見[み]て、どの段階[だんかい]から黄色[きいろ]が来[き]ているかを考[かんが]えます。GOTやGPTなどの肝機能[かんきのう]もよく調[しら]べます。脂肪肝[しぼうかん]のテーマとつながります。胆管[たんかん]の詰[つ]まりが疑[うたが]われるときは、腹部[ふくぶ]エコーで胆[たん]のうや胆管[たんかん]を見[み]ることがあります。",
+      fr: "Le bilan d'une jaunisse commence souvent par une prise de sang pour la *bilirubine*, totale et directe, afin de voir d'où vient le jaune. Les tests du foie comme GOT et GPT sont souvent ajoutés ; ils rejoignent le sujet de la stéatose. Si un canal biliaire bouché est suspecté, une échographie abdominale peut regarder la vésicule et les voies biliaires.",
+    },
+  },
+  {
+    ch: 4, key: "hepatitis",
+    t: {
+      "zh-TW": "11. 檢查 B 型與 C 型肝炎，知道自己的狀況",
+      en: "11. Screen for hepatitis B and C, and know your own status",
+      id: "11. Cek hepatitis B dan C, dan ketahui status sendiri",
+      ja: "11. B型[がた]・C型肝炎[がたかんえん]を調[しら]べ、自分[じぶん]の状態[じょうたい]を知[し]る",
+      fr: "11. Dépister les hépatites B et C, et connaître son statut",
+    },
+    x: {
+      "zh-TW": "B 型肝炎和 C 型肝炎都可能讓肝臟處理膽紅素的能力下降，進而出現黃疸。B 型肝炎在台灣很常見，所以值得知道自己有沒有帶原，並依醫師安排追蹤。不要因為沒有不舒服，就以為不需要知道。",
+      en: "Hepatitis B and hepatitis C can reduce the liver's ability to handle bilirubin, and jaundice may follow. Hepatitis B is common in Taiwan, so it is worth knowing whether you carry it and keeping the follow-up your clinician recommends. Feeling well does not mean the status is unimportant.",
+      id: "Hepatitis B dan hepatitis C bisa bikin hati kurang mampu mengolah bilirubin, lalu muncul penyakit kuning. Hepatitis B umum di Taiwan, jadi penting tahu apakah kamu pembawa, dan ikut kontrol sesuai anjuran dokter. Merasa sehat bukan berarti status itu tidak penting.",
+      ja: "B型肝炎[がたかんえん]とC型肝炎[がたかんえん]は、肝臓[かんぞう]がビリルビンを処理[しょり]する力[ちから]を落[お]とし、黄疸[おうだん]につながることがあります。B型肝炎[がたかんえん]は台湾[たいわん]でよくみられるので、自分[じぶん]が持[も]っているかを知[し]り、医師[いし]の勧[すす]める経過観察[けいかかんさつ]を続[つづ]けることが大切[たいせつ]です。具合[ぐあい]がよくても、知[し]らなくてよいという意味[いみ]ではありません。",
+      fr: "Les hépatites B et C peuvent diminuer la capacité du foie à traiter la bilirubine, et une jaunisse peut suivre. L'hépatite B est fréquente à Taïwan, donc il vaut la peine de connaître son statut et de suivre le suivi conseillé. Se sentir bien ne veut pas dire que ce statut est sans importance.",
+    },
+  },
+  {
+    ch: 4, key: "er_tips",
+    t: {
+      "zh-TW": "12. 什麼時候立刻去急診，以及日常可以做的事",
+      en: "12. When to go to the emergency department, and daily habits that help",
+      id: "12. Kapan harus ke IGD, dan kebiasaan harian yang membantu",
+      ja: "12. すぐ救急[きゅうきゅう]へ行[い]くときと、毎日[まいにち]できること",
+      fr: "12. Quand aller aux urgences, et les gestes du quotidien",
+    },
+    x: {
+      "zh-TW": "如果黃疸同時有發燒、發冷和右上腹疼痛，或出現意識混亂、出血，請立刻去急診。日常方面：少喝酒，不要吃來路不明的草藥，指甲保持清潔乾燥；指甲變厚時，可以請皮膚科醫師看看。",
+      en: "Go to the emergency department right away if jaundice comes with fever, chills, and pain in the right upper belly, or with confusion or bleeding. Day to day, limit alcohol, do not take herbal remedies of unknown origin, and keep nails clean and dry. If a nail is thick, a dermatologist can take a look.",
+      id: "Segera ke IGD kalau penyakit kuning disertai demam, menggigil, dan nyeri perut kanan atas, atau disertai bingung atau perdarahan. Sehari-hari: batasi alkohol, jangan minum jamu yang tidak jelas asalnya, dan jaga kuku tetap bersih dan kering. Kalau kuku menebal, bisa minta dokter kulit melihatnya.",
+      ja: "黄疸[おうだん]に加[くわ]えて、発熱[はつねつ]、悪寒[おかん]、右上腹部[みぎじょうふくぶ]の痛[いた]みがあるとき、または意識[いしき]が混乱[こんらん]したり出血[しゅっけつ]したりするときは、すぐ救急[きゅうきゅう]へ行[い]ってください。毎日[まいにち]は、アルコールを控[ひか]え、由来[ゆらい]のわからない民間薬[みんかんやく]を飲[の]まず、爪[つめ]を清潔[せいけつ]で乾[かわ]いた状態[じょうたい]に保[たも]ちます。爪[つめ]が厚[あつ]いときは皮膚科[ひふか]でみてもらえます。",
+      fr: "Allez tout de suite aux urgences si la jaunisse s'accompagne de fièvre, de frissons et d'une douleur en haut à droite du ventre, ou de confusion ou de saignement. Au quotidien, limitez l'alcool, n'utilisez pas de remèdes à base de plantes d'origine inconnue, et gardez les ongles propres et secs. Si un ongle est épais, un dermatologue peut l'examiner.",
+    },
+  },
+];
