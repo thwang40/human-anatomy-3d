@@ -210,15 +210,16 @@ export class Foot3D {
     const c = this.C ? this.C.center : V(-0.10, 0.05, 0.05);
     const mob = window.innerWidth <= 700;
     if (mob) {
-      // Shift target down slightly so the right foot & all 5 labels sit cleanly in the upper viewport above the panel.
+      // Pull back & shift target down so the entire right foot, toes, big toenail & all 5 labels sit cleanly above the drawer.
       return {
-        pos: V(c.x - 0.24, c.y + 0.17, c.z + 0.34),
-        target: V(c.x + 0.00, c.y - (mini ? 0.02 : 0.065), c.z + 0.02),
+        pos: V(c.x - 0.35, c.y + 0.26, c.z + 0.48),
+        target: V(c.x + 0.01, c.y - (mini ? 0.03 : 0.115), c.z + 0.02),
       };
     }
+    // Desktop: frame foot cleanly in the open middle canvas between left sidebar and right panel.
     return {
-      pos: V(c.x - 0.22, c.y + 0.16, c.z + 0.30),
-      target: V(c.x + (mini ? 0.01 : 0.065), c.y + 0.005, c.z + 0.015),
+      pos: V(c.x - 0.27, c.y + 0.22, c.z + 0.42),
+      target: V(c.x + (mini ? 0.02 : 0.095), c.y + 0.005, c.z + 0.015),
     };
   }
 
@@ -276,21 +277,22 @@ export class Foot3D {
     const w = window.innerWidth, h = window.innerHeight;
     const mob = w <= 700;
     const off = mob ? {
-      nail:   [ 36, -54],
-      bigtoe: [ 62,  -4],
-      webs:   [-64, -22],
-      sole:   [-10,  42],
-      heel:   [-66, -68],
+      nail:   [ 18, -56],
+      bigtoe: [ 36,  14],
+      webs:   [-44, -34],
+      sole:   [-36,  30],
+      heel:   [-24, -44],
     } : {
-      nail:   [ 44, -52],
-      bigtoe: [ 72,  -4],
-      webs:   [-70, -24],
-      sole:   [-10,  44],
-      heel:   [-72, -62],
+      nail:   [ 18, -56],
+      bigtoe: [ 32,  26],
+      webs:   [-54, -28],
+      sole:   [-44,  38],
+      heel:   [-34, -48],
     };
 
     const p = new THREE.Vector3();
-    const maxY = mob ? Math.min(h * 0.36, h - 460) : h - 44;
+    const maxY = mob ? Math.min(h * 0.39, h - 540) : h - 54;
+    const maxX = mob ? w - 56 : w - 510;
     for (const e of this.lab.children) {
       const k = e.dataset.k;
       const pt = this.C[k];
@@ -305,7 +307,7 @@ export class Foot3D {
       const [ox, oy] = off[k] || [0, 0];
       let x = (p.x * 0.5 + 0.5) * w + ox;
       let y = (-p.y * 0.5 + 0.5) * h + oy;
-      x = Math.max(48, Math.min(w - 48, x));
+      x = Math.max(mob ? 48 : 300, Math.min(maxX, x));
       y = Math.max(58, Math.min(maxY, y));
       e.style.left = x.toFixed(1) + "px";
       e.style.top = y.toFixed(1) + "px";
